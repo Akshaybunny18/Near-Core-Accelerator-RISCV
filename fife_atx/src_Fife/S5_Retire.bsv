@@ -40,6 +40,13 @@ interface Retire_IFC;
    interface FIFOF_I #(EX_Control_to_Retire)  fi_EX_Control_to_Retire;
    interface FIFOF_I #(EX_to_Retire)          fi_EX_Int_to_Retire;
 
+   // [ATX] Near-core accelerator: results in, commit/squash decisions out
+   interface FIFOF_I #(ATX_Result)            fi_ATX_result;
+   interface FIFOF_O #(ATX_Decision)          fo_ATX_decision;
+   // [ATX] Status for RR issue logic and for accelerator squash detection
+   method Epoch mv_epoch;
+   method Bool  mv_pipe_empty;
+
    // DMem, speculative
    interface FIFOF_I #(Mem_Rsp)               fi_DMem_S_rsp;
    interface FIFOF_O #(Retire_to_DMem_Commit) fo_DMem_S_commit;
@@ -98,6 +105,23 @@ deriving (Bits, Eq, FShow);
 
 Integer verbosity = 0;
 
+// [ATX] One entry per ATX instruction that has left the Retire queue
+// but whose accelerator result has not yet been consumed.
+//   commit=True:  retired (decoupled modes); result must be written to rd
+//   commit=False: squashed (wrong path); result must be discarded
+typedef struct {
+   Bool         commit;
+   Bool         has_rd;
+   Bit #(5)     rd;
+   Bit #(64)    inum;
+   Bit #(XLEN)  pc;
+   Bit #(32)    instr;
+} ATX_Late
+deriving (Bits, FShow);
+
+// Max number of ATX results outstanding after their instrs left Retire
+typedef 8 ATX_Late_Depth;
+
 // ****************************************************************
 
 (* synthesize *)
@@ -116,6 +140,11 @@ module mkRetire (Retire_IFC);
    FIFOF #(EX_Control_to_Retire)  f_EX_Control_to_Retire <- mkPipelineFIFOF;
    FIFOF #(EX_to_Retire)          f_EX_Int_to_Retire     <- mkPipelineFIFOF;
    FIFOF #(Mem_Rsp)               f_DMem_S_rsp           <- mkPipelineFIFOF;
+
+   // [ATX]
+   FIFOF #(ATX_Result)            f_ATX_result   <- mkFIFOF;
+   FIFOF #(ATX_Decision)          f_ATX_decision <- mkSizedFIFOF (4);
+   FIFOF #(ATX_Late)              f_atx_late     <- mkSizedFIFOF (valueOf (ATX_Late_Depth));
 
    // Forward out
    FIFOF #(Retire_to_DMem_Commit) f_DMem_S_commit  <- mkBypassFIFOF;
@@ -251,6 +280,10 @@ module mkRetire (Retire_IFC);
    Bool is_Control = (x_rr_to_retire.exec_tag == EXEC_TAG_CONTROL);
    Bool is_Int     = (x_rr_to_retire.exec_tag == EXEC_TAG_INT);
    Bool is_DMem    = (x_rr_to_retire.exec_tag == EXEC_TAG_DMEM);
+   Bool is_ATX     = (x_rr_to_retire.exec_tag == EXEC_TAG_ATX);
+   ATX_Mode atx_mode = unpack (x_rr_to_retire.instr [13:12]);
+   // In-order completion: the ATX instr retires only after its result returns
+   Bool atx_inorder  = ((atx_mode == ATX_B) || (atx_mode == ATX_NB));
 
    // Interrupt
    //     Tuple2 #(Bool, Bit #(4))
@@ -264,6 +297,7 @@ module mkRetire (Retire_IFC);
    Bool retire_Control          = (retire_PIPE && is_Control);
    Bool retire_Int              = (retire_PIPE && is_Int);
    Bool retire_DMem             = (retire_PIPE && is_DMem);
+   Bool retire_ATX              = (retire_PIPE && is_ATX);
 
    // ================================================================
    // Take interrupt (MODE_PIPE; not wrong-path; can take interrupt)
@@ -301,6 +335,17 @@ module mkRetire (Retire_IFC);
 	 let mem_rsp <- pop_o (to_FIFOF_O (f_DMem_S_rsp));
 	 // Send 'discard' (False) to store-buf, if needed
 	 fa_retire_store_buf (x_rr_to_retire, mem_rsp, False);
+      end
+      // [ATX] Squash: tell the accelerator (so it can abort the task),
+      // and remember to discard the task's result when it arrives.
+      if (is_ATX) begin
+	 f_ATX_decision.enq (False);
+	 f_atx_late.enq (ATX_Late {commit: False,
+				   has_rd: x_rr_to_retire.has_rd,
+				   rd:     instr_rd (x_rr_to_retire.instr),
+				   inum:   x_rr_to_retire.xtra.inum,
+				   pc:     x_rr_to_retire.pc,
+				   instr:  x_rr_to_retire.instr});
       end
 
       // ---------------- DEBUG
@@ -517,6 +562,98 @@ module mkRetire (Retire_IFC);
    endrule
 
    // ================================================================
+   // [ATX] Retire ATX instructions
+
+   function Action fa_retire_ATX_common (Bit #(XLEN) rd_val);
+      action
+	 f_RR_to_Retire.deq;
+	 f_ATX_decision.enq (True);    // commit token to the accelerator
+
+	 Bool mispredicted = (x_rr_to_retire.predicted_pc
+			      != x_rr_to_retire.fallthru_pc);
+	 fa_redirect_Fetch (mispredicted,
+			    (rg_runstate == S5_HALTREQ),
+			    x_rr_to_retire,
+			    x_rr_to_retire.fallthru_pc);
+	 csrs.ma_incr_instret;
+	 let epoch = (mispredicted ? rg_epoch + 1 : rg_epoch);
+	 let x2 = EX_to_Retire {exception: False, cause: ?, tval: 0, data: rd_val,
+				xtra: EX_to_Retire_Xtra {inum:  x_rr_to_retire.xtra.inum,
+							 pc:    x_rr_to_retire.pc,
+							 instr: x_rr_to_retire.instr}};
+	 rvfi_report.rvfi_Int (x_rr_to_retire, x2, csrs.mv_instret, epoch);
+      endaction
+   endfunction
+
+   // ----------------
+   // In-order completion (ATX_B, ATX_NB): wait for the task result,
+   // write rd, then retire (like a long-latency load).
+   // f_atx_late must be empty so that the head result belongs to this instr.
+
+   rule rl_Retire_ATX_inorder (retire_ATX
+			       && atx_inorder
+			       && (! f_atx_late.notEmpty));
+      let r <- pop_o (to_FIFOF_O (f_ATX_result));
+      fa_update_rd (x_rr_to_retire, True, r.data);
+      fa_retire_ATX_common (r.data);
+
+      if (r.aborted) begin
+	 // IMPOSSIBLE: correct-path tasks are never aborted
+	 $display ("INTERNAL_ERROR: S5_Retire: aborted result for correct-path ATX I_%0d",
+		   x_rr_to_retire.xtra.inum);
+	 $finish (1);
+      end
+
+      wr_log (rg_flog, $format ("CPU.S5.rl_Retire_ATX_inorder: rd_val %08h\n    ", r.data,
+				fshow_RR_to_Retire (x_rr_to_retire)));
+      ftrace (rg_flog, x_rr_to_retire.xtra.inum, x_rr_to_retire.pc, x_rr_to_retire.instr,
+	      "RET.A", $format (""));
+   endrule
+
+   // ----------------
+   // Decoupled completion (ATX_NS, ATX_NBD): retire now; the result is
+   // written to rd later by rl_ATX_late.  rd stays reserved in the
+   // scoreboard until then, so dependent instrs stall (stall-on-use).
+
+   rule rl_Retire_ATX_decoupled (retire_ATX && (! atx_inorder));
+      f_atx_late.enq (ATX_Late {commit: True,
+				has_rd: x_rr_to_retire.has_rd,
+				rd:     instr_rd (x_rr_to_retire.instr),
+				inum:   x_rr_to_retire.xtra.inum,
+				pc:     x_rr_to_retire.pc,
+				instr:  x_rr_to_retire.instr});
+      fa_retire_ATX_common (0);
+
+      wr_log (rg_flog, $format ("CPU.S5.rl_Retire_ATX_decoupled:\n    ",
+				fshow_RR_to_Retire (x_rr_to_retire)));
+      ftrace (rg_flog, x_rr_to_retire.xtra.inum, x_rr_to_retire.pc, x_rr_to_retire.instr,
+	      "RET.AD", $format (""));
+   endrule
+
+   // ----------------
+   // Late results: write back (committed) or discard (squashed)
+
+   rule rl_ATX_late;
+      let l <- pop_o (to_FIFOF_O (f_atx_late));
+      let r <- pop_o (to_FIFOF_O (f_ATX_result));
+
+      if (l.commit && l.has_rd) begin
+	 let y = RW_from_Retire {rd:     l.rd,
+				 commit: True,
+				 data:   r.data,
+				 xtra: RW_from_Retire_Xtra {inum:  l.inum,
+							    pc:    l.pc,
+							    instr: l.instr}};
+	 f_RW_from_Retire.enq (y);
+      end
+
+      wr_log (rg_flog, $format ("CPU.S5.rl_ATX_late: I_%0d commit:%0d rd:%0d data:%08h aborted:%0d",
+				l.inum, l.commit, l.rd, r.data, r.aborted));
+      ftrace (rg_flog, l.inum, l.pc, l.instr,
+	      (l.commit ? "ATX.WB" : "ATX.drop"), $format (""));
+   endrule
+
+   // ================================================================
    // Retire EX DMem pipe, not deferred (speculative)
 
    rule rl_Retire_EX_DMem (retire_DMem
@@ -586,7 +723,13 @@ module mkRetire (Retire_IFC);
    // ================================================================
    // Retire EX DMem pipe: deferred (non-speculative)
 
+   // [ATX] A FENCE also waits for all outstanding (decoupled) ATX tasks to
+   // finish, so that younger stores cannot overtake older ATX task loads.
+   Bool fence_waits_for_ATX = (is_FENCE (x_rr_to_retire.instr)
+			       && f_atx_late.notEmpty);
+
    rule rl_Retire_DMem_deferred (retire_DMem
+				 && (! fence_waits_for_ATX)
 				 && (f_DMem_S_rsp.first.rsp_type == MEM_REQ_DEFERRED));
       let x2 <- pop_o (to_FIFOF_O (f_DMem_S_rsp));
 
@@ -686,6 +829,10 @@ module mkRetire (Retire_IFC);
    // ================================================================
    // All exceptions
 
+   // [ATX] Late (decoupled) ATX writebacks share the register-write path
+   // with normal retirement; give them priority so consumers waiting on the
+   // scoreboard are released as early as possible.
+   (* descending_urgency = "rl_ATX_late, rl_Retire_wrong_path, rl_Retire_CSRRxx, rl_Retire_EX_Control, rl_Retire_EX_Int, rl_Retire_EX_DMem, rl_Retire_DMem_rsp, rl_Retire_ATX_inorder" *)
    rule rl_exception (rg_mode == MODE_EXCEPTION);
       f_RR_to_Retire.deq;
 
@@ -725,6 +872,12 @@ module mkRetire (Retire_IFC);
    interface fi_RR_to_Retire         = to_FIFOF_I (f_RR_to_Retire);
    interface fi_EX_Control_to_Retire = to_FIFOF_I (f_EX_Control_to_Retire);
    interface fi_EX_Int_to_Retire     = to_FIFOF_I (f_EX_Int_to_Retire);
+
+   // [ATX]
+   interface fi_ATX_result   = to_FIFOF_I (f_ATX_result);
+   interface fo_ATX_decision = to_FIFOF_O (f_ATX_decision);
+   method Epoch mv_epoch      = rg_epoch;
+   method Bool  mv_pipe_empty = (! f_RR_to_Retire.notEmpty);
 
    // DMem, speculative
    interface fi_DMem_S_rsp    = to_FIFOF_I (f_DMem_S_rsp);

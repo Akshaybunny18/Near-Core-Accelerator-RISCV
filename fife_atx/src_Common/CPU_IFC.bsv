@@ -42,6 +42,10 @@ interface CPU_IFC;
    interface FIFOF_O #(Mem_Req) fo_DMem_req;
    interface FIFOF_I #(Mem_Rsp) fi_DMem_rsp;
 
+   // [ATX] Near-core accelerator's dedicated (read-only) memory port
+   interface FIFOF_O #(Mem_Req) fo_ATX_mem_req;
+   interface FIFOF_I #(Mem_Rsp) fi_ATX_mem_rsp;
+
    // Set TIME
    (* always_ready, always_enabled *)
    method Action set_TIME (Bit #(64) t);

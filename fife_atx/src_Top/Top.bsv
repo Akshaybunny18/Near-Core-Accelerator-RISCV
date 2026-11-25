@@ -43,7 +43,10 @@ module mkTop (Empty);
 						    cpu.fo_DMem_req,
 						    cpu.fi_DMem_rsp,
 						    cpu.fo_dbg_to_mem_req,
-						    cpu.fi_dbg_from_mem_rsp);
+						    cpu.fi_dbg_from_mem_rsp,
+						    // [ATX] accelerator's read port
+						    cpu.fo_ATX_mem_req,
+						    cpu.fi_ATX_mem_rsp);
 
    Dbg_Stub_IFC dbg_stub <- mkDbg_Stub (cpu.fi_dbg_to_CPU_pkt,
 					cpu.fo_dbg_from_CPU_pkt);

@@ -141,6 +141,13 @@ function ActionValue #(Decode_to_RR)
       else if (is_legal_FENCE_I (instr)) begin
 	 y.opclass = OPCLASS_FENCE;
       end
+      // [ATX] near-core accelerator task: reads rs1, rs2; writes rd
+      else if (is_legal_ATX (instr)) begin
+	 y.opclass = OPCLASS_ATX;
+	 y.has_rs1 = True;
+	 y.has_rs2 = True;
+	 y.has_rd  = non_zero_rd;
+      end
       else begin
 	 y.exception = True;
 	 y.cause     = cause_ILLEGAL_INSTRUCTION;

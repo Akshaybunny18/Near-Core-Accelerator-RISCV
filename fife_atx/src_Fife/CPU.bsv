@@ -43,9 +43,11 @@ import S4_EX_Control :: *;
 import S4_EX_Int     :: *;
 import S5_Retire     :: *;
 
+import ATX_Accel     :: *;    // [ATX] near-core accelerator
+
 // ****************************************************************
 
-String cpu_name = "Fife v0.90 2025-07-12";
+String cpu_name = "Fife v0.90 2025-07-12 + ATX near-core accelerator";
 
 // ****************************************************************
 
@@ -62,6 +64,8 @@ module mkCPU (CPU_IFC);
    EX_Control_IFC  stage_EX_Control <- mkEX_Control;  // Branch, JAL, JALR
    EX_Int_IFC      stage_EX_Int     <- mkEX_Int;      // Integer ops
    Retire_IFC      stage_Retire     <- mkRetire;
+
+   ATX_Accel_IFC   atx_accel        <- mkATX_Accel;   // [ATX]
 
    // ----------------
    // Forward flow connections
@@ -82,6 +86,19 @@ module mkCPU (CPU_IFC);
 		 stage_Retire.fi_EX_Control_to_Retire);
    mkConnection (stage_EX_Int.fo_EX_Int_to_Retire,
 		 stage_Retire.fi_EX_Int_to_Retire);
+
+   // [ATX] RR (ATX port) -> accelerator -> Retire;  Retire -> accelerator (commit/squash)
+   mkConnection (stage_RR_WB.fo_RR_to_ATX,      atx_accel.fi_task);
+   mkConnection (atx_accel.fo_result,           stage_Retire.fi_ATX_result);
+   mkConnection (stage_Retire.fo_ATX_decision,  atx_accel.fi_decision);
+
+   // [ATX] Relay Retire status to RR (issue rules) and accelerator (squash detection)
+   (* fire_when_enabled, no_implicit_conditions *)
+   rule rl_relay_retire_status;
+      let e = stage_Retire.mv_epoch;
+      stage_RR_WB.set_retire_info (e, stage_Retire.mv_pipe_empty);
+      atx_accel.set_core_epoch (e);
+   endrule
 
    // ----------------
    // Backward flow connections
@@ -111,6 +128,7 @@ module mkCPU (CPU_IFC);
       stage_EX_Control.init (initial_params);
       stage_EX_Int.init (initial_params);
       stage_Retire.init (initial_params);
+      atx_accel.init (initial_params);
 
       $display ("================================================================");
       $display ("%s: starting execution at PC %0h",
@@ -137,6 +155,10 @@ module mkCPU (CPU_IFC);
    // DMem, non-speculative
    interface fo_DMem_req = stage_Retire.fo_DMem_req;
    interface fi_DMem_rsp = stage_Retire.fi_DMem_rsp;
+
+   // [ATX] accelerator memory port
+   interface fo_ATX_mem_req = atx_accel.fo_mem_req;
+   interface fi_ATX_mem_rsp = atx_accel.fi_mem_rsp;
 
    // Set TIME
    method Action set_TIME (Bit #(64) t) = stage_Retire.set_TIME (t);

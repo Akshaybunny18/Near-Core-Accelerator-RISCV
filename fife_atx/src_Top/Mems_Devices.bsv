@@ -42,7 +42,7 @@ endinterface
 
 // ****************************************************************
 
-typedef enum {CLIENT_IMEM, CLIENT_DMEM, CLIENT_MMIO} Client_ID
+typedef enum {CLIENT_IMEM, CLIENT_DMEM, CLIENT_MMIO, CLIENT_ATX} Client_ID
 deriving (Bits, Eq, FShow);
 
 module mkMems_Devices #(FIFOF_O #(Mem_Req) fo_IMem_req,
@@ -57,7 +57,11 @@ module mkMems_Devices #(FIFOF_O #(Mem_Req) fo_IMem_req,
 
 			// From/to remote debugger
 			FIFOF_O #(Mem_Req) fo_Dbg_req,
-			FIFOF_I #(Mem_Rsp) fi_Dbg_rsp)
+			FIFOF_I #(Mem_Rsp) fi_Dbg_rsp,
+
+			// [ATX] From/to the near-core accelerator (read-only)
+			FIFOF_O #(Mem_Req) fo_ATX_req,
+			FIFOF_I #(Mem_Rsp) fi_ATX_rsp)
                       (Mems_Devices_IFC);
 
    // Store buffer for speculative mem ops
@@ -67,6 +71,28 @@ module mkMems_Devices #(FIFOF_O #(Mem_Req) fo_IMem_req,
 
    Reg #(Bool)  rg_running <- mkReg (False);
    Reg #(File)  rg_logfile <- mkReg (InvalidFile);
+
+   // ****************************************************************
+   // [ATX] Memory latency model.
+   // Reads/writes are performed in the C model when the request is
+   // accepted; the response is delivered 'latency' cycles later.
+   //   DMEM_LAT: extra cycles on the core's data accesses (store-buffer
+   //             path; the core has at most one load outstanding)
+   //   ATX_LAT:  extra cycles on the accelerator's port (pipelined,
+   //             up to ATX_MLP reads outstanding)
+   // Both default to 0 (base Fife behavior for DMem).
+
+   Reg #(Bit #(64)) rg_now      <- mkReg (0);
+   Reg #(Bit #(32)) rg_dmem_lat <- mkReg (0);
+   Reg #(Bit #(32)) rg_atx_lat  <- mkReg (0);
+
+   FIFOF #(Tuple2 #(Bit #(64), Mem_Rsp)) f_dmem_delay <- mkSizedFIFOF (8);
+   FIFOF #(Tuple2 #(Bit #(64), Mem_Rsp)) f_atx_delay  <- mkSizedFIFOF (256);
+
+   (* fire_when_enabled, no_implicit_conditions *)
+   rule rl_tick;
+      rg_now <= rg_now + 1;
+   endrule
 
    // ****************************************************************
    // MTIME and MTIMECMP
@@ -150,15 +176,13 @@ module mkMems_Devices #(FIFOF_O #(Mem_Req) fo_IMem_req,
 
    // ================================================================
 
-   function Action fa_mem_req_rsp (FIFOF_O #(Mem_Req) fo_mem_req,
-				   FIFOF_I #(Mem_Rsp) fi_mem_rsp,
-				   Client_ID          client_id,
-				   Integer            verbosity);
-      action
+   function ActionValue #(Mem_Rsp) fav_mem_access (Mem_Req   mem_req,
+						    Client_ID client_id,
+						    Integer   verbosity);
+      actionvalue
 	 Mem_Rsp_Type mem_rsp_type = ?;
 	 Bit #(64)    rdata = ?;
 
-	 let mem_req <- pop_o (fo_mem_req);
 	 if (for_MTIME (mem_req)) begin
 	    if (verbosity_CLINT != 0) $display ("Accessing MTIME");
 	    match { .x, .y } <- fav_MTIME_MTIMECMP (mem_req, rg_MTIME);
@@ -192,7 +216,6 @@ module mkMems_Devices #(FIFOF_O #(Mem_Req) fo_IMem_req,
 				       pc:    mem_req.xtra.pc,
 				       instr: mem_req.xtra.instr}
 				    };
-	 fi_mem_rsp.enq (mem_rsp);
 
 	 if (verbosity != 0) begin
 	    wr_log (rg_logfile, $format ("mkMems_Devices: for client ", fshow (client_id)));
@@ -200,6 +223,18 @@ module mkMems_Devices #(FIFOF_O #(Mem_Req) fo_IMem_req,
 	    Bool show_data = (mem_req.req_type != funct5_STORE);
 	    wr_log_cont (rg_logfile, $format ("    ", fshow_Mem_Rsp (mem_rsp, show_data)));
 	 end
+	 return mem_rsp;
+      endactionvalue
+   endfunction
+
+   function Action fa_mem_req_rsp (FIFOF_O #(Mem_Req) fo_mem_req,
+				   FIFOF_I #(Mem_Rsp) fi_mem_rsp,
+				   Client_ID          client_id,
+				   Integer            verbosity);
+      action
+	 let mem_req <- pop_o (fo_mem_req);
+	 let mem_rsp <- fav_mem_access (mem_req, client_id, verbosity);
+	 fi_mem_rsp.enq (mem_rsp);
       endaction
    endfunction
 
@@ -208,10 +243,54 @@ module mkMems_Devices #(FIFOF_O #(Mem_Req) fo_IMem_req,
       fa_mem_req_rsp (fo_IMem_req, fi_IMem_rsp, CLIENT_IMEM, 0);
    endrule
 
-   // Speculative mem ops
-   rule rl_DMem_req_rsp (rg_running);
-      Bit #(32) client = 1;
+   // Speculative mem ops (core data accesses through the store buffer)
+   rule rl_DMem_req_rsp (rg_running && (rg_dmem_lat == 0));
       fa_mem_req_rsp (spec_sto_buf.fo_mem_req, spec_sto_buf.fi_mem_rsp, CLIENT_DMEM, 1);
+   endrule
+
+   rule rl_DMem_req_rsp_lat (rg_running && (rg_dmem_lat != 0));
+      let mem_req <- pop_o (spec_sto_buf.fo_mem_req);
+      let mem_rsp <- fav_mem_access (mem_req, CLIENT_DMEM, 1);
+      f_dmem_delay.enq (tuple2 (rg_now + zeroExtend (rg_dmem_lat), mem_rsp));
+   endrule
+
+   rule rl_DMem_delayed_rsp ((rg_dmem_lat != 0)
+			     && (tpl_1 (f_dmem_delay.first) <= rg_now));
+      spec_sto_buf.fi_mem_rsp.enq (tpl_2 (f_dmem_delay.first));
+      f_dmem_delay.deq;
+   endrule
+
+   // [ATX] Accelerator reads: dedicated, pipelined, read-only port.
+   // NOTE: this port does NOT look into the core's store buffer, so it
+   // only sees stores that have already been committed (retired).
+   rule rl_ATX_req_rsp (rg_running);
+      let mem_req <- pop_o (fo_ATX_req);
+      // Read-only, main-memory-only port: goes straight to the C memory
+      // model (no CLINT/MMIO devices), so it never conflicts with the
+      // core's DMem rule.  Non-load requests are rejected.
+      Bit #(96) result <- c_mems_devices_req_rsp (mem_req.xtra.inum,
+						  zeroExtend (pack (funct5_LOAD)),
+						  zeroExtend (pack (mem_req.size)),
+						  mem_req.addr,
+						  zeroExtend (pack (CLIENT_ATX)),
+						  0);
+      Mem_Rsp_Type rsp_type = ((mem_req.req_type == funct5_LOAD)
+			       ? unpack (truncate (result [31:0]))
+			       : MEM_RSP_ERR);
+      Mem_Rsp mem_rsp = Mem_Rsp {req_type: mem_req.req_type,
+				 size:     mem_req.size,
+				 addr:     mem_req.addr,
+				 rsp_type: rsp_type,
+				 data:     result [95:32],
+				 xtra: Mem_Rsp_Xtra {inum:  mem_req.xtra.inum,
+						     pc:    mem_req.xtra.pc,
+						     instr: mem_req.xtra.instr}};
+      f_atx_delay.enq (tuple2 (rg_now + zeroExtend (rg_atx_lat), mem_rsp));
+   endrule
+
+   rule rl_ATX_delayed_rsp (tpl_1 (f_atx_delay.first) <= rg_now);
+      fi_ATX_rsp.enq (tpl_2 (f_atx_delay.first));
+      f_atx_delay.deq;
    endrule
 
    // Non-speculative mem ops
@@ -229,7 +308,10 @@ module mkMems_Devices #(FIFOF_O #(Mem_Req) fo_IMem_req,
    // ================================================================
 
    (* descending_urgency =
-      "rl_IMem_req_rsp, rl_DMem_req_rsp, rl_MMIO_req_rsp, rl_Dbg_req_rsp, rl_count_MTIME" *)
+      "rl_IMem_req_rsp, rl_DMem_req_rsp, rl_DMem_req_rsp_lat, rl_MMIO_req_rsp, rl_Dbg_req_rsp, rl_count_MTIME" *)
+   // [ATX] Within a cycle, committed core stores reach memory before
+   // accelerator reads (the C-model calls happen in this order).
+   (* execution_order = "rl_DMem_req_rsp, rl_DMem_req_rsp_lat, rl_ATX_req_rsp" *)
    rule rl_count_MTIME;
       rg_MTIME <= rg_MTIME + 1;
 
@@ -247,6 +329,12 @@ module mkMems_Devices #(FIFOF_O #(Mem_Req) fo_IMem_req,
       rg_MTIME    <= 0;
       rg_MTIMECMP <= '1;
       rg_running <= True;
+
+      let dmem_lat <- c_get_param (0);
+      let atx_lat  <- c_get_param (1);
+      rg_dmem_lat <= dmem_lat;
+      rg_atx_lat  <= atx_lat;
+      $display ("Mems_Devices: DMEM_LAT=%0d ATX_LAT=%0d", dmem_lat, atx_lat);
    endmethod
 
    method ActionValue #(Bit #(64)) rd_MTIME;

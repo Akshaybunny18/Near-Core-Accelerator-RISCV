@@ -82,5 +82,16 @@ function Action wr_log2 (File  flog, Fmt fmt);
 endfunction
 
 // ****************************************************************
+// [ATX] Runtime parameters from the C model (environment variables)
+//   0: DMEM_LAT   extra latency (cycles) on core data accesses   (default 0)
+//   1: ATX_LAT    extra latency (cycles) on accelerator reads     (default 0)
+//   2: ATX_MLP    max outstanding accelerator reads               (default 8)
+//   3: ATX_ABORT  1 = abort squashed accelerator tasks early      (default 1)
+//   4: ATX_NENG   number of accelerator engines (PAccs), 1..4     (default 1)
+
+import "BDPI"
+function ActionValue #(Bit #(32)) c_get_param (Bit #(32) id);
+
+// ****************************************************************
 
 endpackage

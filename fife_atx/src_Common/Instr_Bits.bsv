@@ -285,6 +285,17 @@ function Bool is_legal_OP (Bit #(32) instr);
 endfunction
 
 // ----------------
+// [ATX] Accelerator Task Extension, in the custom-0 major opcode.
+// R-type: funct7 = VAcc (task type), funct3 = issue/completion mode (0..3)
+
+Bit #(7) opcode_CUSTOM_0 = 7'b_000_1011;
+
+function Bool is_legal_ATX (Bit #(32) instr);
+   return ((instr_opcode (instr) == opcode_CUSTOM_0)
+	   && (instr [14] == 1'b0));
+endfunction
+
+// ----------------
 // RV32 and RV64
 // Note: SLLI and SRxI have slightly different funct7 in RV32 and RV64
 

@@ -128,8 +128,31 @@ static UART_16550 *uart_p = NULL;
 
 #define ADDR_OFFSET_GPIO_TOHOST 0x0010
 
+// [ATX] Result printing for benchmarks:
+//   store tag   to GPIO+0x24, then
+//   store value to GPIO+0x20  => prints "RESULT <tag> <value>"
+#define ADDR_OFFSET_GPIO_PRINT_VAL 0x0020
+#define ADDR_OFFSET_GPIO_PRINT_TAG 0x0024
+
 static
 uint32_t rg_tohost = 0;
+
+static
+uint32_t rg_print_tag = 0;
+
+// ================================================================
+// [ATX] Runtime parameters, from environment variables
+
+uint32_t c_get_param (uint32_t id)
+{
+    static const char *names    [] = {"DMEM_LAT", "ATX_LAT", "ATX_MLP", "ATX_ABORT", "ATX_NENG"};
+    static const uint32_t dflts [] = {0,          0,         8,         1,           1};
+    if (id >= 5) return 0;
+    const char *s = getenv (names [id]);
+    uint32_t v = dflts [id];
+    if (s != NULL) v = (uint32_t) strtoul (s, NULL, 0);
+    return v;
+}
 
 // ================================================================
 // Print-functions for debugging
@@ -573,7 +596,17 @@ void c_mems_devices_req_rsp (uint8_t        *result_p,
 	    }
 	    uint32_t *p = (uint32_t *) wdata_p;
 	    uint32_t tohost_val = *p;
-	    
+
+	    // [ATX] benchmark result printing
+	    if (req_type == funct5_STORE) {
+		if (addr == (ADDR_BASE_GPIO + ADDR_OFFSET_GPIO_PRINT_TAG))
+		    rg_print_tag = tohost_val;
+		else if (addr == (ADDR_BASE_GPIO + ADDR_OFFSET_GPIO_PRINT_VAL)) {
+		    fprintf (stdout, "RESULT %u %u\n", rg_print_tag, tohost_val);
+		    fflush (stdout);
+		}
+	    }
+
 	    if ((addr == (ADDR_BASE_GPIO + ADDR_OFFSET_GPIO_TOHOST))
 		&& (req_type == funct5_STORE)
 		&& (tohost_val & 0x1)) {

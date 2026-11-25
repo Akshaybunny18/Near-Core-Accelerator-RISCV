@@ -45,9 +45,60 @@ typedef enum {OPCLASS_SYSTEM,     // EBREAK, ECALL, CSRRxx
               OPCLASS_CONTROL,    // BRANCH, JAL, JALR
 	      OPCLASS_INT,
 	      OPCLASS_MEM,        // LOAD, STORE, AMO
-	      OPCLASS_FENCE}      // FENCE
+	      OPCLASS_FENCE,      // FENCE
+	      OPCLASS_ATX}        // [ATX] near-core accelerator task (custom-0)
 OpClass
 deriving (Bits, Eq, FShow);
+
+// ================================================================
+// [ATX] Near-core accelerator (NCA) task extension.
+// Encoding: R-type, opcode custom-0 (0001011)
+//   funct7 = task type (Virtual-Accelerator id, "VAcc")
+//   funct3 = issue/completion policy (ATX_Mode, below); funct3[2] must be 0
+//   rs1, rs2 = task runtime constants (e.g., base address, length)
+//   rd       = task output register
+
+typedef enum {ATX_B,      // 0: Blocking: issue non-speculatively (pipeline drained),
+		          //    younger instrs stall until the task result is written back
+	      ATX_NS,     // 1: Non-speculative issue, non-blocking, decoupled completion
+		          //    (RoCC-like: issued when oldest, retires at once,
+		          //     result written back later under scoreboard protection)
+	      ATX_NB,     // 2: Speculative issue, non-blocking, in-order completion
+		          //    (ATX/TEPL-like: issued as soon as operands are ready,
+		          //     retires only when result has returned)
+	      ATX_NBD     // 3: Speculative issue, non-blocking, decoupled completion
+		          //    (retires at head without waiting; async writeback)
+} ATX_Mode
+deriving (Bits, Eq, FShow);
+
+// VAcc (task type) ids, in funct7
+Bit #(7) vacc_VSUM   = 0;    // sum of rs2 words starting at address rs1
+Bit #(7) vacc_ROWSUM = 1;    // CSR row sum: rs1 = &row_ptr[r], rs2 = &vals[0]
+                             //   (parent stream row_ptr[r..r+1] -> child stream vals[])
+Bit #(7) vacc_DELAY  = 2;    // synthetic: returns rs1 after rs2 cycles (no memory)
+Bit #(7) vacc_STATS  = 3;    // returns accelerator statistic counter #rs1
+
+typedef struct {
+   Bit #(7)     vacc;
+   ATX_Mode     mode;
+   Bit #(XLEN)  a;        // rs1 value
+   Bit #(XLEN)  b;        // rs2 value
+   Epoch        epoch;    // for squash detection
+   Bit #(64)    inum;     // debug
+   Bit #(XLEN)  pc;       // debug
+} ATX_Task
+deriving (Bits, FShow);
+
+typedef struct {
+   Bit #(XLEN)  data;
+   Bool         aborted;  // task was squashed in the accelerator (wrong-path)
+   Bit #(64)    inum;     // debug
+} ATX_Result
+deriving (Bits, FShow);
+
+// Retire -> accelerator: one token per ATX instruction, in program order
+//   True: committed;  False: squashed (wrong path)
+typedef Bool ATX_Decision;
 
 typedef struct {
    Bit #(XLEN)  pc;
@@ -82,7 +133,8 @@ deriving (Bits, FShow);
 typedef enum {EXEC_TAG_DIRECT,
 	      EXEC_TAG_CONTROL,
 	      EXEC_TAG_INT,
-	      EXEC_TAG_DMEM
+	      EXEC_TAG_DMEM,
+	      EXEC_TAG_ATX      // [ATX] result comes from the near-core accelerator
 } Exec_Tag
 deriving (Bits, Eq, FShow);
 
