@@ -1,0 +1,10 @@
+Exploring Near-Core Accelerator Integration in the Fife Processor	
+
+Study the ATX paper and implement a simplified near-core accelerator interface in Fife.
+ The accelerator reads input data through a dedicated request interface and returns its result to a processor register. 
+ Compare blocking execution with nonblocking execution that allows independent processor instructions to proceed. 
+ Investigate dependency tracking, memory ordering, completion handling, and performance.	
+ 
+ 
+"1. Gerogiannis, Eyerman, Torrellas, Heirman, ""ATX: Accelerator Task Extensions,"" ISCA 2026 (Sections II-IV).
+2. Gerogiannis et al., ""DECA: A Near-Core LLM Decompression Accelerator Grounded on a 3D Roofline Model,"" MICRO 2025 (Sections 5.2-5.3)."

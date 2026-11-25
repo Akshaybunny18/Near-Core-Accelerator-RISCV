@@ -1,0 +1,29 @@
+# Bluesim / bsc build products
+fife_atx/Build/Fife/build_b/
+fife_atx/Build/Fife/build_v/
+fife_atx/Build/Fife/C_for_bsim/
+fife_atx/Build/Fife/verilog/
+fife_atx/Build/Fife/exe_*
+fife_atx/Build/Fife/*.log
+fife_atx/Build/Fife/log.txt
+fife_atx/Build/Fife/test.memhex32
+fife_atx/src_Top/*.o
+fife_atx/vendor/EDB/*.o
+
+# generated programs (regenerate with sw/gen_*.py)
+/build/
+
+# LaTeX intermediates
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
+report/build*.log
+
+__pycache__/
+*.pyc
+
+# not for the public repo: course signup sheet (other students' names),
+# third-party papers (download from the authors' pages instead)
+ACA_Project_Signup.xlsx
+papers/

@@ -1,0 +1,5 @@
+# Keep LF endings: scripts and Makefiles are run under Linux/WSL
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+*.elf binary
