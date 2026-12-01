@@ -15,7 +15,7 @@ A live demo of about 15 minutes, plus a code walk-through. Everything runs from 
    ls fife_atx/Build/Fife/exe_Fife_RV32_bsim || bash scripts/build.sh
    ```
 3. Do one warm-up run so nothing surprises you: `python3 scripts/demo.py all --no-pause`
-4. Have open: `report/report.pdf` (Figures 1, 2, 3 and 5) and VS Code with the files in the code map below.
+4. Have open: `report/report.pdf` (the 5-page report) and `report/report_full.pdf` (Figures 1, 2, 3, 5 and 12) and VS Code with the files in the code map below.
 5. Make the terminal at least 110 columns wide (the timeline in Part 2 is wide).
 
 ## The 60-second pitch
@@ -46,7 +46,7 @@ Or run `python3 scripts/demo.py`, which pauses after each part.
 | 6 | `demo.py 6` | CSR kernel: core-only 18265 cycles; ATX 3.6x; pipelined NBD 6.9x | "Offloading the irregular loads gives about 3.6x in every mode. With software pipelining, only the decoupled modes double it, to about 6.9x." |
 | 7 | `demo.py 7` | 16x16 int8 matmul: core-only ~678k cycles; `atx.b` ~81x; `atx.nb` ~93x; `atx.nbd` ~135x; pipelined + 2 engines ~169x; wrong-path MatMul tasks never reach the unit | "This is our Part 1 MatMul unit, unchanged, plugged in as accelerator tasks. Unlike the others, these tasks *change state*, so they may fetch their data speculatively but are applied only after commit, in order. That makes completion handling even more important: in-order completion serializes the tasks, decoupled completion streams them." |
 
-Then show `report/report.pdf`: Fig. 3 (summary bars), Fig. 5 (overlap curves) and Fig. 12
+Then show `report/report_full.pdf`: Fig. 3 (summary bars), Fig. 5 (overlap curves) and Fig. 12
 (matrix multiply) as the quantitative backup.
 
 ## Code map ("show me where you did that")
@@ -73,7 +73,7 @@ Then show `report/report.pdf`: Fig. 3 (summary bars), Fig. 5 (overlap curves) an
 
 ## Which evidence backs which claim
 
-| Claim | Evidence |
+| Claim | Evidence (figure/table numbers refer to `report/report_full.pdf`) |
 |---|---|
 | Non-blocking hides latency, blocking does not | demo Part 2; report Fig. 5 (B1) |
 | In-order completion is weak in Fife | demo Part 2 (NB row); Fig. 5; summary Fig. 3 |
