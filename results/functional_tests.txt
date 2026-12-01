@@ -16,3 +16,5 @@ t06_mm_squash          OK     PASS           env={}  results: 1=252 2=8
 t06_mm_squash_neng2    OK     PASS           env={'ATX_NENG': '2', 'ATX_LAT': '7', 'DMEM_LAT': '5', 'ATX_MLP': '2'}  results: 1=252 2=8
 t06_mm_squash_neng4    OK     PASS           env={'ATX_NENG': '4', 'ATX_LAT': '7', 'DMEM_LAT': '5', 'ATX_MLP': '2'}  results: 1=252 2=8
 t06_mm_squash_noabort  OK     PASS           env={'ATX_ABORT': '0', 'ATX_NENG': '2'}  results: 1=252 2=8
+t07_commit_abort       OK     PASS           env={}  results: 1=0
+t07_commit_abort_neng2 OK     PASS           env={'ATX_NENG': '2'}  results: 1=0

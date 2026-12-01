@@ -341,7 +341,34 @@ def t_mm_squash():
     return p, {}, {1: nreq, 2: 8}
 
 
-TESTS = [t_basic, t_deps, t_squash, t_memorder, t_matmul, t_mm_squash]
+def t_commit_abort():
+    """Decoupled completion: a task whose instr has already RETIRED must not be
+    aborted when a younger branch redirects before the task's commit token has
+    reached the accelerator (regression test for the early-abort bug: the old
+    epoch test aborted it and rd silently became 0)."""
+    p = Prog('t07_commit_abort')
+    p.words('arr16', list(range(1, 17)))
+    n = 0
+    for m in ('atx.ns', 'atx.nbd'):
+        for task, setup, exp in (('delay', ('li a1, 77', 'li a2, 20'), 77),
+                                 ('vsum', ('la a1, arr16', 'li a2, 16'), 136)):
+            tgt = p.label('tgt')
+            p('# ---- %s %s retires, then a younger branch redirects' % (m, task))
+            p('li t0, 1', 'li a0, 0', 'li a5, 5', 'li a6, 30', *setup)
+            p('atx.nb s3, a5, a6, delay')        # older slow task: the ATX and the
+            p('%s a0, a1, a2, %s' % (m, task))   # branch queue behind it in Retire
+            p('bnez t0, %s' % tgt)               # taken -> redirect right after
+            p('li a0, 999')
+            p('%s:' % tgt)
+            p('add a0, a0, zero', 'add s3, s3, zero')
+            n += 1; p.check_eq('a0', exp, n)
+    p('li a1, 1', 'atx.b a0, a1, zero, stats')   # tasks aborted (must be 0)
+    p.print_reg(1, 'a0')
+    p.halt_pass()
+    return p, {}, {1: 0}
+
+
+TESTS = [t_basic, t_deps, t_squash, t_memorder, t_matmul, t_mm_squash, t_commit_abort]
 
 
 def main():
@@ -366,6 +393,8 @@ def main():
             for ne in ('2', '4'):
                 manifest.append(dict(base, name='%s_neng%s' % (p.name, ne),
                                      env={'ATX_NENG': ne, 'ATX_LAT': '7', 'DMEM_LAT': '5', 'ATX_MLP': '2'}))
+        if p.name == 't07_commit_abort':
+            manifest.append(dict(base, name=p.name + '_neng2', env={'ATX_NENG': '2'}))
         if p.name == 't06_mm_squash':
             manifest.append(dict(base, name=p.name + '_noabort', env={'ATX_ABORT': '0', 'ATX_NENG': '2'}))
         # memory-order test also with zero extra latency (RAW-B window shrinks)
