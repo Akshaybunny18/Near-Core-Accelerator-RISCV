@@ -4,7 +4,8 @@
 
 This project studies the ATX paper (Gerogiannis, Eyerman, Torrellas, Heirman, *ATX: Accelerator Task Extensions*, ISCA 2026) and the DECA paper (MICRO 2025, Secs. 5.2–5.3), and implements a simplified **near-core accelerator (NCA) interface** in **Fife**, the pipelined RV32I teaching CPU written in Bluespec. The accelerator reads its input data through a **dedicated request interface** and returns its result to a processor register. We compare **blocking** execution with **non-blocking** execution that lets independent instructions proceed, and we study **dependency tracking, memory ordering, completion handling and performance**.
 
-**Report:** [`report/report.pdf`](report/report.pdf) (survey + design + results, 17 pages).
+**Report:** [`report/report.pdf`](report/report.pdf) (survey + design + results, incl. the MatMul unit, 20 pages) · focused write-up on blocking vs. non-blocking, dependency tracking, memory ordering and completion: [`report/blocking_vs_nonblocking.md`](report/blocking_vs_nonblocking.md).  
+**Live demo:** [`DEMO.md`](DEMO.md) (run-sheet + likely questions) · `python3 scripts/demo.py` (7 parts) · recorded run in `results/demo_output.txt`.
 
 ## What was built
 

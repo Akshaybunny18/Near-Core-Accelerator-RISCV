@@ -1,0 +1,189 @@
+
+==============================================================================
+PART 1: The new instruction
+==============================================================================
+  > A custom RISC-V instruction (custom-0 opcode) that hands a TASK to the accelerator.
+  > rs1/rs2 carry the task arguments, rd receives the 32-bit result.
+  > The accelerator reads memory by itself through its OWN port.
+
+la   a1, arr          # a1 = address of 16 numbers (1..16)
+li   a2, 16           # a2 = how many
+atx.nbd a0, a1, a2, vsum   # a0 = sum computed by the accelerator
+
+  encoding of the atx instruction: 0x00c5b50b
+    funct7 (task)  = 0  (vsum)
+    rs2 = x12, rs1 = x11, funct3 (mode) = 3 (nbd), rd = x10, opcode = 0b0001011 (custom-0)
+
+  run on the simulated CPU:
+    vsum(1..16)              = 136   (expected 136)
+    rowsum(row 0 of a sparse matrix: 1+2+3) = 6   (expected 6)
+    program status: PASS
+
+==============================================================================
+PART 2: Blocking vs non-blocking, cycle by cycle (from the hardware trace)
+==============================================================================
+  > Program: one accelerator task (30 cycles) -> 8 independent adds -> use the result.
+  > Each row is one instruction; time runs left to right (1 char = 1 cycle).
+  > Legend:  s = stalled in dispatch   D = dispatched   - = executing   R = retired
+  >          A = accelerator busy      W = result written to the register
+
+atx.b  (blocking): last instruction done at cycle 61
+  atx.b a0, s0, s1, delay   |s sDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARW
+  addi t0, zero, 0          |    sssssssssssssssssssssssssssssssssss D-RW
+  addi t1, zero, 1          |                                         D-RW
+  addi t2, zero, 2          |                                          D-RW
+  addi t3, zero, 3          |                                              D-RW
+  addi t4, zero, 4          |                                               D-RW
+  addi a1, zero, 5          |                                                D-RW
+  addi a2, zero, 6          |                                                    D-RW
+  addi a3, zero, 7          |                                                     D-RW
+  add s2, s2, a0            |                                                      D-RW
+  addi s3, s2, 1            |                                                          D-RW
+
+atx.ns  (non-speculative issue, decoupled completion): last instruction done at cycle 47
+  atx.ns a0, s0, s1, delay  |s sDRAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAW
+  addi t0, zero, 0          |    D-RW
+  addi t1, zero, 1          |     D-RW
+  addi t2, zero, 2          |      D-RW
+  addi t3, zero, 3          |          D-RW
+  addi t4, zero, 4          |           D-RW
+  addi a1, zero, 5          |            D-RW
+  addi a2, zero, 6          |                D-RW
+  addi a3, zero, 7          |                 D-RW
+  add s2, s2, a0            |                  s  ssssssssssssssssss D-RW
+  addi s3, s2, 1            |                                         ss D-RW
+
+atx.nb  (speculative issue, in-order completion): last instruction done at cycle 58
+  atx.nb a0, s0, s1, delay  |s sDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARW
+  addi t0, zero, 0          |    D----------------------------------RW
+  addi t1, zero, 1          |     D----------------------------------RW
+  addi t2, zero, 2          |      D----------------------------------RW
+  addi t3, zero, 3          |       D----------------------------------RW
+  addi t4, zero, 4          |                                            D-RW
+  addi a1, zero, 5          |                                             D-RW
+  addi a2, zero, 6          |                                              D-RW
+  addi a3, zero, 7          |                                                  D-RW
+  add s2, s2, a0            |                                                   D-RW
+  addi s3, s2, 1            |                                                    s  D-RW
+
+atx.nbd  (speculative issue, decoupled completion): last instruction done at cycle 47
+  atx.nbd a0, s0, s1, delay |s sDRAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAW
+  addi t0, zero, 0          |    D-RW
+  addi t1, zero, 1          |     D-RW
+  addi t2, zero, 2          |      D-RW
+  addi t3, zero, 3          |          D-RW
+  addi t4, zero, 4          |           D-RW
+  addi a1, zero, 5          |            D-RW
+  addi a2, zero, 6          |                D-RW
+  addi a3, zero, 7          |                 D-RW
+  add s2, s2, a0            |                  s  ssssssssssssssssss D-RW
+  addi s3, s2, 1            |                                         ss D-RW
+
+  summary (cycles from task issue until the dependent instruction is done):
+    atx.b     61  ##############################
+    atx.ns    47  #######################
+    atx.nb    58  #############################
+    atx.nbd   47  #######################
+
+==============================================================================
+PART 3: Correctness: functional test suite
+==============================================================================
+  > Every mode, 1/2/4 engines: results, RAW/WAW dependences, rd=x0, squashes,
+  > memory-ordering hazards. Each test self-checks and ends with PASS or FAIL.
+
+t01_basic              OK     PASS           env={}  results: 1=24
+t01_basic_neng2        OK     PASS           env={'ATX_NENG': '2', 'ATX_LAT': '7', 'DMEM_LAT': '5'}  results: 1=24
+t01_basic_neng4        OK     PASS           env={'ATX_NENG': '4', 'ATX_LAT': '7', 'DMEM_LAT': '5'}  results: 1=24
+t02_deps               OK     PASS           env={}  results: 
+t02_deps_neng2         OK     PASS           env={'ATX_NENG': '2', 'ATX_LAT': '7', 'DMEM_LAT': '5'}  results: 
+t02_deps_neng4         OK     PASS           env={'ATX_NENG': '4', 'ATX_LAT': '7', 'DMEM_LAT': '5'}  results: 
+t03_squash             OK     PASS           env={}  results: 1=2 2=2 3=8 10=30 11=30 12=30 13=29
+t03_squash_noabort     OK     PASS           env={'ATX_ABORT': '0'}  results: 1=0 2=2 3=8 10=30 11=30 12=2016 13=2016
+t03_squash_neng2       OK     PASS           env={'ATX_NENG': '2'}  results: 1=2 2=2 3=8 10=30 11=30 12=30 13=29
+t04_memorder           OK     PASS           env={'DMEM_LAT': '30', 'ATX_LAT': '10', 'ATX_MLP': '1', 'ATX_NENG': '2'}  results: 1=100 2=100 3=100 4=100 5=100 6=100 11=64 12=1063 13=64 14=1063 15=64 16=64 21=1 22=100 23=1 24=100 25=100 26=100
+t04_memorder_lat0      OK     PASS           env={'DMEM_LAT': '0', 'ATX_LAT': '0', 'ATX_MLP': '8', 'ATX_NENG': '2'}  results: 1=100 2=100 3=100 4=100 5=100 6=100 11=64 12=1063 13=64 14=1063 15=64 16=64 21=1 22=100 23=1 24=100 25=100 26=100
+t05_matmul             OK     PASS           env={}  results: 1=544
+t05_matmul_neng2       OK     PASS           env={'ATX_NENG': '2', 'ATX_LAT': '7', 'DMEM_LAT': '5', 'ATX_MLP': '2'}  results: 1=544
+t05_matmul_neng4       OK     PASS           env={'ATX_NENG': '4', 'ATX_LAT': '7', 'DMEM_LAT': '5', 'ATX_MLP': '2'}  results: 1=544
+t06_mm_squash          OK     PASS           env={}  results: 1=252 2=8
+t06_mm_squash_neng2    OK     PASS           env={'ATX_NENG': '2', 'ATX_LAT': '7', 'DMEM_LAT': '5', 'ATX_MLP': '2'}  results: 1=252 2=8
+t06_mm_squash_neng4    OK     PASS           env={'ATX_NENG': '4', 'ATX_LAT': '7', 'DMEM_LAT': '5', 'ATX_MLP': '2'}  results: 1=252 2=8
+t06_mm_squash_noabort  OK     PASS           env={'ATX_ABORT': '0', 'ATX_NENG': '2'}  results: 1=252 2=8
+t07_commit_abort       OK     PASS           env={}  results: 1=0
+t07_commit_abort_neng2 OK     PASS           env={'ATX_NENG': '2'}  results: 1=0
+ALL TESTS PASSED
+
+==============================================================================
+PART 4: Memory ordering: the accelerator does not see the store buffer
+==============================================================================
+  > RAW: an older store is still in the store buffer when a SPECULATIVELY issued
+  >      task reads the same address -> the task sees the OLD value (1 instead of 100).
+  > WAR: with DECOUPLED completion the atx retires early, so a YOUNGER store can reach
+  >      memory before the task has read it -> the task sees the NEW value (1063, not 64).
+  > A FENCE (with the semantics we added) fixes both.
+
+  RAW  (correct = 100)        no fence      with fence
+    atx.b                     100 ok             -        
+    atx.ns                    100 ok             -        
+    atx.nb                      1 hazard!      100 ok     
+    atx.nbd                     1 hazard!      100 ok     
+
+  WAR  (correct = 64)         no fence      with fence
+    atx.b                      64 ok             -        
+    atx.ns                   1063 hazard!       64 ok     
+    atx.nb                     64 ok             -        
+    atx.nbd                  1063 hazard!       64 ok     
+
+  -> RAW needs speculative issue; WAR needs decoupled completion; FENCE fixes both.
+
+==============================================================================
+PART 5: Squash: an atx on a mispredicted path
+==============================================================================
+  > Fife predicts PC+4, so the instruction after a taken branch is on the WRONG path.
+  > We put a 2000-cycle atx there. Architecturally it must vanish (a0 unchanged),
+  > and with early abort it must not delay the next real task.
+
+  ATX_ABORT=1  status PASS   wrong-path tasks launched/aborted: 2/2
+     cycles until the next task finishes:  B=30  NS=30  NB=30  NBD=29
+  ATX_ABORT=0  status PASS   wrong-path tasks launched/aborted: 2/0
+     cycles until the next task finishes:  B=30  NS=30  NB=2016  NBD=2016
+
+  -> B/NS never launch wrong-path work; NB/NBD launch it speculatively and abort it.
+
+==============================================================================
+PART 6: Performance: CSR sparse row-sum kernel (64 rows) + core post-processing
+==============================================================================
+  > Core-only: the CPU walks the sparse rows with its own (one-at-a-time) loads.
+  > ATX: one atx rowsum per row; the accelerator streams the row with many loads in flight.
+  > Memory latency 10 cycles, 2 accelerator engines.
+
+  core-only                            18265 cycles   1.00x
+  atx.b (simple loop)                   5115 cycles   3.57x  ##############
+  atx.ns (simple loop)                  5051 cycles   3.62x  ##############
+  atx.nb (simple loop)                  4923 cycles   3.71x  ##############
+  atx.nbd (simple loop)                 4859 cycles   3.76x  ###############
+  atx.b (pipelined loop)                5060 cycles   3.61x  ##############
+  atx.ns (pipelined loop)               2724 cycles   6.71x  ##########################
+  atx.nb (pipelined loop)               4676 cycles   3.91x  ###############
+  atx.nbd (pipelined loop)              2639 cycles   6.92x  ###########################
+
+  -> offloading alone: ~3.6x; + non-blocking with decoupled completion: ~6.9x
+
+==============================================================================
+PART 7: Matrix multiply on our Part 1 MatMul unit (stateful tasks)
+==============================================================================
+  > The Part 1 unit (C += A x B, 4x4 int8 tiles) sits behind the accelerator, unchanged.
+  > Its tasks CHANGE STATE (mul accumulates, rdc is a destructive read), so they may read
+  > their tile data speculatively but are applied to the unit only after COMMIT, in order.
+  > 16x16 int8 matmul; the core has no multiply instruction (RV32I), so it multiplies in software.
+
+  core-only (software multiply)          677902 cycles     1x
+  atx.b, simple, 1 engine                  8407 cycles    81x  ################
+  atx.nb, simple, 1 engine                 7301 cycles    93x  ##################
+  atx.nbd, simple, 1 engine                5029 cycles   135x  ##########################
+  atx.nbd, pipelined, 2 engines            4013 cycles   169x  #################################
+
+  wrong-path MatMul tasks (t06, abort OFF): PASS -- C unchanged; 8 squash tokens;
+  exactly 252 requests reached the unit (= the correct-path count, none from wrong paths)
+
+  -> the unit gives ~80x even blocking; decoupled completion + 2 engines: ~169x
