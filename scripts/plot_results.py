@@ -142,7 +142,8 @@ for ax, code, title in zip(axs, ['simple', 'pipe'], ['simple loop', 'software-pi
                               and r['neng'] == '2' and r['mode'] == m) for l in lats]
         line(ax, [int(l) for l in lats], ys, m, label=(code == 'pipe'))
     ax.axhline(1, color=INK2, lw=0.8, ls=':')
-    ax.text(40, 1.12, 'core-only = 1x', color=INK2, ha='right', va='bottom', fontsize=7.5)
+    if code == 'simple':
+        ax.text(40, 1.12, 'core-only = 1x', color=INK2, ha='right', va='bottom', fontsize=7.5)
     ax.set_xlabel('memory latency (cycles, core and accelerator)')
     ax.set_title(title + ' (2 engines)', fontsize=9, color=INK)
     ax.set_ylim(0, 8)
@@ -254,5 +255,30 @@ ax.set_ylabel('speedup over core-only')
 ax.set_ylim(0, 8)
 ax.legend(fontsize=7, loc='lower right', handlelength=3.2)
 save(fig, 'b4_engines')
+
+# ---------------- Fig: B5 [MM] matrix multiply on the Part 1 unit, speedup over core
+b5 = [r for r in (_all if '_all' in globals() else []) if r['bench'] == 'b5']
+if b5:
+    fig, axs = plt.subplots(1, 2, figsize=(7.2, 2.8), sharey=True)
+    for ax, lat in zip(axs, ['0', '10']):
+        core = cyc(b5, mode='core', N='16', lat=lat)
+        w = 0.36
+        for j, (code, ne, lab, hollow) in enumerate([('simple', '1', 'simple loop, 1 engine', True),
+                                                      ('pipe', '2', 'pipelined, 2 engines', False)]):
+            ys = [core / cyc(b5, mode=m, code=code, neng=ne, N='16', lat=lat) for m in MODES]
+            xs = [i + (j - 0.5) * (w + 0.03) for i in range(len(MODES))]
+            for x, y, m in zip(xs, ys, MODES):
+                ax.bar(x, y, width=w, color=SURFACE if hollow else COLOR[m], edgecolor=COLOR[m],
+                       linewidth=1.4 if hollow else 1.0, hatch='////' if hollow else None,
+                       label=lab if m == 'atx.b' else None)
+                ax.text(x, y + 2, '%d' % round(y), ha='center', va='bottom', fontsize=6.5, color=INK2)
+        ax.set_xticks(range(len(MODES)))
+        ax.set_xticklabels(['B', 'NS', 'NB', 'NBD'])
+        ax.set_title('16x16 int8 matmul, memory latency %s' % lat, fontsize=9, color=INK)
+        ax.grid(axis='x', visible=False)
+        ax.set_ylim(0, 230)
+    axs[0].set_ylabel('speedup over core-only\n(software multiply)')
+    axs[0].legend(fontsize=7, loc='upper left', ncol=2)
+    save(fig, 'b5_matmul')
 
 print('figures written to', FIGS)

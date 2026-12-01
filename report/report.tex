@@ -62,6 +62,11 @@ All functional tests pass (including wrong-path squashes with 1, 2 and 4 engines
 we reproduce both memory-ordering hazards predicted by the ATX paper (a speculatively
 issued task reading stale data past an un-committed store, and, with decoupled completion,
 a younger store overtaking a task's reads); a FENCE with the right semantics removes both.
+We also integrate our course Part~1 matrix-multiply unit as \emph{stateful} ATX tasks. These
+cannot be speculative: they read their inputs speculatively but are applied to the unit only
+after commit, in program order. A $16\times16$ int8 matrix product then runs
+$81$--$169\times$ faster than in software on the core. Building it exposed a subtle bug in
+our early-abort logic (a squash decision overriding a commit), which we describe and fix.
 On a CSR sparse-row-sum kernel the accelerator is $3.3$--$3.8\times$ faster than the core
 alone, and non-blocking execution with decoupled completion and software pipelining raises
 this to $5.7$--$7.2\times$ (two engines); on task streams, non-blocking issue scales with the number of
@@ -109,20 +114,24 @@ associated hands-on component:
   dedicated request interface and returns a 32-bit result to a register. We implement and
   compare \emph{blocking} execution and three \emph{non-blocking} variants that let
   independent instructions proceed, and we study dependency tracking, memory ordering,
-  completion handling and performance with a functional test suite and 432 benchmark runs.
+  completion handling and performance with a functional test suite and 500 benchmark runs.
+  We also attach our Part~1 matrix-multiply unit as a \emph{stateful} accelerator.
 \end{enumerate}
 
 \paragraph{Contributions.}
 (1)~A structured survey that organizes prior designs along four axes: issue policy,
 blocking, completion, and ordering (Table~\ref{tab:axes}).
 (2)~A working Bluespec implementation in Fife: a custom-0 \code{atx} instruction with four
-policies, a multi-engine NCA with a dedicated read port, squash/abort, and fences
-($\approx$1000 lines of BSV; Section~\ref{sec:design}).
+policies, a multi-engine NCA with a dedicated read port, squash/abort, fences, and the
+Part~1 matrix-multiply unit as stateful tasks applied at commit
+($\approx$1250 lines of BSV; Section~\ref{sec:design}).
 (3)~Reproductions of the RAW and WAR memory-ordering hazards and of their fence fixes
 (Section~\ref{sec:memorder-results}).
 (4)~A quantitative comparison of the four policies on micro-benchmarks and a CSR kernel,
 which isolates the effect of \emph{completion handling} in an in-order,
 retire-time-writeback core (Section~\ref{sec:results}).
+(5)~A correctness lesson: early abort must never act on a task that has already committed
+(Section~\ref{sec:abortbug}).
 
 %=====================================================================
 \section{Survey: integrating accelerators with CPU cores}
@@ -548,12 +557,68 @@ scratchpad limit.
 \paragraph{Squash and abort.} Every task carries its sequence number and the epoch of its
 instruction. Retire sends one in-order token per ATX instruction (\emph{commit} or
 \emph{squash}), which the front end records in a 16-entry vector. An engine aborts its
-current task when either (i)~its token says \emph{squash}, or (ii)~it is still undecided
-and its epoch differs from Retire's current epoch. Condition (ii) proves the task is on a
-wrong path, because a redirect can only be caused by an \emph{older} instruction retiring.
-Aborting stops address generation, drains the in-flight reads, and returns an
-\emph{aborted} result, which Retire discards. Abort is an optimization (\code{ATX\_ABORT=0}
-disables it): correctness never depends on it.
+current task when either (i)~its token says \emph{squash}, or (ii)~it is still undecided,
+its mode uses \emph{in-order} completion (\atx{b}, \atx{nb}), and its epoch differs from
+Retire's current epoch. Condition (ii) proves the task is on a wrong path: the instruction is
+still in the pipeline, so a redirect can only have been caused by an \emph{older}
+instruction retiring. Aborting stops address generation, drains the in-flight reads, and
+returns an \emph{aborted} result, which Retire discards. \code{ATX\_ABORT=0} disables abort
+for stateless tasks.
+
+\paragraph{A correctness trap: squash must never override commit.}
+\label{sec:abortbug}
+Our first version applied condition (ii) to \emph{every} mode. With decoupled completion,
+however, the instruction may already have \emph{retired} while its commit token is still on
+its way to the accelerator (2--3 cycles). If a \emph{younger} taken branch retires inside
+that window, the epoch changes, the accelerator aborts a task that is already committed, and
+the late-writeback rule wrote 0 into \code{rd}, silently. The bug surfaced while building the
+MatMul integration below. The fix: the epoch test applies only to in-order modes, decoupled
+tasks are aborted only by an explicit squash token, and Retire stops with an internal error if
+a committed task ever comes back aborted. The regression test \code{t07\_commit\_abort}
+reproduces the old failure. So abort is an optimization only as long as squash information
+is ordered after commit information; our earlier claim that ``correctness never depends on
+abort'' was too strong.
+
+\subsection{Stateful tasks: the Part~1 matrix-multiply unit}
+\label{sec:mm}
+
+To connect the project to the course mini-project, we attached our Part~1 \code{MatMul}
+unit (Design~C: $C \mathrel{+}= A\times B$ on $4\times4$ int8 tiles with int32
+accumulators, double-buffered A/B banks), \emph{unchanged}, behind the accelerator front end,
+shared by all engines. Each request of its interface becomes one ATX task:
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\code{funct7} & task & effect\\
+\midrule
+4, 5 & \code{lta}, \code{ltb} & load a $4\times4$ A or B tile from memory (\code{rs1} = base, \code{rs2} = row stride)\\
+6 & \code{mul} & $C \mathrel{+}= A\times B$\\
+8--15 & \code{lda0..3}, \code{ldb0..3} & load one A or B row from register \code{rs1}\\
+16--31 & \code{rdc00..33} & \code{rd} $:=$ $C[r][c]$, then $C[r][c]:=0$ (destructive read)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These tasks break the NCA premise: the unit has \emph{state}. \code{mul} accumulates,
+\code{rdc} clears, tile loads overwrite A/B. A wrong-path \code{mul} cannot simply be
+dropped after the fact. The accelerator therefore splits each task into a speculative part
+and a committed part:
+\begin{itemize}
+  \item an engine may read a tile's rows from memory \emph{speculatively}, into its private
+  staging buffer (state \code{MM\_READ}), because that has no visible effect;
+  \item it then waits (\code{MM\_WAIT}) until the task is \emph{committed} and is the oldest
+  uncollected task, so every older task has completed;
+  \item only then are the requests sent to the unit (\code{MM\_APPLY}), exactly once and
+  in program order. A squashed MatMul task is always dropped before this point, even with
+  \code{ATX\_ABORT=0}, and a committed one is never aborted.
+\end{itemize}
+For in-order completion (\atx{b}, \atx{nb}) this creates a cycle: the instruction waits at
+the head of Retire for a result that waits for its commit token. Retire therefore sends a
+MatMul task's commit token \emph{early}, as soon as the instruction reaches the head on the
+correct path, and holds off interrupts until it retires. This is the ``apply at commit''
+discipline of out-of-core accelerators, applied per task: data movement stays speculative,
+state changes do not.
 
 \subsection{Pipeline integration}
 
@@ -639,7 +704,7 @@ visible as warnings, and each would have silently destroyed performance:
   created a combinational cycle. Retire's queue status alone is sufficient (the bypass FIFO
   can hold an item only while Retire's queue is full).
 \end{itemize}
-In total the extension adds about 1000 lines of BSV/C (Table~\ref{tab:loc}).
+In total the extension adds about 1250 lines of BSV/C (Table~\ref{tab:loc}).
 
 \begin{table}[h]
 \centering\small
@@ -655,6 +720,8 @@ File & +lines & Purpose\\
 \code{src\_Common/*} (types, decode, dispatch) & 109 & ISA encoding, task packet\\
 \code{src\_Top/*} (memory, latency model, C) & 139 & dedicated port, delay lines, params, result printing\\
 \code{src\_Fife/CPU.bsv} & 24 & wiring\\
+MatMul integration (accel., Retire, types) & 247 & stateful tasks, apply at commit, abort fix\\
+\code{src\_MatMul/*} & 253 & Part~1 matrix-multiply unit (unchanged, reused)\\
 \midrule
 \code{sw/}, \code{scripts/} (Python) & 1338 & assembler, test/benchmark generators, runners, plots\\
 \bottomrule
@@ -675,7 +742,7 @@ after our changes.
 (\code{sw/gen\_tests.py}, \code{sw/gen\_bench.py}) and report values through a GPIO ``print''
 register that we added to the C memory model. Timed regions are bracketed with
 \code{rdcycle}, and every benchmark's checksum is compared with a Python reference: all
-\textbf{432} benchmark runs and 11 test configurations are correct.
+\textbf{500} benchmark runs and 20 test configurations are correct.
 
 \paragraph{Benchmarks.}
 \begin{description}[leftmargin=1.2em,style=nextline]
@@ -691,6 +758,11 @@ register that we added to the C memory model. Timed regions are bracketed with
   \textsf{ROWSUM} task (or the core's own load loop), then post-processing
   $y=((s\ll1)+r)\oplus(s\gg2)$, a store and a checksum update. Simple and
   software-pipelined code.
+  \item[B5 matrix multiply] $C=A\times B$ for $N\times N$ int8 matrices ($N=8, 16$) on the
+  Part~1 unit ($4\times4$ tiles: tile loads, \code{mul}, 16 \code{rdc} reads per output
+  tile), against a core-only triple loop. RV32I has no multiply instruction, so the core
+  multiplies with a shift-and-add subroutine. The pipelined variant issues the next tile's
+  loads (into the other bank) before reading out the current tile.
 \end{description}
 Unless stated otherwise: $\code{ATX\_MLP}=8$, $\code{ATX\_ABORT}=1$, and the core and the
 accelerator see the same memory latency.
@@ -725,6 +797,9 @@ Test & What is checked\\
 \code{t02\_deps} (+2, 4 engines) & RAW use right after issue; WAW (younger \code{li} to the same \code{rd} must win, also after a late writeback); \code{rd}=\code{x0}; three tasks in flight combined; a task whose \code{rs1} comes from the previous task\\
 \code{t03\_squash} (+no-abort, +2 engines) & an ATX on the fall-through path of a taken branch (always mispredicted in Fife) leaves \code{rd} unchanged; accelerator counters confirm launch/abort behaviour\\
 \code{t04\_memorder} (+zero latency) & RAW and WAR hazards with and without FENCE, for every mode (Table~\ref{tab:memorder})\\
+\code{t05\_matmul} (+2, 4 engines) & MatMul tasks: tiles from memory, strided sub-tiles, rows from registers, accumulation, destructive reads, mixed with other tasks\\
+\code{t06\_mm\_squash} (+2, 4 engines, +no-abort) & wrong-path MatMul tasks never reach the unit (C unchanged, request count exact), even with abort off\\
+\code{t07\_commit\_abort} (+2 engines) & a decoupled task that has already retired survives a younger redirect (regression test for the abort bug)\\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -734,7 +809,7 @@ Test & What is checked\\
 pipeline drains, the branch has redirected and the ATX's stale epoch identifies it as
 wrong-path. \atx{nb}/\atx{nbd} launch it speculatively, and the accelerator recorded 2
 launches and 2 aborts. With abort enabled, the next correct-path task completes
-\textbf{30 cycles} after the branch. With \code{ATX\_ABORT=0} it waits \textbf{2016 cycles}
+\textbf{29--30 cycles} after the branch. With \code{ATX\_ABORT=0} it waits \textbf{2016 cycles}
 behind the useless task (Fig.~\ref{fig:squash}). Speculative issue is only safe-and-cheap if squashes actually
 reach the accelerator, which is the role of ATX's squash signal and DECA's abort.
 
@@ -942,6 +1017,51 @@ Blocking execution gets nothing from the second engine.}
 \label{fig:b4eng}
 \end{figure}
 
+\subsection{Matrix multiply on the Part~1 unit (B5)}
+\label{sec:b5}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/b5_matmul.pdf}
+\caption{B5: $16\times16$ int8 matrix multiply on the Part~1 unit, speedup over the core
+doing it alone (software multiply). Blocking $<$ in-order completion $<$ decoupled
+completion; the second engine helps because tile reads of the next task overlap the
+current task's application.}
+\label{fig:b5}
+\end{figure}
+
+\begin{table}[h]
+\centering\small
+\caption{B5 cycles, $16\times16$ int8 matrix multiply (core-only: 677,902 cycles at memory
+latency 0, 788,494 at latency 10). Speedup over core-only in parentheses.}
+\label{tab:b5}
+\begin{tabular}{@{}rlrrrr@{}}
+\toprule
+Lat. & Code (engines) & \atx{b} & \atx{ns} & \atx{nb} & \atx{nbd}\\
+\midrule
+0  & simple (1)    & 8407 (81)  & 5127 (132) & 7301 (93)  & 5029 (135)\\
+0  & pipelined (2) & 8452 (80)  & 4201 (161) & 7172 (95)  & 4013 (169)\\
+10 & simple (1)    & 9559 (82)  & 6279 (126) & 8453 (93)  & 6181 (128)\\
+10 & pipelined (2) & 9604 (82)  & 4777 (165) & 7748 (102) & 4589 (172)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Fig.~\ref{fig:b5} and Table~\ref{tab:b5} show three effects:
+\begin{itemize}
+  \item \textbf{The unit itself is the first-order win} ($\approx$80$\times$ even when
+  blocking). RV32I has no \code{mul}, so the core spends hundreds of cycles per output
+  element, while the unit does a $4\times4\times4$ tile product per \code{mul} task.
+  \item \textbf{Ordering is the same as for stateless tasks}, for a new reason. Every
+  MatMul task must wait for its commit token. With in-order completion the next task cannot
+  be applied before this one retires, so tasks serialize through the head of Retire
+  (\atx{nb}: 93$\times$). With decoupled completion the instruction retires at once, its
+  token goes out immediately, and tasks stream into the unit (\atx{nbd}: 135$\times$).
+  \item \textbf{A second engine helps (to 169--172$\times$)} even though the unit is shared.
+  While one engine applies its requests, the next one is already reading its tile from
+  memory into its staging buffer. Blocking cannot use this (81$\times$ with 1 or 2 engines).
+\end{itemize}
+
 %=====================================================================
 \section{Discussion}
 
@@ -957,6 +1077,14 @@ because the ROB keeps the window open. In an in-order core with retire-time writ
 (retire early, write back under scoreboard protection) is what recovers the benefit. Its
 price is the WAR ordering hazard and imprecise accelerator errors, both of which we
 handled: the fence waits for outstanding tasks, and tasks cannot fault after issue.
+
+\paragraph{Stateful accelerators.}
+The MatMul integration shows where the NCA abstraction ends. ATX allows speculation because
+NCAs are stateless. A unit with state (an accumulator, a destructive read) can still use the
+NCA's dedicated data path speculatively, but its state changes must wait for commit, as for
+an OCA. The cost of this ``apply at commit'' rule depends on completion handling. With
+decoupled completion, commit happens almost at issue, so the cost is small (\atx{nbd} is
+within 3\% of \atx{ns}); with in-order completion it serializes the tasks.
 
 \paragraph{Speculation needs squash and ordering support.} Speculative issue is cheap only
 with (i)~fast squash delivery: without abort, one wrong-path 2000-cycle task delayed the
