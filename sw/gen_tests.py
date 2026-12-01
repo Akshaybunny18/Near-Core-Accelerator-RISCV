@@ -174,7 +174,174 @@ def t_memorder():
     return p, env, exp
 
 
-TESTS = [t_basic, t_deps, t_squash, t_memorder]
+# ----------------------------------------------------------------
+# [MM] Matrix-multiply tasks on the Part 1 unit (4x4x4, int8 -> int32)
+
+import random  # noqa: E402
+
+_rng = random.Random(2026)
+
+
+def mat(rows, cols, lo=-100, hi=100):
+    return [[_rng.randint(lo, hi) for _ in range(cols)] for _ in range(rows)]
+
+
+def matmul(a, b):
+    return [[sum(a[i][k] * b[k][j] for k in range(4)) for j in range(4)] for i in range(4)]
+
+
+def madd(x, y):
+    return [[x[i][j] + y[i][j] for j in range(4)] for i in range(4)]
+
+
+def row_words(m):
+    """int8 matrix -> one word per 4 elements, element j in byte j (memory order)"""
+    out = []
+    for row in m:
+        for c in range(0, len(row), 4):
+            out.append(sum((v & 0xFF) << (8 * j) for j, v in enumerate(row[c:c + 4])))
+    return out
+
+
+MM_A1, MM_B1, MM_A2, MM_B2 = mat(4, 4), mat(4, 4), mat(4, 4), mat(4, 4)
+MM_M8 = mat(8, 8)                       # 8x8 int8, row stride 8 bytes
+
+
+def mm_data(p):
+    for name, m in (('mA1', MM_A1), ('mB1', MM_B1), ('mA2', MM_A2), ('mB2', MM_B2), ('mM8', MM_M8)):
+        p.words(name, row_words(m))
+
+
+class Ctr:
+    def __init__(self):
+        self.n = 0
+
+
+def mm_tile(p, m, la_, lb_, stride=4):
+    """C += A*B with A, B tiles loaded from memory (9 MatMul requests)"""
+    p('la a1, %s' % la_, 'li a2, %d' % stride, '%s zero, a1, a2, lta' % m,
+      'la a1, %s' % lb_, '%s a0, a1, a2, ltb' % m,          # rd != 0: gets 0
+      '%s zero, zero, zero, mul' % m)
+    return 9
+
+
+def mm_check_c(p, m, c, ctr):
+    """read (and clear) all of C, check each element (16 MatMul requests)"""
+    for r in range(4):
+        for k in range(4):
+            p('%s a0, zero, zero, rdc%d%d' % (m, r, k))
+            ctr.n += 1
+            p.check_eq('a0', c[r][k], ctr.n)
+    return 16
+
+
+def t_matmul():
+    p = Prog('t05_matmul')
+    mm_data(p)
+    ctr = Ctr()
+    nreq = 0
+    for m in MODES:
+        p('# ---- %s: tiles from memory, C = A1*B1' % m)
+        nreq += mm_tile(p, m, 'mA1', 'mB1')
+        nreq += mm_check_c(p, m, matmul(MM_A1, MM_B1), ctr)
+        p('# ---- %s: READC cleared C' % m)
+        p('%s a0, zero, zero, rdc00' % m)
+        nreq += 1; ctr.n += 1; p.check_eq('a0', 0, ctr.n)
+        p('# ---- %s: accumulate, C = A1*B1 + A2*B2' % m)
+        nreq += mm_tile(p, m, 'mA1', 'mB1')
+        nreq += mm_tile(p, m, 'mA2', 'mB2')
+        nreq += mm_check_c(p, m, madd(matmul(MM_A1, MM_B1), matmul(MM_A2, MM_B2)), ctr)
+        p('# ---- %s: rows from registers (lda/ldb), C = A2*B1' % m)
+        for r, w in enumerate(row_words(MM_A2)):
+            p('li a1, %d' % w, '%s zero, a1, zero, lda%d' % (m, r))
+        for r, w in enumerate(row_words(MM_B1)):
+            p('li a1, %d' % w, '%s zero, a1, zero, ldb%d' % (m, r))
+        p('%s zero, zero, zero, mul' % m)
+        nreq += 9
+        nreq += mm_check_c(p, m, matmul(MM_A2, MM_B1), ctr)
+        p('# ---- %s: strided tiles of an 8x8 matrix, C = M[4:8,0:4] * M[0:4,4:8]' % m)
+        sa = [row[0:4] for row in MM_M8[4:8]]
+        sb = [row[4:8] for row in MM_M8[0:4]]
+        p('la a1, mM8', 'addi a1, a1, 32', 'li a2, 8', '%s zero, a1, a2, lta' % m,
+          'la a1, mM8', 'addi a1, a1, 4', '%s zero, a1, a2, ltb' % m,
+          '%s zero, zero, zero, mul' % m)
+        nreq += 9
+        nreq += mm_check_c(p, m, matmul(sa, sb), ctr)
+        p('# ---- %s: MM tasks interleaved with other tasks (in flight together)' % m)
+        p('la a1, mA1', 'li a2, 4', '%s zero, a1, a2, lta' % m,
+          'la a3, mB1', 'li a4, 4', '%s s1, a3, a4, vsum' % m,            # sum of B1 words
+          '%s zero, a3, a2, ltb' % m,
+          'li a5, 7', 'li a6, 20', '%s s2, a5, a6, delay' % m,
+          '%s zero, zero, zero, mul' % m,
+          '%s a0, zero, zero, rdc21' % m)
+        nreq += 10
+        ctr.n += 1; p.check_eq('a0', matmul(MM_A1, MM_B1)[2][1], ctr.n)
+        ctr.n += 1; p.check_eq('s1', sum(row_words(MM_B1)) & 0xFFFFFFFF, ctr.n)
+        ctr.n += 1; p.check_eq('s2', 7, ctr.n)
+        cc = matmul(MM_A1, MM_B1)
+        cc[2][1] = 0
+        nreq += mm_check_c(p, m, cc, ctr)                    # drain C for the next mode
+    p('li a1, 6', 'atx.b a0, a1, zero, stats')               # MatMul requests applied
+    p.print_reg(1, 'a0')
+    p.halt_pass()
+    return p, {}, {1: nreq}
+
+
+def t_mm_squash():
+    """MM tasks on a wrong path must never reach the MatMul unit (READC is
+    destructive, MUL accumulates, tile loads overwrite A/B).  Also: an MM
+    task that has retired (decoupled modes) must still be applied when a
+    younger branch redirects before its commit token reaches the
+    accelerator (the old early-abort bug)."""
+    p = Prog('t06_mm_squash')
+    mm_data(p)
+    ctr = Ctr()
+    nreq = 0
+    c1 = matmul(MM_A1, MM_B1)
+    for m in MODES:
+        tgt = p.label('tgt')
+        p('# ---- %s: MM tasks on the wrong path' % m)
+        nreq += mm_tile(p, m, 'mA1', 'mB1')                   # C = A1*B1
+        p('li t0, 1', 'la a1, mA2', 'li a2, 4', 'li a5, 5', 'li a6, 40')
+        p('atx.nb s3, a5, a6, delay')                        # older slow task: the branch
+        p('bnez t0, %s' % tgt)                               # (taken -> mispredicted) retires
+        p('%s a0, zero, zero, rdc00' % m,                   # wrong path: would clear C[0][0]
+          '%s zero, a1, a2, lta' % m,                       # wrong path: would load A2
+          '%s zero, a1, a2, ltb' % m,
+          '%s zero, zero, zero, mul' % m,                   # wrong path: would add to C
+          'li a0, 999')
+        p('%s:' % tgt)
+        p('add s3, s3, zero')
+        nreq += mm_check_c(p, m, c1, ctr)                    # C untouched
+        p('# ---- %s: unit state still consistent' % m)
+        nreq += mm_tile(p, m, 'mA2', 'mB2')
+        nreq += mm_check_c(p, m, matmul(MM_A2, MM_B2), ctr)
+        if m in ('atx.ns', 'atx.nbd'):
+            tgt2 = p.label('tgt')
+            p('# ---- %s: retired READC, then a younger redirect' % m)
+            nreq += mm_tile(p, m, 'mA1', 'mB1')
+            p('li t0, 1', 'li a0, 0', 'li a5, 5', 'li a6, 30')
+            p('atx.nb s3, a5, a6, delay')                    # older slow task: READC and the
+            p('%s a0, zero, zero, rdc00' % m)                # branch queue behind it in Retire;
+            p('bnez t0, %s' % tgt2)                          # READC retires (decoupled), then the
+            p('li a0, 999')                                  # branch redirects on the next cycle,
+            p('%s:' % tgt2)                                  # before READC's commit token arrives
+            p('add a0, a0, zero', 'add s3, s3, zero')
+            nreq += 1; ctr.n += 1; p.check_eq('a0', c1[0][0], ctr.n)
+            cc = [row[:] for row in c1]
+            cc[0][0] = 0
+            nreq += mm_check_c(p, m, cc, ctr)
+    p('li a1, 6', 'atx.b a0, a1, zero, stats')               # MatMul requests applied
+    p.print_reg(1, 'a0')
+    p('li a1, 4', 'atx.b a0, a1, zero, stats')               # squash tokens
+    p.print_reg(2, 'a0')
+    p.halt_pass()
+    # squash tokens: the 4 wrong-path MM tasks issue speculatively in nb, nbd
+    # (b, ns wait to be oldest, so they never issue on the wrong path)
+    return p, {}, {1: nreq, 2: 8}
+
+
+TESTS = [t_basic, t_deps, t_squash, t_memorder, t_matmul, t_mm_squash]
 
 
 def main():
@@ -194,6 +361,13 @@ def main():
         if p.name == 't03_squash':
             manifest.append(dict(base, name=p.name + '_noabort', env={'ATX_ABORT': '0'}))
             manifest.append(dict(base, name=p.name + '_neng2', env={'ATX_NENG': '2'}))
+        # [MM] tests also with 2 and 4 engines and slow memory, and abort off
+        if p.name in ('t05_matmul', 't06_mm_squash'):
+            for ne in ('2', '4'):
+                manifest.append(dict(base, name='%s_neng%s' % (p.name, ne),
+                                     env={'ATX_NENG': ne, 'ATX_LAT': '7', 'DMEM_LAT': '5', 'ATX_MLP': '2'}))
+        if p.name == 't06_mm_squash':
+            manifest.append(dict(base, name=p.name + '_noabort', env={'ATX_ABORT': '0', 'ATX_NENG': '2'}))
         # memory-order test also with zero extra latency (RAW-B window shrinks)
         if p.name == 't04_memorder':
             manifest.append(dict(base, name=p.name + '_lat0', expect={},

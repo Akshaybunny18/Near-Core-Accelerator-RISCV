@@ -18,6 +18,10 @@ Benchmarks
   B4 spmv      : CSR row sums (ATX paper Fig. 9 task) + per-row core
                  post-processing, core-only vs each ATX mode, simple and
                  software-pipelined code; sweep memory latency and engines.
+  B5 matmul    : [MM] C = A*B, N x N int8 -> int32 (N = 8, 16), core-only
+                 (RV32I: software multiply) vs MatMul tasks (4x4 tiles) in each
+                 ATX mode, simple and software-pipelined (next tile's loads
+                 issued before the C readout); sweep memory latency and engines.
 """
 import json
 import os
@@ -284,11 +288,116 @@ def gen_b4():
                     add_run('b4', p, env, {'mode': mode, 'code': code, 'lat': lat, 'neng': ne}, ck)
 
 
+# ----------------------------------------------------------------
+# B5: [MM] matrix multiply on the Part 1 MatMul unit
+
+def b5_data(N):
+    rng = random.Random(5 + N)
+    A = [[rng.randint(-100, 100) for _ in range(N)] for _ in range(N)]
+    B = [[rng.randint(-100, 100) for _ in range(N)] for _ in range(N)]
+    C = [[sum(A[i][k] * B[k][j] for k in range(N)) for j in range(N)] for i in range(N)]
+    ck = sum(sum(r) for r in C) & M32
+    return A, B, ck
+
+
+def b5_words(m):
+    """int8 rows -> words, element j in byte j (memory order)"""
+    out = []
+    for row in m:
+        for c in range(0, len(row), 4):
+            out.append(sum((v & 0xFF) << (8 * j) for j, v in enumerate(row[c:c + 4])))
+    return out
+
+
+def b5(mode, code, N):
+    A, B, ck = b5_data(N)
+    tag = mode.replace('.', '') + ('' if mode == 'core' else '_' + code)
+    p = Prog('b5_%s_N%d' % (tag, N))
+    p.words('mA', b5_words(A))
+    p.words('mB', b5_words(B))
+    p.space('mC', 4 * N * N)
+    p('la s0, mA', 'la s1, mB', 'la s2, mC', 'li s7, 0', 'li s8, %d' % N)
+    timed(p)
+    if mode == 'core':
+        lg = N.bit_length() - 1
+        li_, lj, lk = p.label('i'), p.label('j'), p.label('k')
+        p('li s3, 0',
+          '%s:' % li_, 'li s4, 0',
+          '%s:' % lj, 'li s5, 0', 'li s6, 0',
+          'slli t0, s3, %d' % lg, 'add t0, t0, s0', 'add t1, s1, s4',
+          '%s:' % lk, 'lb a0, 0(t0)', 'lb a1, 0(t1)', 'call mulsub', 'add s6, s6, a2',
+          'addi t0, t0, 1', 'add t1, t1, s8', 'addi s5, s5, 1', 'blt s5, s8, %s' % lk,
+          'slli t3, s3, %d' % lg, 'add t3, t3, s4', 'slli t3, t3, 2', 'add t3, t3, s2',
+          'sw s6, 0(t3)', 'add s7, s7, s6',
+          'addi s4, s4, 1', 'blt s4, s8, %s' % lj,
+          'addi s3, s3, 1', 'blt s3, s8, %s' % li_)
+    else:
+        T = N // 4
+        areg = ['a4', 'a5', 'a6', 'a7', 's3', 's4', 's5', 's6']
+        st = {'r': 0}
+
+        def addr(base, off):
+            r = areg[st['r'] % len(areg)]
+            st['r'] += 1
+            p('addi %s, %s, %d' % (r, base, off))
+            return r
+
+        def loads(ti, tj, k):
+            ra = addr('s0', 4 * ti * N + 4 * k)
+            rb = addr('s1', 4 * k * N + 4 * tj)
+            p('%s zero, %s, s8, lta' % (mode, ra), '%s zero, %s, s8, ltb' % (mode, rb))
+
+        tiles = [(ti, tj) for ti in range(T) for tj in range(T)]
+        preloaded = False
+        for t, (ti, tj) in enumerate(tiles):
+            for k in range(T):
+                if not (k == 0 and preloaded):
+                    loads(ti, tj, k)
+                p('%s zero, zero, zero, mul' % mode)
+            # software pipelining: next tile's first A/B tile loads go to the
+            # other (double-buffered) bank, ahead of this tile's C readout
+            preloaded = (code == 'pipe') and (t + 1 < len(tiles))
+            if preloaded:
+                loads(tiles[t + 1][0], tiles[t + 1][1], 0)
+            for r in range(4):
+                for c in range(4):
+                    p('%s a%d, zero, zero, rdc%d%d' % (mode, c, r, c))
+                for c in range(4):
+                    off = ((4 * ti + r) * N + 4 * tj + c) * 4
+                    p('sw a%d, %d(s2)' % (c, off), 'add s7, s7, a%d' % c)
+    end_timed(p, 's7')
+    if mode == 'core':
+        # a2 = a0 * a1 (signed), shift-and-add; clobbers a0, a1, t4
+        p('mulsub:', 'li a2, 0', 'bgez a1, mpos', 'neg a1, a1', 'neg a0, a0',
+          'mpos:', 'beqz a1, mdone',
+          'mloop:', 'andi t4, a1, 1', 'beqz t4, mskip', 'add a2, a2, a0',
+          'mskip:', 'slli a0, a0, 1', 'srli a1, a1, 1', 'bnez a1, mloop',
+          'mdone:', 'ret')
+    return p, ck
+
+
+def gen_b5():
+    for N in (8, 16):
+        for lat in (0, 10):
+            for ne in (1, 2):
+                env = {'ATX_LAT': lat, 'DMEM_LAT': lat, 'ATX_MLP': 8, 'ATX_NENG': ne}
+                if ne == 1:
+                    p, ck = b5('core', 'core', N)
+                    add_run('b5', p, env, {'mode': 'core', 'code': 'core', 'N': N,
+                                           'lat': lat, 'neng': ne}, ck)
+                for mode in MODES:
+                    for code in ('simple', 'pipe'):
+                        p, ck = b5(mode, code, N)
+                        add_run('b5', p, env, {'mode': mode, 'code': code, 'N': N,
+                                               'lat': lat, 'neng': ne}, ck)
+
+
 def main():
     gen_b1()
     gen_b2()
     gen_b3()
     gen_b4()
+    gen_b5()
     json.dump(runs, open(os.path.join(OUT, 'bench.json'), 'w'), indent=1)
     print('wrote %d runs to %s' % (len(runs), os.path.normpath(OUT)))
 

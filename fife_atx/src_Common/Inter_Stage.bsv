@@ -78,6 +78,24 @@ Bit #(7) vacc_ROWSUM = 1;    // CSR row sum: rs1 = &row_ptr[r], rs2 = &vals[0]
 Bit #(7) vacc_DELAY  = 2;    // synthetic: returns rs1 after rs2 cycles (no memory)
 Bit #(7) vacc_STATS  = 3;    // returns accelerator statistic counter #rs1
 
+// [MM] Matrix-multiply tasks on the Part 1 unit (4x4x4, int8 -> int32, C += A*B).
+// These tasks change accelerator STATE (A/B tiles, C accumulator, destructive
+// ReadC), so the accelerator may read their memory inputs speculatively, but
+// applies them to the MatMul unit only after the commit token, in program order.
+// Rows of A and B are 4 int8 elements in one 32-bit word, element j in byte j
+// (i.e., as laid out in memory).
+Bit #(7) vacc_MM_LTA  = 4;   // load A tile: row i from address rs1 + i*rs2   (rd = 0)
+Bit #(7) vacc_MM_LTB  = 5;   // load B tile: row i from address rs1 + i*rs2   (rd = 0)
+Bit #(7) vacc_MM_MUL  = 6;   // C += A * B                                     (rd = 0)
+Bit #(7) vacc_MM_LDA0 = 8;   //  8..11: A row (funct7-8)  := rs1               (rd = 0)
+Bit #(7) vacc_MM_LDB0 = 12;  // 12..15: B row (funct7-12) := rs1               (rd = 0)
+Bit #(7) vacc_MM_RDC0 = 16;  // 16..31: rd := C[r][c], then C[r][c] := 0,  funct7 = 16 + 4r + c
+
+function Bool fn_vacc_is_mm (Bit #(7) v);
+   return (((v >= vacc_MM_LTA) && (v <= vacc_MM_MUL))
+	   || ((v >= vacc_MM_LDA0) && (v <= 31)));
+endfunction
+
 typedef struct {
    Bit #(7)     vacc;
    ATX_Mode     mode;

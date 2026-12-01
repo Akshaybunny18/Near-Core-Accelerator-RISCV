@@ -38,6 +38,8 @@ REPO = ../..
 SRC_CPU    = $(REPO)/src_$(CPU)
 SRC_TOP    = $(REPO)/src_Top
 SRC_COMMON = $(REPO)/src_Common
+# [MM] Part 1 matrix-multiply unit (unchanged)
+SRC_MATMUL = $(REPO)/src_MatMul
 
 TOPFILE   ?= $(SRC_TOP)/Top.bsv
 TOPMODULE ?= mkTop
@@ -70,7 +72,7 @@ endif
 # ----------------
 # bsc's directory search path
 
-BSCPATH = $(SRC_TOP):$(SRC_CPU):$(SRC_COMMON):$(MISC_LIBS):$(RVFI_DII_LIBS):+
+BSCPATH = $(SRC_TOP):$(SRC_CPU):$(SRC_COMMON):$(SRC_MATMUL):$(MISC_LIBS):$(RVFI_DII_LIBS):+
 
 # ****************************************************************
 # FOR VERILATOR

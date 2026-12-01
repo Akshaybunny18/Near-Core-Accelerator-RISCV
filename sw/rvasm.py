@@ -16,6 +16,7 @@ Supports
         atx.nb  rd, rs1, rs2, TASK    # funct3=2 spec issue, in-order completion
         atx.nbd rd, rs1, rs2, TASK    # funct3=3 spec issue, decoupled completion
     TASK (funct7) is a number or one of: vsum rowsum delay stats
+      [MM] lta ltb mul lda0..lda3 ldb0..ldb3 rdc00..rdc33 (matrix-multiply unit)
   * directives: .text .data .org .word .space .equ .align
   * labels 'name:'; comments '#', '//', ';'
   * expressions: integers, symbols, + - * << >> | & ( ), %hi(x), %lo(x)
@@ -45,6 +46,12 @@ CSRS = {'mcycle': 0xB00, 'minstret': 0xB02, 'cycle': 0xC00, 'instret': 0xC02,
 
 ATX_MODES = {'atx.b': 0, 'atx.ns': 1, 'atx.nb': 2, 'atx.nbd': 3}
 ATX_TASKS = {'vsum': 0, 'rowsum': 1, 'delay': 2, 'stats': 3}
+# [MM] matrix-multiply tasks (Part 1 unit): lta/ltb rd, base, stride; mul;
+#      lda<r>/ldb<r> rd, word, zero; rdc<r><c> rd, zero, zero   (r, c in 0..3)
+ATX_TASKS.update({'lta': 4, 'ltb': 5, 'mul': 6})
+ATX_TASKS.update({'lda%d' % r: 8 + r for r in range(4)})
+ATX_TASKS.update({'ldb%d' % r: 12 + r for r in range(4)})
+ATX_TASKS.update({'rdc%d%d' % (r, c): 16 + 4 * r + c for r in range(4) for c in range(4)})
 
 R_OPS = {  # name: (funct7, funct3)
     'add': (0x00, 0), 'sub': (0x20, 0), 'sll': (0x00, 1), 'slt': (0x00, 2),

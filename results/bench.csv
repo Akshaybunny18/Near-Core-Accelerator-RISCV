@@ -1,433 +1,501 @@
-bench,name,mode,K,L,kind,env,cycles,checksum,expected,status,ok,neng,lat,n,code
-b1,b1_atxb_indep_K0_L40,atx.b,0,40,indep,,821,48,48,PASS,True,,,,
-b1,b1_atxns_indep_K0_L40,atx.ns,0,40,indep,,821,48,48,PASS,True,,,,
-b1,b1_atxnb_indep_K0_L40,atx.nb,0,40,indep,,776,48,48,PASS,True,,,,
-b1,b1_atxnbd_indep_K0_L40,atx.nbd,0,40,indep,,776,48,48,PASS,True,,,,
-b1,b1_atxb_indep_K2_L40,atx.b,2,40,indep,,853,48,48,PASS,True,,,,
-b1,b1_atxns_indep_K2_L40,atx.ns,2,40,indep,,821,48,48,PASS,True,,,,
-b1,b1_atxnb_indep_K2_L40,atx.nb,2,40,indep,,808,48,48,PASS,True,,,,
-b1,b1_atxnbd_indep_K2_L40,atx.nbd,2,40,indep,,776,48,48,PASS,True,,,,
-b1,b1_atxb_indep_K4_L40,atx.b,4,40,indep,,933,48,48,PASS,True,,,,
-b1,b1_atxns_indep_K4_L40,atx.ns,4,40,indep,,821,48,48,PASS,True,,,,
-b1,b1_atxnb_indep_K4_L40,atx.nb,4,40,indep,,840,48,48,PASS,True,,,,
-b1,b1_atxnbd_indep_K4_L40,atx.nbd,4,40,indep,,776,48,48,PASS,True,,,,
-b1,b1_atxb_indep_K8_L40,atx.b,8,40,indep,,1045,48,48,PASS,True,,,,
-b1,b1_atxns_indep_K8_L40,atx.ns,8,40,indep,,821,48,48,PASS,True,,,,
-b1,b1_atxnb_indep_K8_L40,atx.nb,8,40,indep,,952,48,48,PASS,True,,,,
-b1,b1_atxnbd_indep_K8_L40,atx.nbd,8,40,indep,,776,48,48,PASS,True,,,,
-b1,b1_atxb_indep_K12_L40,atx.b,12,40,indep,,1205,48,48,PASS,True,,,,
-b1,b1_atxns_indep_K12_L40,atx.ns,12,40,indep,,821,48,48,PASS,True,,,,
-b1,b1_atxnb_indep_K12_L40,atx.nb,12,40,indep,,1109,48,48,PASS,True,,,,
-b1,b1_atxnbd_indep_K12_L40,atx.nbd,12,40,indep,,776,48,48,PASS,True,,,,
-b1,b1_atxb_indep_K16_L40,atx.b,16,40,indep,,1317,48,48,PASS,True,,,,
-b1,b1_atxns_indep_K16_L40,atx.ns,16,40,indep,,821,48,48,PASS,True,,,,
-b1,b1_atxnb_indep_K16_L40,atx.nb,16,40,indep,,1224,48,48,PASS,True,,,,
-b1,b1_atxnbd_indep_K16_L40,atx.nbd,16,40,indep,,776,48,48,PASS,True,,,,
-b1,b1_atxb_indep_K24_L40,atx.b,24,40,indep,,1589,48,48,PASS,True,,,,
-b1,b1_atxns_indep_K24_L40,atx.ns,24,40,indep,,869,48,48,PASS,True,,,,
-b1,b1_atxnb_indep_K24_L40,atx.nb,24,40,indep,,1493,48,48,PASS,True,,,,
-b1,b1_atxnbd_indep_K24_L40,atx.nbd,24,40,indep,,838,48,48,PASS,True,,,,
-b1,b1_atxb_indep_K32_L40,atx.b,32,40,indep,,1813,48,48,PASS,True,,,,
-b1,b1_atxns_indep_K32_L40,atx.ns,32,40,indep,,1093,48,48,PASS,True,,,,
-b1,b1_atxnb_indep_K32_L40,atx.nb,32,40,indep,,1720,48,48,PASS,True,,,,
-b1,b1_atxnbd_indep_K32_L40,atx.nbd,32,40,indep,,1093,48,48,PASS,True,,,,
-b1,b1_atxb_indep_K48_L40,atx.b,48,40,indep,,2357,48,48,PASS,True,,,,
-b1,b1_atxns_indep_K48_L40,atx.ns,48,40,indep,,1637,48,48,PASS,True,,,,
-b1,b1_atxnb_indep_K48_L40,atx.nb,48,40,indep,,2261,48,48,PASS,True,,,,
-b1,b1_atxnbd_indep_K48_L40,atx.nbd,48,40,indep,,1606,48,48,PASS,True,,,,
-b1,b1_atxb_indep_K64_L40,atx.b,64,40,indep,,2853,48,48,PASS,True,,,,
-b1,b1_atxns_indep_K64_L40,atx.ns,64,40,indep,,2133,48,48,PASS,True,,,,
-b1,b1_atxnb_indep_K64_L40,atx.nb,64,40,indep,,2760,48,48,PASS,True,,,,
-b1,b1_atxnbd_indep_K64_L40,atx.nbd,64,40,indep,,2118,48,48,PASS,True,,,,
-b1,b1_atxb_chain_K0_L40,atx.b,0,40,chain,,825,48,48,PASS,True,,,,
-b1,b1_atxns_chain_K0_L40,atx.ns,0,40,chain,,825,48,48,PASS,True,,,,
-b1,b1_atxnb_chain_K0_L40,atx.nb,0,40,chain,,780,48,48,PASS,True,,,,
-b1,b1_atxnbd_chain_K0_L40,atx.nbd,0,40,chain,,780,48,48,PASS,True,,,,
-b1,b1_atxb_chain_K2_L40,atx.b,2,40,chain,,905,80,80,PASS,True,,,,
-b1,b1_atxns_chain_K2_L40,atx.ns,2,40,chain,,825,80,80,PASS,True,,,,
-b1,b1_atxnb_chain_K2_L40,atx.nb,2,40,chain,,812,80,80,PASS,True,,,,
-b1,b1_atxnbd_chain_K2_L40,atx.nbd,2,40,chain,,780,80,80,PASS,True,,,,
-b1,b1_atxb_chain_K4_L40,atx.b,4,40,chain,,1033,112,112,PASS,True,,,,
-b1,b1_atxns_chain_K4_L40,atx.ns,4,40,chain,,825,112,112,PASS,True,,,,
-b1,b1_atxnb_chain_K4_L40,atx.nb,4,40,chain,,940,112,112,PASS,True,,,,
-b1,b1_atxnbd_chain_K4_L40,atx.nbd,4,40,chain,,780,112,112,PASS,True,,,,
-b1,b1_atxb_chain_K8_L40,atx.b,8,40,chain,,1289,176,176,PASS,True,,,,
-b1,b1_atxns_chain_K8_L40,atx.ns,8,40,chain,,825,176,176,PASS,True,,,,
-b1,b1_atxnb_chain_K8_L40,atx.nb,8,40,chain,,1196,176,176,PASS,True,,,,
-b1,b1_atxnbd_chain_K8_L40,atx.nbd,8,40,chain,,780,176,176,PASS,True,,,,
-b1,b1_atxb_chain_K12_L40,atx.b,12,40,chain,,1545,240,240,PASS,True,,,,
-b1,b1_atxns_chain_K12_L40,atx.ns,12,40,chain,,825,240,240,PASS,True,,,,
-b1,b1_atxnb_chain_K12_L40,atx.nb,12,40,chain,,1452,240,240,PASS,True,,,,
-b1,b1_atxnbd_chain_K12_L40,atx.nbd,12,40,chain,,810,240,240,PASS,True,,,,
-b1,b1_atxb_chain_K16_L40,atx.b,16,40,chain,,1801,304,304,PASS,True,,,,
-b1,b1_atxns_chain_K16_L40,atx.ns,16,40,chain,,1065,304,304,PASS,True,,,,
-b1,b1_atxnb_chain_K16_L40,atx.nb,16,40,chain,,1708,304,304,PASS,True,,,,
-b1,b1_atxnbd_chain_K16_L40,atx.nbd,16,40,chain,,1065,304,304,PASS,True,,,,
-b1,b1_atxb_chain_K24_L40,atx.b,24,40,chain,,2313,432,432,PASS,True,,,,
-b1,b1_atxns_chain_K24_L40,atx.ns,24,40,chain,,1577,432,432,PASS,True,,,,
-b1,b1_atxnb_chain_K24_L40,atx.nb,24,40,chain,,2220,432,432,PASS,True,,,,
-b1,b1_atxnbd_chain_K24_L40,atx.nbd,24,40,chain,,1577,432,432,PASS,True,,,,
-b1,b1_atxb_chain_K32_L40,atx.b,32,40,chain,,2825,560,560,PASS,True,,,,
-b1,b1_atxns_chain_K32_L40,atx.ns,32,40,chain,,2089,560,560,PASS,True,,,,
-b1,b1_atxnb_chain_K32_L40,atx.nb,32,40,chain,,2732,560,560,PASS,True,,,,
-b1,b1_atxnbd_chain_K32_L40,atx.nbd,32,40,chain,,2089,560,560,PASS,True,,,,
-b1,b1_atxb_chain_K48_L40,atx.b,48,40,chain,,3849,816,816,PASS,True,,,,
-b1,b1_atxns_chain_K48_L40,atx.ns,48,40,chain,,3113,816,816,PASS,True,,,,
-b1,b1_atxnb_chain_K48_L40,atx.nb,48,40,chain,,3756,816,816,PASS,True,,,,
-b1,b1_atxnbd_chain_K48_L40,atx.nbd,48,40,chain,,3113,816,816,PASS,True,,,,
-b1,b1_atxb_chain_K64_L40,atx.b,64,40,chain,,4873,1072,1072,PASS,True,,,,
-b1,b1_atxns_chain_K64_L40,atx.ns,64,40,chain,,4137,1072,1072,PASS,True,,,,
-b1,b1_atxnb_chain_K64_L40,atx.nb,64,40,chain,,4780,1072,1072,PASS,True,,,,
-b1,b1_atxnbd_chain_K64_L40,atx.nbd,64,40,chain,,4137,1072,1072,PASS,True,,,,
-b1L,b1_atxb_indep_K16_L5,atx.b,16,5,indep,,757,48,48,PASS,True,,,,
-b1L,b1_atxns_indep_K16_L5,atx.ns,16,5,indep,,597,48,48,PASS,True,,,,
-b1L,b1_atxnb_indep_K16_L5,atx.nb,16,5,indep,,664,48,48,PASS,True,,,,
-b1L,b1_atxnbd_indep_K16_L5,atx.nbd,16,5,indep,,581,48,48,PASS,True,,,,
-b1L,b1_atxb_indep_K16_L10,atx.b,16,10,indep,,837,48,48,PASS,True,,,,
-b1L,b1_atxns_indep_K16_L10,atx.ns,16,10,indep,,597,48,48,PASS,True,,,,
-b1L,b1_atxnb_indep_K16_L10,atx.nb,16,10,indep,,744,48,48,PASS,True,,,,
-b1L,b1_atxnbd_indep_K16_L10,atx.nbd,16,10,indep,,582,48,48,PASS,True,,,,
-b1L,b1_atxb_indep_K16_L20,atx.b,16,20,indep,,997,48,48,PASS,True,,,,
-b1L,b1_atxns_indep_K16_L20,atx.ns,16,20,indep,,597,48,48,PASS,True,,,,
-b1L,b1_atxnb_indep_K16_L20,atx.nb,16,20,indep,,904,48,48,PASS,True,,,,
-b1L,b1_atxnbd_indep_K16_L20,atx.nbd,16,20,indep,,582,48,48,PASS,True,,,,
-b1L,b1_atxb_indep_K16_L40,atx.b,16,40,indep,,1317,48,48,PASS,True,,,,
-b1L,b1_atxns_indep_K16_L40,atx.ns,16,40,indep,,821,48,48,PASS,True,,,,
-b1L,b1_atxnb_indep_K16_L40,atx.nb,16,40,indep,,1224,48,48,PASS,True,,,,
-b1L,b1_atxnbd_indep_K16_L40,atx.nbd,16,40,indep,,776,48,48,PASS,True,,,,
-b1L,b1_atxb_indep_K16_L80,atx.b,16,80,indep,,1957,48,48,PASS,True,,,,
-b1L,b1_atxns_indep_K16_L80,atx.ns,16,80,indep,,1461,48,48,PASS,True,,,,
-b1L,b1_atxnb_indep_K16_L80,atx.nb,16,80,indep,,1864,48,48,PASS,True,,,,
-b1L,b1_atxnbd_indep_K16_L80,atx.nbd,16,80,indep,,1416,48,48,PASS,True,,,,
-b1L,b1_atxb_indep_K16_L160,atx.b,16,160,indep,,3237,48,48,PASS,True,,,,
-b1L,b1_atxns_indep_K16_L160,atx.ns,16,160,indep,,2741,48,48,PASS,True,,,,
-b1L,b1_atxnb_indep_K16_L160,atx.nb,16,160,indep,,3144,48,48,PASS,True,,,,
-b1L,b1_atxnbd_indep_K16_L160,atx.nbd,16,160,indep,,2696,48,48,PASS,True,,,,
-b2,b2_atxb,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=10,1631,256749,256749,PASS,True,1,10,,
-b2,b2_atxb,atx.b,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=40,3551,256749,256749,PASS,True,1,40,,
-b2,b2_atxb,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,1631,256749,256749,PASS,True,2,10,,
-b2,b2_atxb,atx.b,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,3551,256749,256749,PASS,True,2,40,,
-b2,b2_atxb,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=4 DMEM_LAT=10,1631,256749,256749,PASS,True,4,10,,
-b2,b2_atxb,atx.b,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=4 DMEM_LAT=40,3551,256749,256749,PASS,True,4,40,,
-b2,b2_atxns,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=10,1379,256749,256749,PASS,True,1,10,,
-b2,b2_atxns,atx.ns,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=40,3299,256749,256749,PASS,True,1,40,,
-b2,b2_atxns,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,867,256749,256749,PASS,True,2,10,,
-b2,b2_atxns,atx.ns,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,1811,256749,256749,PASS,True,2,40,,
-b2,b2_atxns,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=4 DMEM_LAT=10,735,256749,256749,PASS,True,4,10,,
-b2,b2_atxns,atx.ns,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=4 DMEM_LAT=40,1079,256749,256749,PASS,True,4,40,,
-b2,b2_atxnb,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=10,1477,256749,256749,PASS,True,1,10,,
-b2,b2_atxnb,atx.nb,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=40,3397,256749,256749,PASS,True,1,40,,
-b2,b2_atxnb,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,966,256749,256749,PASS,True,2,10,,
-b2,b2_atxnb,atx.nb,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,1910,256749,256749,PASS,True,2,40,,
-b2,b2_atxnb,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=4 DMEM_LAT=10,830,256749,256749,PASS,True,4,10,,
-b2,b2_atxnb,atx.nb,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=4 DMEM_LAT=40,1174,256749,256749,PASS,True,4,40,,
-b2,b2_atxnbd,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=10,1377,256749,256749,PASS,True,1,10,,
-b2,b2_atxnbd,atx.nbd,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=40,3297,256749,256749,PASS,True,1,40,,
-b2,b2_atxnbd,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,880,256749,256749,PASS,True,2,10,,
-b2,b2_atxnbd,atx.nbd,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,1824,256749,256749,PASS,True,2,40,,
-b2,b2_atxnbd,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=4 DMEM_LAT=10,774,256749,256749,PASS,True,4,10,,
-b2,b2_atxnbd,atx.nbd,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=4 DMEM_LAT=40,1118,256749,256749,PASS,True,4,40,,
-b3,b3_core,core,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,9212,521259,521259,PASS,True,,0,0,core
-b3,b3_atxb_n1_simple,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,31741,521259,521259,PASS,True,,0,1,simple
-b3,b3_atxb_n1_pipe,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,28166,521259,521259,PASS,True,,0,1,pipe
-b3,b3_atxns_n1_simple,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,30717,521259,521259,PASS,True,,0,1,simple
-b3,b3_atxns_n1_pipe,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,16906,521259,521259,PASS,True,,0,1,pipe
-b3,b3_atxnb_n1_simple,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,28670,521259,521259,PASS,True,,0,1,simple
-b3,b3_atxnb_n1_pipe,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,22526,521259,521259,PASS,True,,0,1,pipe
-b3,b3_atxnbd_n1_simple,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,27646,521259,521259,PASS,True,,0,1,simple
-b3,b3_atxnbd_n1_pipe,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,15372,521259,521259,PASS,True,,0,1,pipe
-b3,b3_atxb_n2_simple,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,16381,521259,521259,PASS,True,,0,2,simple
-b3,b3_atxb_n2_pipe,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,14598,521259,521259,PASS,True,,0,2,pipe
-b3,b3_atxns_n2_simple,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,15869,521259,521259,PASS,True,,0,2,simple
-b3,b3_atxns_n2_pipe,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,8714,521259,521259,PASS,True,,0,2,pipe
-b3,b3_atxnb_n2_simple,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,14846,521259,521259,PASS,True,,0,2,simple
-b3,b3_atxnb_n2_pipe,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,11773,521259,521259,PASS,True,,0,2,pipe
-b3,b3_atxnbd_n2_simple,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,14334,521259,521259,PASS,True,,0,2,simple
-b3,b3_atxnbd_n2_pipe,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,7947,521259,521259,PASS,True,,0,2,pipe
-b3,b3_atxb_n4_simple,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,8701,521259,521259,PASS,True,,0,4,simple
-b3,b3_atxb_n4_pipe,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,7814,521259,521259,PASS,True,,0,4,pipe
-b3,b3_atxns_n4_simple,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,8445,521259,521259,PASS,True,,0,4,simple
-b3,b3_atxns_n4_pipe,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,4617,521259,521259,PASS,True,,0,4,pipe
-b3,b3_atxnb_n4_simple,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,7934,521259,521259,PASS,True,,0,4,simple
-b3,b3_atxnb_n4_pipe,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,6396,521259,521259,PASS,True,,0,4,pipe
-b3,b3_atxnbd_n4_simple,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,7678,521259,521259,PASS,True,,0,4,simple
-b3,b3_atxnbd_n4_pipe,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,4236,521259,521259,PASS,True,,0,4,pipe
-b3,b3_atxb_n8_simple,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,4861,521259,521259,PASS,True,,0,8,simple
-b3,b3_atxb_n8_pipe,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,4422,521259,521259,PASS,True,,0,8,pipe
-b3,b3_atxns_n8_simple,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,4733,521259,521259,PASS,True,,0,8,simple
-b3,b3_atxns_n8_pipe,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,2571,521259,521259,PASS,True,,0,8,pipe
-b3,b3_atxnb_n8_simple,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,4478,521259,521259,PASS,True,,0,8,simple
-b3,b3_atxnb_n8_pipe,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,3708,521259,521259,PASS,True,,0,8,pipe
-b3,b3_atxnbd_n8_simple,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,4350,521259,521259,PASS,True,,0,8,simple
-b3,b3_atxnbd_n8_pipe,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,2382,521259,521259,PASS,True,,0,8,pipe
-b3,b3_atxb_n16_simple,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,2941,521259,521259,PASS,True,,0,16,simple
-b3,b3_atxb_n16_pipe,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,2726,521259,521259,PASS,True,,0,16,pipe
-b3,b3_atxns_n16_simple,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,2877,521259,521259,PASS,True,,0,16,simple
-b3,b3_atxns_n16_pipe,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1730,521259,521259,PASS,True,,0,16,pipe
-b3,b3_atxnb_n16_simple,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,2750,521259,521259,PASS,True,,0,16,simple
-b3,b3_atxnb_n16_pipe,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,2364,521259,521259,PASS,True,,0,16,pipe
-b3,b3_atxnbd_n16_simple,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,2686,521259,521259,PASS,True,,0,16,simple
-b3,b3_atxnbd_n16_pipe,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1633,521259,521259,PASS,True,,0,16,pipe
-b3,b3_atxb_n32_simple,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1981,521259,521259,PASS,True,,0,32,simple
-b3,b3_atxb_n32_pipe,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1878,521259,521259,PASS,True,,0,32,pipe
-b3,b3_atxns_n32_simple,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1949,521259,521259,PASS,True,,0,32,simple
-b3,b3_atxns_n32_pipe,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1337,521259,521259,PASS,True,,0,32,pipe
-b3,b3_atxnb_n32_simple,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1886,521259,521259,PASS,True,,0,32,simple
-b3,b3_atxnb_n32_pipe,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1692,521259,521259,PASS,True,,0,32,pipe
-b3,b3_atxnbd_n32_simple,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1854,521259,521259,PASS,True,,0,32,simple
-b3,b3_atxnbd_n32_pipe,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1291,521259,521259,PASS,True,,0,32,pipe
-b3,b3_atxb_n64_simple,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1501,521259,521259,PASS,True,,0,64,simple
-b3,b3_atxb_n64_pipe,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1454,521259,521259,PASS,True,,0,64,pipe
-b3,b3_atxns_n64_simple,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1485,521259,521259,PASS,True,,0,64,simple
-b3,b3_atxns_n64_pipe,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1085,521259,521259,PASS,True,,0,64,pipe
-b3,b3_atxnb_n64_simple,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1454,521259,521259,PASS,True,,0,64,simple
-b3,b3_atxnb_n64_pipe,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1356,521259,521259,PASS,True,,0,64,pipe
-b3,b3_atxnbd_n64_simple,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1438,521259,521259,PASS,True,,0,64,simple
-b3,b3_atxnbd_n64_pipe,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1077,521259,521259,PASS,True,,0,64,pipe
-b3,b3_atxb_n128_simple,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1261,521259,521259,PASS,True,,0,128,simple
-b3,b3_atxb_n128_pipe,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1242,521259,521259,PASS,True,,0,128,pipe
-b3,b3_atxns_n128_simple,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1253,521259,521259,PASS,True,,0,128,simple
-b3,b3_atxns_n128_pipe,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1076,521259,521259,PASS,True,,0,128,pipe
-b3,b3_atxnb_n128_simple,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1238,521259,521259,PASS,True,,0,128,simple
-b3,b3_atxnb_n128_pipe,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1188,521259,521259,PASS,True,,0,128,pipe
-b3,b3_atxnbd_n128_simple,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1230,521259,521259,PASS,True,,0,128,simple
-b3,b3_atxnbd_n128_pipe,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1077,521259,521259,PASS,True,,0,128,pipe
-b3,b3_atxb_n256_simple,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1141,521259,521259,PASS,True,,0,256,simple
-b3,b3_atxb_n256_pipe,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1140,521259,521259,PASS,True,,0,256,pipe
-b3,b3_atxns_n256_simple,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1137,521259,521259,PASS,True,,0,256,simple
-b3,b3_atxns_n256_pipe,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1077,521259,521259,PASS,True,,0,256,pipe
-b3,b3_atxnb_n256_simple,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1130,521259,521259,PASS,True,,0,256,simple
-b3,b3_atxnb_n256_pipe,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1107,521259,521259,PASS,True,,0,256,pipe
-b3,b3_atxnbd_n256_simple,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1126,521259,521259,PASS,True,,0,256,simple
-b3,b3_atxnbd_n256_pipe,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1076,521259,521259,PASS,True,,0,256,pipe
-b3,b3_core,core,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,19196,521259,521259,PASS,True,,10,0,core
-b3,b3_atxb_n1_simple,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,40957,521259,521259,PASS,True,,10,1,simple
-b3,b3_atxb_n1_pipe,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,37382,521259,521259,PASS,True,,10,1,pipe
-b3,b3_atxns_n1_simple,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,39933,521259,521259,PASS,True,,10,1,simple
-b3,b3_atxns_n1_pipe,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,21513,521259,521259,PASS,True,,10,1,pipe
-b3,b3_atxnb_n1_simple,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,37886,521259,521259,PASS,True,,10,1,simple
-b3,b3_atxnb_n1_pipe,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,31733,521259,521259,PASS,True,,10,1,pipe
-b3,b3_atxnbd_n1_simple,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,36862,521259,521259,PASS,True,,10,1,simple
-b3,b3_atxnbd_n1_pipe,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,19978,521259,521259,PASS,True,,10,1,pipe
-b3,b3_atxb_n2_simple,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,20989,521259,521259,PASS,True,,10,2,simple
-b3,b3_atxb_n2_pipe,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,19206,521259,521259,PASS,True,,10,2,pipe
-b3,b3_atxns_n2_simple,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,20477,521259,521259,PASS,True,,10,2,simple
-b3,b3_atxns_n2_pipe,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,11017,521259,521259,PASS,True,,10,2,pipe
-b3,b3_atxnb_n2_simple,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,19454,521259,521259,PASS,True,,10,2,simple
-b3,b3_atxnb_n2_pipe,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,16372,521259,521259,PASS,True,,10,2,pipe
-b3,b3_atxnbd_n2_simple,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,18942,521259,521259,PASS,True,,10,2,simple
-b3,b3_atxnbd_n2_pipe,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,10250,521259,521259,PASS,True,,10,2,pipe
-b3,b3_atxb_n4_simple,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,11005,521259,521259,PASS,True,,10,4,simple
-b3,b3_atxb_n4_pipe,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,10118,521259,521259,PASS,True,,10,4,pipe
-b3,b3_atxns_n4_simple,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,10749,521259,521259,PASS,True,,10,4,simple
-b3,b3_atxns_n4_pipe,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,5768,521259,521259,PASS,True,,10,4,pipe
-b3,b3_atxnb_n4_simple,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,10238,521259,521259,PASS,True,,10,4,simple
-b3,b3_atxnb_n4_pipe,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,8691,521259,521259,PASS,True,,10,4,pipe
-b3,b3_atxnbd_n4_simple,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,9982,521259,521259,PASS,True,,10,4,simple
-b3,b3_atxnbd_n4_pipe,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,5386,521259,521259,PASS,True,,10,4,pipe
-b3,b3_atxb_n8_simple,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,6013,521259,521259,PASS,True,,10,8,simple
-b3,b3_atxb_n8_pipe,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,5574,521259,521259,PASS,True,,10,8,pipe
-b3,b3_atxns_n8_simple,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,5885,521259,521259,PASS,True,,10,8,simple
-b3,b3_atxns_n8_pipe,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,3146,521259,521259,PASS,True,,10,8,pipe
-b3,b3_atxnb_n8_simple,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,5630,521259,521259,PASS,True,,10,8,simple
-b3,b3_atxnb_n8_pipe,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,4851,521259,521259,PASS,True,,10,8,pipe
-b3,b3_atxnbd_n8_simple,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,5502,521259,521259,PASS,True,,10,8,simple
-b3,b3_atxnbd_n8_pipe,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2958,521259,521259,PASS,True,,10,8,pipe
-b3,b3_atxb_n16_simple,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,3965,521259,521259,PASS,True,,10,16,simple
-b3,b3_atxb_n16_pipe,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,3750,521259,521259,PASS,True,,10,16,pipe
-b3,b3_atxns_n16_simple,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,3901,521259,521259,PASS,True,,10,16,simple
-b3,b3_atxns_n16_pipe,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2177,521259,521259,PASS,True,,10,16,pipe
-b3,b3_atxnb_n16_simple,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,3774,521259,521259,PASS,True,,10,16,simple
-b3,b3_atxnb_n16_pipe,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,3365,521259,521259,PASS,True,,10,16,pipe
-b3,b3_atxnbd_n16_simple,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,3710,521259,521259,PASS,True,,10,16,simple
-b3,b3_atxnbd_n16_pipe,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2084,521259,521259,PASS,True,,10,16,pipe
-b3,b3_atxb_n32_simple,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2941,521259,521259,PASS,True,,10,32,simple
-b3,b3_atxb_n32_pipe,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2838,521259,521259,PASS,True,,10,32,pipe
-b3,b3_atxns_n32_simple,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2909,521259,521259,PASS,True,,10,32,simple
-b3,b3_atxns_n32_pipe,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,1613,521259,521259,PASS,True,,10,32,pipe
-b3,b3_atxnb_n32_simple,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2846,521259,521259,PASS,True,,10,32,simple
-b3,b3_atxnb_n32_pipe,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2601,521259,521259,PASS,True,,10,32,pipe
-b3,b3_atxnbd_n32_simple,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2814,521259,521259,PASS,True,,10,32,simple
-b3,b3_atxnbd_n32_pipe,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,1566,521259,521259,PASS,True,,10,32,pipe
-b3,b3_atxb_n64_simple,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2429,521259,521259,PASS,True,,10,64,simple
-b3,b3_atxb_n64_pipe,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2382,521259,521259,PASS,True,,10,64,pipe
-b3,b3_atxns_n64_simple,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2413,521259,521259,PASS,True,,10,64,simple
-b3,b3_atxns_n64_pipe,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,1324,521259,521259,PASS,True,,10,64,pipe
-b3,b3_atxnb_n64_simple,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2382,521259,521259,PASS,True,,10,64,simple
-b3,b3_atxnb_n64_pipe,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2177,521259,521259,PASS,True,,10,64,pipe
-b3,b3_atxnbd_n64_simple,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2366,521259,521259,PASS,True,,10,64,simple
-b3,b3_atxnbd_n64_pipe,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,1301,521259,521259,PASS,True,,10,64,pipe
-b3,b3_atxb_n128_simple,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2173,521259,521259,PASS,True,,10,128,simple
-b3,b3_atxb_n128_pipe,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2154,521259,521259,PASS,True,,10,128,pipe
-b3,b3_atxns_n128_simple,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2165,521259,521259,PASS,True,,10,128,simple
-b3,b3_atxns_n128_pipe,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,1178,521259,521259,PASS,True,,10,128,pipe
-b3,b3_atxnb_n128_simple,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2150,521259,521259,PASS,True,,10,128,simple
-b3,b3_atxnb_n128_pipe,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,1881,521259,521259,PASS,True,,10,128,pipe
-b3,b3_atxnbd_n128_simple,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2142,521259,521259,PASS,True,,10,128,simple
-b3,b3_atxnbd_n128_pipe,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,1170,521259,521259,PASS,True,,10,128,pipe
-b3,b3_atxb_n256_simple,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2045,521259,521259,PASS,True,,10,256,simple
-b3,b3_atxb_n256_pipe,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2044,521259,521259,PASS,True,,10,256,pipe
-b3,b3_atxns_n256_simple,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2041,521259,521259,PASS,True,,10,256,simple
-b3,b3_atxns_n256_pipe,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,1112,521259,521259,PASS,True,,10,256,pipe
-b3,b3_atxnb_n256_simple,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2034,521259,521259,PASS,True,,10,256,simple
-b3,b3_atxnb_n256_pipe,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,1568,521259,521259,PASS,True,,10,256,pipe
-b3,b3_atxnbd_n256_simple,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2030,521259,521259,PASS,True,,10,256,simple
-b3,b3_atxnbd_n256_pipe,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,1108,521259,521259,PASS,True,,10,256,pipe
-b3,b3_core,core,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,49916,521259,521259,PASS,True,,40,0,core
-b3,b3_atxb_n1_simple,atx.b,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,71677,521259,521259,PASS,True,,40,1,simple
-b3,b3_atxb_n1_pipe,atx.b,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,68102,521259,521259,PASS,True,,40,1,pipe
-b3,b3_atxns_n1_simple,atx.ns,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,70653,521259,521259,PASS,True,,40,1,simple
-b3,b3_atxns_n1_pipe,atx.ns,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,36869,521259,521259,PASS,True,,40,1,pipe
-b3,b3_atxnb_n1_simple,atx.nb,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,68606,521259,521259,PASS,True,,40,1,simple
-b3,b3_atxnb_n1_pipe,atx.nb,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,62423,521259,521259,PASS,True,,40,1,pipe
-b3,b3_atxnbd_n1_simple,atx.nbd,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,67582,521259,521259,PASS,True,,40,1,simple
-b3,b3_atxnbd_n1_pipe,atx.nbd,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,35333,521259,521259,PASS,True,,40,1,pipe
-b3,b3_atxb_n2_simple,atx.b,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,36349,521259,521259,PASS,True,,40,2,simple
-b3,b3_atxb_n2_pipe,atx.b,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,34566,521259,521259,PASS,True,,40,2,pipe
-b3,b3_atxns_n2_simple,atx.ns,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,35837,521259,521259,PASS,True,,40,2,simple
-b3,b3_atxns_n2_pipe,atx.ns,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,18693,521259,521259,PASS,True,,40,2,pipe
-b3,b3_atxnb_n2_simple,atx.nb,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,34814,521259,521259,PASS,True,,40,2,simple
-b3,b3_atxnb_n2_pipe,atx.nb,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,31702,521259,521259,PASS,True,,40,2,pipe
-b3,b3_atxnbd_n2_simple,atx.nbd,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,34302,521259,521259,PASS,True,,40,2,simple
-b3,b3_atxnbd_n2_pipe,atx.nbd,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,17926,521259,521259,PASS,True,,40,2,pipe
-b3,b3_atxb_n4_simple,atx.b,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,18685,521259,521259,PASS,True,,40,4,simple
-b3,b3_atxb_n4_pipe,atx.b,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,17798,521259,521259,PASS,True,,40,4,pipe
-b3,b3_atxns_n4_simple,atx.ns,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,18429,521259,521259,PASS,True,,40,4,simple
-b3,b3_atxns_n4_pipe,atx.ns,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,9606,521259,521259,PASS,True,,40,4,pipe
-b3,b3_atxnb_n4_simple,atx.nb,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,17918,521259,521259,PASS,True,,40,4,simple
-b3,b3_atxnb_n4_pipe,atx.nb,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,16341,521259,521259,PASS,True,,40,4,pipe
-b3,b3_atxnbd_n4_simple,atx.nbd,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,17662,521259,521259,PASS,True,,40,4,simple
-b3,b3_atxnbd_n4_pipe,atx.nbd,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,9223,521259,521259,PASS,True,,40,4,pipe
-b3,b3_atxb_n8_simple,atx.b,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,9853,521259,521259,PASS,True,,40,8,simple
-b3,b3_atxb_n8_pipe,atx.b,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,9414,521259,521259,PASS,True,,40,8,pipe
-b3,b3_atxns_n8_simple,atx.ns,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,9725,521259,521259,PASS,True,,40,8,simple
-b3,b3_atxns_n8_pipe,atx.ns,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,5064,521259,521259,PASS,True,,40,8,pipe
-b3,b3_atxnb_n8_simple,atx.nb,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,9470,521259,521259,PASS,True,,40,8,simple
-b3,b3_atxnb_n8_pipe,atx.nb,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,8661,521259,521259,PASS,True,,40,8,pipe
-b3,b3_atxnbd_n8_simple,atx.nbd,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,9342,521259,521259,PASS,True,,40,8,simple
-b3,b3_atxnbd_n8_pipe,atx.nbd,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,4873,521259,521259,PASS,True,,40,8,pipe
-b3,b3_atxb_n16_simple,atx.b,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,7805,521259,521259,PASS,True,,40,16,simple
-b3,b3_atxb_n16_pipe,atx.b,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,7590,521259,521259,PASS,True,,40,16,pipe
-b3,b3_atxns_n16_simple,atx.ns,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,7741,521259,521259,PASS,True,,40,16,simple
-b3,b3_atxns_n16_pipe,atx.ns,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,3985,521259,521259,PASS,True,,40,16,pipe
-b3,b3_atxnb_n16_simple,atx.nb,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,7614,521259,521259,PASS,True,,40,16,simple
-b3,b3_atxnb_n16_pipe,atx.nb,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,7144,521259,521259,PASS,True,,40,16,pipe
-b3,b3_atxnbd_n16_simple,atx.nbd,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,7550,521259,521259,PASS,True,,40,16,simple
-b3,b3_atxnbd_n16_pipe,atx.nbd,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,3893,521259,521259,PASS,True,,40,16,pipe
-b3,b3_atxb_n32_simple,atx.b,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,6781,521259,521259,PASS,True,,40,32,simple
-b3,b3_atxb_n32_pipe,atx.b,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,6678,521259,521259,PASS,True,,40,32,pipe
-b3,b3_atxns_n32_simple,atx.ns,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,6749,521259,521259,PASS,True,,40,32,simple
-b3,b3_atxns_n32_pipe,atx.ns,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,3459,521259,521259,PASS,True,,40,32,pipe
-b3,b3_atxnb_n32_simple,atx.nb,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,6686,521259,521259,PASS,True,,40,32,simple
-b3,b3_atxnb_n32_pipe,atx.nb,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,6318,521259,521259,PASS,True,,40,32,pipe
-b3,b3_atxnbd_n32_simple,atx.nbd,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,6654,521259,521259,PASS,True,,40,32,simple
-b3,b3_atxnbd_n32_pipe,atx.nbd,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,3414,521259,521259,PASS,True,,40,32,pipe
-b3,b3_atxb_n64_simple,atx.b,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,6269,521259,521259,PASS,True,,40,64,simple
-b3,b3_atxb_n64_pipe,atx.b,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,6222,521259,521259,PASS,True,,40,64,pipe
-b3,b3_atxns_n64_simple,atx.ns,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,6253,521259,521259,PASS,True,,40,64,simple
-b3,b3_atxns_n64_pipe,atx.ns,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,3168,521259,521259,PASS,True,,40,64,pipe
-b3,b3_atxnb_n64_simple,atx.nb,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,6222,521259,521259,PASS,True,,40,64,simple
-b3,b3_atxnb_n64_pipe,atx.nb,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,5770,521259,521259,PASS,True,,40,64,pipe
-b3,b3_atxnbd_n64_simple,atx.nbd,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,6206,521259,521259,PASS,True,,40,64,simple
-b3,b3_atxnbd_n64_pipe,atx.nbd,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,3145,521259,521259,PASS,True,,40,64,pipe
-b3,b3_atxb_n128_simple,atx.b,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,6013,521259,521259,PASS,True,,40,128,simple
-b3,b3_atxb_n128_pipe,atx.b,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,5994,521259,521259,PASS,True,,40,128,pipe
-b3,b3_atxns_n128_simple,atx.ns,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,6005,521259,521259,PASS,True,,40,128,simple
-b3,b3_atxns_n128_pipe,atx.ns,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,3026,521259,521259,PASS,True,,40,128,pipe
-b3,b3_atxnb_n128_simple,atx.nb,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,5990,521259,521259,PASS,True,,40,128,simple
-b3,b3_atxnb_n128_pipe,atx.nb,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,5226,521259,521259,PASS,True,,40,128,pipe
-b3,b3_atxnbd_n128_simple,atx.nbd,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,5982,521259,521259,PASS,True,,40,128,simple
-b3,b3_atxnbd_n128_pipe,atx.nbd,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,3017,521259,521259,PASS,True,,40,128,pipe
-b3,b3_atxb_n256_simple,atx.b,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,5885,521259,521259,PASS,True,,40,256,simple
-b3,b3_atxb_n256_pipe,atx.b,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,5884,521259,521259,PASS,True,,40,256,pipe
-b3,b3_atxns_n256_simple,atx.ns,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,5881,521259,521259,PASS,True,,40,256,simple
-b3,b3_atxns_n256_pipe,atx.ns,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,2964,521259,521259,PASS,True,,40,256,pipe
-b3,b3_atxnb_n256_simple,atx.nb,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,5874,521259,521259,PASS,True,,40,256,simple
-b3,b3_atxnb_n256_pipe,atx.nb,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,4417,521259,521259,PASS,True,,40,256,pipe
-b3,b3_atxnbd_n256_simple,atx.nbd,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,5870,521259,521259,PASS,True,,40,256,simple
-b3,b3_atxnbd_n256_pipe,atx.nbd,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,2960,521259,521259,PASS,True,,40,256,pipe
-b4,b4_core_core,core,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=0,12525,45355,45355,PASS,True,1,0,,core
-b4,b4_atxb_simple,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=0,3815,45355,45355,PASS,True,1,0,,simple
-b4,b4_atxb_pipe,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=0,3760,45355,45355,PASS,True,1,0,,pipe
-b4,b4_atxns_simple,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=0,3751,45355,45355,PASS,True,1,0,,simple
-b4,b4_atxns_pipe,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=0,2179,45355,45355,PASS,True,1,0,,pipe
-b4,b4_atxnb_simple,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=0,3623,45355,45355,PASS,True,1,0,,simple
-b4,b4_atxnb_pipe,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=0,3405,45355,45355,PASS,True,1,0,,pipe
-b4,b4_atxnbd_simple,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=0,3559,45355,45355,PASS,True,1,0,,simple
-b4,b4_atxnbd_pipe,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=0,2096,45355,45355,PASS,True,1,0,,pipe
-b4,b4_atxb_simple,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,3815,45355,45355,PASS,True,2,0,,simple
-b4,b4_atxb_pipe,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,3760,45355,45355,PASS,True,2,0,,pipe
-b4,b4_atxns_simple,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,3751,45355,45355,PASS,True,2,0,,simple
-b4,b4_atxns_pipe,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,2181,45355,45355,PASS,True,2,0,,pipe
-b4,b4_atxnb_simple,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,3623,45355,45355,PASS,True,2,0,,simple
-b4,b4_atxnb_pipe,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,3394,45355,45355,PASS,True,2,0,,pipe
-b4,b4_atxnbd_simple,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,3559,45355,45355,PASS,True,2,0,,simple
-b4,b4_atxnbd_pipe,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,2095,45355,45355,PASS,True,2,0,,pipe
-b4,b4_core_core,core,,,,ATX_LAT=5 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=5,15395,45355,45355,PASS,True,1,5,,core
-b4,b4_atxb_simple,atx.b,,,,ATX_LAT=5 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=5,4365,45355,45355,PASS,True,1,5,,simple
-b4,b4_atxb_pipe,atx.b,,,,ATX_LAT=5 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=5,4310,45355,45355,PASS,True,1,5,,pipe
-b4,b4_atxns_simple,atx.ns,,,,ATX_LAT=5 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=5,4301,45355,45355,PASS,True,1,5,,simple
-b4,b4_atxns_pipe,atx.ns,,,,ATX_LAT=5 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=5,2352,45355,45355,PASS,True,1,5,,pipe
-b4,b4_atxnb_simple,atx.nb,,,,ATX_LAT=5 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=5,4173,45355,45355,PASS,True,1,5,,simple
-b4,b4_atxnb_pipe,atx.nb,,,,ATX_LAT=5 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=5,3955,45355,45355,PASS,True,1,5,,pipe
-b4,b4_atxnbd_simple,atx.nbd,,,,ATX_LAT=5 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=5,4109,45355,45355,PASS,True,1,5,,simple
-b4,b4_atxnbd_pipe,atx.nbd,,,,ATX_LAT=5 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=5,2267,45355,45355,PASS,True,1,5,,pipe
-b4,b4_atxb_simple,atx.b,,,,ATX_LAT=5 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=5,4365,45355,45355,PASS,True,2,5,,simple
-b4,b4_atxb_pipe,atx.b,,,,ATX_LAT=5 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=5,4310,45355,45355,PASS,True,2,5,,pipe
-b4,b4_atxns_simple,atx.ns,,,,ATX_LAT=5 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=5,4301,45355,45355,PASS,True,2,5,,simple
-b4,b4_atxns_pipe,atx.ns,,,,ATX_LAT=5 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=5,2364,45355,45355,PASS,True,2,5,,pipe
-b4,b4_atxnb_simple,atx.nb,,,,ATX_LAT=5 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=5,4173,45355,45355,PASS,True,2,5,,simple
-b4,b4_atxnb_pipe,atx.nb,,,,ATX_LAT=5 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=5,3936,45355,45355,PASS,True,2,5,,pipe
-b4,b4_atxnbd_simple,atx.nbd,,,,ATX_LAT=5 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=5,4109,45355,45355,PASS,True,2,5,,simple
-b4,b4_atxnbd_pipe,atx.nbd,,,,ATX_LAT=5 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=5,2271,45355,45355,PASS,True,2,5,,pipe
-b4,b4_core_core,core,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=10,18265,45355,45355,PASS,True,1,10,,core
-b4,b4_atxb_simple,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=10,5115,45355,45355,PASS,True,1,10,,simple
-b4,b4_atxb_pipe,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=10,5060,45355,45355,PASS,True,1,10,,pipe
-b4,b4_atxns_simple,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=10,5051,45355,45355,PASS,True,1,10,,simple
-b4,b4_atxns_pipe,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=10,2874,45355,45355,PASS,True,1,10,,pipe
-b4,b4_atxnb_simple,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=10,4923,45355,45355,PASS,True,1,10,,simple
-b4,b4_atxnb_pipe,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=10,4705,45355,45355,PASS,True,1,10,,pipe
-b4,b4_atxnbd_simple,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=10,4859,45355,45355,PASS,True,1,10,,simple
-b4,b4_atxnbd_pipe,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=10,2845,45355,45355,PASS,True,1,10,,pipe
-b4,b4_atxb_simple,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,5115,45355,45355,PASS,True,2,10,,simple
-b4,b4_atxb_pipe,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,5060,45355,45355,PASS,True,2,10,,pipe
-b4,b4_atxns_simple,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,5051,45355,45355,PASS,True,2,10,,simple
-b4,b4_atxns_pipe,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2724,45355,45355,PASS,True,2,10,,pipe
-b4,b4_atxnb_simple,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,4923,45355,45355,PASS,True,2,10,,simple
-b4,b4_atxnb_pipe,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,4676,45355,45355,PASS,True,2,10,,pipe
-b4,b4_atxnbd_simple,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,4859,45355,45355,PASS,True,2,10,,simple
-b4,b4_atxnbd_pipe,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2639,45355,45355,PASS,True,2,10,,pipe
-b4,b4_core_core,core,,,,ATX_LAT=20 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=20,24005,45355,45355,PASS,True,1,20,,core
-b4,b4_atxb_simple,atx.b,,,,ATX_LAT=20 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=20,6615,45355,45355,PASS,True,1,20,,simple
-b4,b4_atxb_pipe,atx.b,,,,ATX_LAT=20 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=20,6560,45355,45355,PASS,True,1,20,,pipe
-b4,b4_atxns_simple,atx.ns,,,,ATX_LAT=20 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=20,6551,45355,45355,PASS,True,1,20,,simple
-b4,b4_atxns_pipe,atx.ns,,,,ATX_LAT=20 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=20,4316,45355,45355,PASS,True,1,20,,pipe
-b4,b4_atxnb_simple,atx.nb,,,,ATX_LAT=20 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=20,6423,45355,45355,PASS,True,1,20,,simple
-b4,b4_atxnb_pipe,atx.nb,,,,ATX_LAT=20 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=20,6205,45355,45355,PASS,True,1,20,,pipe
-b4,b4_atxnbd_simple,atx.nbd,,,,ATX_LAT=20 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=20,6359,45355,45355,PASS,True,1,20,,simple
-b4,b4_atxnbd_pipe,atx.nbd,,,,ATX_LAT=20 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=20,4308,45355,45355,PASS,True,1,20,,pipe
-b4,b4_atxb_simple,atx.b,,,,ATX_LAT=20 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=20,6615,45355,45355,PASS,True,2,20,,simple
-b4,b4_atxb_pipe,atx.b,,,,ATX_LAT=20 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=20,6560,45355,45355,PASS,True,2,20,,pipe
-b4,b4_atxns_simple,atx.ns,,,,ATX_LAT=20 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=20,6551,45355,45355,PASS,True,2,20,,simple
-b4,b4_atxns_pipe,atx.ns,,,,ATX_LAT=20 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=20,3520,45355,45355,PASS,True,2,20,,pipe
-b4,b4_atxnb_simple,atx.nb,,,,ATX_LAT=20 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=20,6423,45355,45355,PASS,True,2,20,,simple
-b4,b4_atxnb_pipe,atx.nb,,,,ATX_LAT=20 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=20,6156,45355,45355,PASS,True,2,20,,pipe
-b4,b4_atxnbd_simple,atx.nbd,,,,ATX_LAT=20 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=20,6359,45355,45355,PASS,True,2,20,,simple
-b4,b4_atxnbd_pipe,atx.nbd,,,,ATX_LAT=20 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=20,3447,45355,45355,PASS,True,2,20,,pipe
-b4,b4_core_core,core,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=40,35485,45355,45355,PASS,True,1,40,,core
-b4,b4_atxb_simple,atx.b,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=40,9615,45355,45355,PASS,True,1,40,,simple
-b4,b4_atxb_pipe,atx.b,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=40,9560,45355,45355,PASS,True,1,40,,pipe
-b4,b4_atxns_simple,atx.ns,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=40,9551,45355,45355,PASS,True,1,40,,simple
-b4,b4_atxns_pipe,atx.ns,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=40,7291,45355,45355,PASS,True,1,40,,pipe
-b4,b4_atxnb_simple,atx.nb,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=40,9423,45355,45355,PASS,True,1,40,,simple
-b4,b4_atxnb_pipe,atx.nb,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=40,9205,45355,45355,PASS,True,1,40,,pipe
-b4,b4_atxnbd_simple,atx.nbd,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=40,9359,45355,45355,PASS,True,1,40,,simple
-b4,b4_atxnbd_pipe,atx.nbd,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=40,7291,45355,45355,PASS,True,1,40,,pipe
-b4,b4_atxb_simple,atx.b,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,9615,45355,45355,PASS,True,2,40,,simple
-b4,b4_atxb_pipe,atx.b,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,9560,45355,45355,PASS,True,2,40,,pipe
-b4,b4_atxns_simple,atx.ns,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,9551,45355,45355,PASS,True,2,40,,simple
-b4,b4_atxns_pipe,atx.ns,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,4994,45355,45355,PASS,True,2,40,,pipe
-b4,b4_atxnb_simple,atx.nb,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,9423,45355,45355,PASS,True,2,40,,simple
-b4,b4_atxnb_pipe,atx.nb,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,9116,45355,45355,PASS,True,2,40,,pipe
-b4,b4_atxnbd_simple,atx.nbd,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,9359,45355,45355,PASS,True,2,40,,simple
-b4,b4_atxnbd_pipe,atx.nbd,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,4912,45355,45355,PASS,True,2,40,,pipe
+bench,name,mode,K,L,kind,env,cycles,checksum,expected,status,ok,neng,lat,n,code,N
+b1,b1_atxb_indep_K0_L40,atx.b,0,40,indep,,821,48,48,PASS,True,,,,,
+b1,b1_atxns_indep_K0_L40,atx.ns,0,40,indep,,821,48,48,PASS,True,,,,,
+b1,b1_atxnb_indep_K0_L40,atx.nb,0,40,indep,,776,48,48,PASS,True,,,,,
+b1,b1_atxnbd_indep_K0_L40,atx.nbd,0,40,indep,,776,48,48,PASS,True,,,,,
+b1,b1_atxb_indep_K2_L40,atx.b,2,40,indep,,853,48,48,PASS,True,,,,,
+b1,b1_atxns_indep_K2_L40,atx.ns,2,40,indep,,821,48,48,PASS,True,,,,,
+b1,b1_atxnb_indep_K2_L40,atx.nb,2,40,indep,,808,48,48,PASS,True,,,,,
+b1,b1_atxnbd_indep_K2_L40,atx.nbd,2,40,indep,,776,48,48,PASS,True,,,,,
+b1,b1_atxb_indep_K4_L40,atx.b,4,40,indep,,933,48,48,PASS,True,,,,,
+b1,b1_atxns_indep_K4_L40,atx.ns,4,40,indep,,821,48,48,PASS,True,,,,,
+b1,b1_atxnb_indep_K4_L40,atx.nb,4,40,indep,,840,48,48,PASS,True,,,,,
+b1,b1_atxnbd_indep_K4_L40,atx.nbd,4,40,indep,,776,48,48,PASS,True,,,,,
+b1,b1_atxb_indep_K8_L40,atx.b,8,40,indep,,1045,48,48,PASS,True,,,,,
+b1,b1_atxns_indep_K8_L40,atx.ns,8,40,indep,,821,48,48,PASS,True,,,,,
+b1,b1_atxnb_indep_K8_L40,atx.nb,8,40,indep,,952,48,48,PASS,True,,,,,
+b1,b1_atxnbd_indep_K8_L40,atx.nbd,8,40,indep,,776,48,48,PASS,True,,,,,
+b1,b1_atxb_indep_K12_L40,atx.b,12,40,indep,,1205,48,48,PASS,True,,,,,
+b1,b1_atxns_indep_K12_L40,atx.ns,12,40,indep,,821,48,48,PASS,True,,,,,
+b1,b1_atxnb_indep_K12_L40,atx.nb,12,40,indep,,1109,48,48,PASS,True,,,,,
+b1,b1_atxnbd_indep_K12_L40,atx.nbd,12,40,indep,,776,48,48,PASS,True,,,,,
+b1,b1_atxb_indep_K16_L40,atx.b,16,40,indep,,1317,48,48,PASS,True,,,,,
+b1,b1_atxns_indep_K16_L40,atx.ns,16,40,indep,,821,48,48,PASS,True,,,,,
+b1,b1_atxnb_indep_K16_L40,atx.nb,16,40,indep,,1224,48,48,PASS,True,,,,,
+b1,b1_atxnbd_indep_K16_L40,atx.nbd,16,40,indep,,776,48,48,PASS,True,,,,,
+b1,b1_atxb_indep_K24_L40,atx.b,24,40,indep,,1589,48,48,PASS,True,,,,,
+b1,b1_atxns_indep_K24_L40,atx.ns,24,40,indep,,869,48,48,PASS,True,,,,,
+b1,b1_atxnb_indep_K24_L40,atx.nb,24,40,indep,,1493,48,48,PASS,True,,,,,
+b1,b1_atxnbd_indep_K24_L40,atx.nbd,24,40,indep,,838,48,48,PASS,True,,,,,
+b1,b1_atxb_indep_K32_L40,atx.b,32,40,indep,,1813,48,48,PASS,True,,,,,
+b1,b1_atxns_indep_K32_L40,atx.ns,32,40,indep,,1093,48,48,PASS,True,,,,,
+b1,b1_atxnb_indep_K32_L40,atx.nb,32,40,indep,,1720,48,48,PASS,True,,,,,
+b1,b1_atxnbd_indep_K32_L40,atx.nbd,32,40,indep,,1093,48,48,PASS,True,,,,,
+b1,b1_atxb_indep_K48_L40,atx.b,48,40,indep,,2357,48,48,PASS,True,,,,,
+b1,b1_atxns_indep_K48_L40,atx.ns,48,40,indep,,1637,48,48,PASS,True,,,,,
+b1,b1_atxnb_indep_K48_L40,atx.nb,48,40,indep,,2261,48,48,PASS,True,,,,,
+b1,b1_atxnbd_indep_K48_L40,atx.nbd,48,40,indep,,1606,48,48,PASS,True,,,,,
+b1,b1_atxb_indep_K64_L40,atx.b,64,40,indep,,2853,48,48,PASS,True,,,,,
+b1,b1_atxns_indep_K64_L40,atx.ns,64,40,indep,,2133,48,48,PASS,True,,,,,
+b1,b1_atxnb_indep_K64_L40,atx.nb,64,40,indep,,2760,48,48,PASS,True,,,,,
+b1,b1_atxnbd_indep_K64_L40,atx.nbd,64,40,indep,,2118,48,48,PASS,True,,,,,
+b1,b1_atxb_chain_K0_L40,atx.b,0,40,chain,,825,48,48,PASS,True,,,,,
+b1,b1_atxns_chain_K0_L40,atx.ns,0,40,chain,,825,48,48,PASS,True,,,,,
+b1,b1_atxnb_chain_K0_L40,atx.nb,0,40,chain,,780,48,48,PASS,True,,,,,
+b1,b1_atxnbd_chain_K0_L40,atx.nbd,0,40,chain,,780,48,48,PASS,True,,,,,
+b1,b1_atxb_chain_K2_L40,atx.b,2,40,chain,,905,80,80,PASS,True,,,,,
+b1,b1_atxns_chain_K2_L40,atx.ns,2,40,chain,,825,80,80,PASS,True,,,,,
+b1,b1_atxnb_chain_K2_L40,atx.nb,2,40,chain,,812,80,80,PASS,True,,,,,
+b1,b1_atxnbd_chain_K2_L40,atx.nbd,2,40,chain,,780,80,80,PASS,True,,,,,
+b1,b1_atxb_chain_K4_L40,atx.b,4,40,chain,,1033,112,112,PASS,True,,,,,
+b1,b1_atxns_chain_K4_L40,atx.ns,4,40,chain,,825,112,112,PASS,True,,,,,
+b1,b1_atxnb_chain_K4_L40,atx.nb,4,40,chain,,940,112,112,PASS,True,,,,,
+b1,b1_atxnbd_chain_K4_L40,atx.nbd,4,40,chain,,780,112,112,PASS,True,,,,,
+b1,b1_atxb_chain_K8_L40,atx.b,8,40,chain,,1289,176,176,PASS,True,,,,,
+b1,b1_atxns_chain_K8_L40,atx.ns,8,40,chain,,825,176,176,PASS,True,,,,,
+b1,b1_atxnb_chain_K8_L40,atx.nb,8,40,chain,,1196,176,176,PASS,True,,,,,
+b1,b1_atxnbd_chain_K8_L40,atx.nbd,8,40,chain,,780,176,176,PASS,True,,,,,
+b1,b1_atxb_chain_K12_L40,atx.b,12,40,chain,,1545,240,240,PASS,True,,,,,
+b1,b1_atxns_chain_K12_L40,atx.ns,12,40,chain,,825,240,240,PASS,True,,,,,
+b1,b1_atxnb_chain_K12_L40,atx.nb,12,40,chain,,1452,240,240,PASS,True,,,,,
+b1,b1_atxnbd_chain_K12_L40,atx.nbd,12,40,chain,,810,240,240,PASS,True,,,,,
+b1,b1_atxb_chain_K16_L40,atx.b,16,40,chain,,1801,304,304,PASS,True,,,,,
+b1,b1_atxns_chain_K16_L40,atx.ns,16,40,chain,,1065,304,304,PASS,True,,,,,
+b1,b1_atxnb_chain_K16_L40,atx.nb,16,40,chain,,1708,304,304,PASS,True,,,,,
+b1,b1_atxnbd_chain_K16_L40,atx.nbd,16,40,chain,,1065,304,304,PASS,True,,,,,
+b1,b1_atxb_chain_K24_L40,atx.b,24,40,chain,,2313,432,432,PASS,True,,,,,
+b1,b1_atxns_chain_K24_L40,atx.ns,24,40,chain,,1577,432,432,PASS,True,,,,,
+b1,b1_atxnb_chain_K24_L40,atx.nb,24,40,chain,,2220,432,432,PASS,True,,,,,
+b1,b1_atxnbd_chain_K24_L40,atx.nbd,24,40,chain,,1577,432,432,PASS,True,,,,,
+b1,b1_atxb_chain_K32_L40,atx.b,32,40,chain,,2825,560,560,PASS,True,,,,,
+b1,b1_atxns_chain_K32_L40,atx.ns,32,40,chain,,2089,560,560,PASS,True,,,,,
+b1,b1_atxnb_chain_K32_L40,atx.nb,32,40,chain,,2732,560,560,PASS,True,,,,,
+b1,b1_atxnbd_chain_K32_L40,atx.nbd,32,40,chain,,2089,560,560,PASS,True,,,,,
+b1,b1_atxb_chain_K48_L40,atx.b,48,40,chain,,3849,816,816,PASS,True,,,,,
+b1,b1_atxns_chain_K48_L40,atx.ns,48,40,chain,,3113,816,816,PASS,True,,,,,
+b1,b1_atxnb_chain_K48_L40,atx.nb,48,40,chain,,3756,816,816,PASS,True,,,,,
+b1,b1_atxnbd_chain_K48_L40,atx.nbd,48,40,chain,,3113,816,816,PASS,True,,,,,
+b1,b1_atxb_chain_K64_L40,atx.b,64,40,chain,,4873,1072,1072,PASS,True,,,,,
+b1,b1_atxns_chain_K64_L40,atx.ns,64,40,chain,,4137,1072,1072,PASS,True,,,,,
+b1,b1_atxnb_chain_K64_L40,atx.nb,64,40,chain,,4780,1072,1072,PASS,True,,,,,
+b1,b1_atxnbd_chain_K64_L40,atx.nbd,64,40,chain,,4137,1072,1072,PASS,True,,,,,
+b1L,b1_atxb_indep_K16_L5,atx.b,16,5,indep,,757,48,48,PASS,True,,,,,
+b1L,b1_atxns_indep_K16_L5,atx.ns,16,5,indep,,597,48,48,PASS,True,,,,,
+b1L,b1_atxnb_indep_K16_L5,atx.nb,16,5,indep,,664,48,48,PASS,True,,,,,
+b1L,b1_atxnbd_indep_K16_L5,atx.nbd,16,5,indep,,581,48,48,PASS,True,,,,,
+b1L,b1_atxb_indep_K16_L10,atx.b,16,10,indep,,837,48,48,PASS,True,,,,,
+b1L,b1_atxns_indep_K16_L10,atx.ns,16,10,indep,,597,48,48,PASS,True,,,,,
+b1L,b1_atxnb_indep_K16_L10,atx.nb,16,10,indep,,744,48,48,PASS,True,,,,,
+b1L,b1_atxnbd_indep_K16_L10,atx.nbd,16,10,indep,,582,48,48,PASS,True,,,,,
+b1L,b1_atxb_indep_K16_L20,atx.b,16,20,indep,,997,48,48,PASS,True,,,,,
+b1L,b1_atxns_indep_K16_L20,atx.ns,16,20,indep,,597,48,48,PASS,True,,,,,
+b1L,b1_atxnb_indep_K16_L20,atx.nb,16,20,indep,,904,48,48,PASS,True,,,,,
+b1L,b1_atxnbd_indep_K16_L20,atx.nbd,16,20,indep,,582,48,48,PASS,True,,,,,
+b1L,b1_atxb_indep_K16_L40,atx.b,16,40,indep,,1317,48,48,PASS,True,,,,,
+b1L,b1_atxns_indep_K16_L40,atx.ns,16,40,indep,,821,48,48,PASS,True,,,,,
+b1L,b1_atxnb_indep_K16_L40,atx.nb,16,40,indep,,1224,48,48,PASS,True,,,,,
+b1L,b1_atxnbd_indep_K16_L40,atx.nbd,16,40,indep,,776,48,48,PASS,True,,,,,
+b1L,b1_atxb_indep_K16_L80,atx.b,16,80,indep,,1957,48,48,PASS,True,,,,,
+b1L,b1_atxns_indep_K16_L80,atx.ns,16,80,indep,,1461,48,48,PASS,True,,,,,
+b1L,b1_atxnb_indep_K16_L80,atx.nb,16,80,indep,,1864,48,48,PASS,True,,,,,
+b1L,b1_atxnbd_indep_K16_L80,atx.nbd,16,80,indep,,1416,48,48,PASS,True,,,,,
+b1L,b1_atxb_indep_K16_L160,atx.b,16,160,indep,,3237,48,48,PASS,True,,,,,
+b1L,b1_atxns_indep_K16_L160,atx.ns,16,160,indep,,2741,48,48,PASS,True,,,,,
+b1L,b1_atxnb_indep_K16_L160,atx.nb,16,160,indep,,3144,48,48,PASS,True,,,,,
+b1L,b1_atxnbd_indep_K16_L160,atx.nbd,16,160,indep,,2696,48,48,PASS,True,,,,,
+b2,b2_atxb,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=10,1631,256749,256749,PASS,True,1,10,,,
+b2,b2_atxb,atx.b,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=40,3551,256749,256749,PASS,True,1,40,,,
+b2,b2_atxb,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,1631,256749,256749,PASS,True,2,10,,,
+b2,b2_atxb,atx.b,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,3551,256749,256749,PASS,True,2,40,,,
+b2,b2_atxb,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=4 DMEM_LAT=10,1631,256749,256749,PASS,True,4,10,,,
+b2,b2_atxb,atx.b,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=4 DMEM_LAT=40,3551,256749,256749,PASS,True,4,40,,,
+b2,b2_atxns,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=10,1379,256749,256749,PASS,True,1,10,,,
+b2,b2_atxns,atx.ns,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=40,3299,256749,256749,PASS,True,1,40,,,
+b2,b2_atxns,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,867,256749,256749,PASS,True,2,10,,,
+b2,b2_atxns,atx.ns,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,1811,256749,256749,PASS,True,2,40,,,
+b2,b2_atxns,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=4 DMEM_LAT=10,735,256749,256749,PASS,True,4,10,,,
+b2,b2_atxns,atx.ns,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=4 DMEM_LAT=40,1079,256749,256749,PASS,True,4,40,,,
+b2,b2_atxnb,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=10,1477,256749,256749,PASS,True,1,10,,,
+b2,b2_atxnb,atx.nb,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=40,3397,256749,256749,PASS,True,1,40,,,
+b2,b2_atxnb,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,966,256749,256749,PASS,True,2,10,,,
+b2,b2_atxnb,atx.nb,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,1910,256749,256749,PASS,True,2,40,,,
+b2,b2_atxnb,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=4 DMEM_LAT=10,830,256749,256749,PASS,True,4,10,,,
+b2,b2_atxnb,atx.nb,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=4 DMEM_LAT=40,1174,256749,256749,PASS,True,4,40,,,
+b2,b2_atxnbd,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=10,1377,256749,256749,PASS,True,1,10,,,
+b2,b2_atxnbd,atx.nbd,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=40,3297,256749,256749,PASS,True,1,40,,,
+b2,b2_atxnbd,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,880,256749,256749,PASS,True,2,10,,,
+b2,b2_atxnbd,atx.nbd,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,1824,256749,256749,PASS,True,2,40,,,
+b2,b2_atxnbd,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=4 DMEM_LAT=10,774,256749,256749,PASS,True,4,10,,,
+b2,b2_atxnbd,atx.nbd,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=4 DMEM_LAT=40,1118,256749,256749,PASS,True,4,40,,,
+b3,b3_core,core,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,9212,521259,521259,PASS,True,,0,0,core,
+b3,b3_atxb_n1_simple,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,31741,521259,521259,PASS,True,,0,1,simple,
+b3,b3_atxb_n1_pipe,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,28166,521259,521259,PASS,True,,0,1,pipe,
+b3,b3_atxns_n1_simple,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,30717,521259,521259,PASS,True,,0,1,simple,
+b3,b3_atxns_n1_pipe,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,16906,521259,521259,PASS,True,,0,1,pipe,
+b3,b3_atxnb_n1_simple,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,28670,521259,521259,PASS,True,,0,1,simple,
+b3,b3_atxnb_n1_pipe,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,22526,521259,521259,PASS,True,,0,1,pipe,
+b3,b3_atxnbd_n1_simple,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,27646,521259,521259,PASS,True,,0,1,simple,
+b3,b3_atxnbd_n1_pipe,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,15372,521259,521259,PASS,True,,0,1,pipe,
+b3,b3_atxb_n2_simple,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,16381,521259,521259,PASS,True,,0,2,simple,
+b3,b3_atxb_n2_pipe,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,14598,521259,521259,PASS,True,,0,2,pipe,
+b3,b3_atxns_n2_simple,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,15869,521259,521259,PASS,True,,0,2,simple,
+b3,b3_atxns_n2_pipe,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,8714,521259,521259,PASS,True,,0,2,pipe,
+b3,b3_atxnb_n2_simple,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,14846,521259,521259,PASS,True,,0,2,simple,
+b3,b3_atxnb_n2_pipe,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,11773,521259,521259,PASS,True,,0,2,pipe,
+b3,b3_atxnbd_n2_simple,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,14334,521259,521259,PASS,True,,0,2,simple,
+b3,b3_atxnbd_n2_pipe,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,7948,521259,521259,PASS,True,,0,2,pipe,
+b3,b3_atxb_n4_simple,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,8701,521259,521259,PASS,True,,0,4,simple,
+b3,b3_atxb_n4_pipe,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,7814,521259,521259,PASS,True,,0,4,pipe,
+b3,b3_atxns_n4_simple,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,8445,521259,521259,PASS,True,,0,4,simple,
+b3,b3_atxns_n4_pipe,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,4617,521259,521259,PASS,True,,0,4,pipe,
+b3,b3_atxnb_n4_simple,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,7934,521259,521259,PASS,True,,0,4,simple,
+b3,b3_atxnb_n4_pipe,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,6396,521259,521259,PASS,True,,0,4,pipe,
+b3,b3_atxnbd_n4_simple,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,7678,521259,521259,PASS,True,,0,4,simple,
+b3,b3_atxnbd_n4_pipe,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,4236,521259,521259,PASS,True,,0,4,pipe,
+b3,b3_atxb_n8_simple,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,4861,521259,521259,PASS,True,,0,8,simple,
+b3,b3_atxb_n8_pipe,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,4422,521259,521259,PASS,True,,0,8,pipe,
+b3,b3_atxns_n8_simple,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,4733,521259,521259,PASS,True,,0,8,simple,
+b3,b3_atxns_n8_pipe,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,2571,521259,521259,PASS,True,,0,8,pipe,
+b3,b3_atxnb_n8_simple,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,4478,521259,521259,PASS,True,,0,8,simple,
+b3,b3_atxnb_n8_pipe,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,3708,521259,521259,PASS,True,,0,8,pipe,
+b3,b3_atxnbd_n8_simple,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,4350,521259,521259,PASS,True,,0,8,simple,
+b3,b3_atxnbd_n8_pipe,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,2383,521259,521259,PASS,True,,0,8,pipe,
+b3,b3_atxb_n16_simple,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,2941,521259,521259,PASS,True,,0,16,simple,
+b3,b3_atxb_n16_pipe,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,2726,521259,521259,PASS,True,,0,16,pipe,
+b3,b3_atxns_n16_simple,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,2877,521259,521259,PASS,True,,0,16,simple,
+b3,b3_atxns_n16_pipe,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1730,521259,521259,PASS,True,,0,16,pipe,
+b3,b3_atxnb_n16_simple,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,2750,521259,521259,PASS,True,,0,16,simple,
+b3,b3_atxnb_n16_pipe,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,2364,521259,521259,PASS,True,,0,16,pipe,
+b3,b3_atxnbd_n16_simple,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,2686,521259,521259,PASS,True,,0,16,simple,
+b3,b3_atxnbd_n16_pipe,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1636,521259,521259,PASS,True,,0,16,pipe,
+b3,b3_atxb_n32_simple,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1981,521259,521259,PASS,True,,0,32,simple,
+b3,b3_atxb_n32_pipe,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1878,521259,521259,PASS,True,,0,32,pipe,
+b3,b3_atxns_n32_simple,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1949,521259,521259,PASS,True,,0,32,simple,
+b3,b3_atxns_n32_pipe,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1337,521259,521259,PASS,True,,0,32,pipe,
+b3,b3_atxnb_n32_simple,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1886,521259,521259,PASS,True,,0,32,simple,
+b3,b3_atxnb_n32_pipe,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1692,521259,521259,PASS,True,,0,32,pipe,
+b3,b3_atxnbd_n32_simple,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1854,521259,521259,PASS,True,,0,32,simple,
+b3,b3_atxnbd_n32_pipe,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1294,521259,521259,PASS,True,,0,32,pipe,
+b3,b3_atxb_n64_simple,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1501,521259,521259,PASS,True,,0,64,simple,
+b3,b3_atxb_n64_pipe,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1454,521259,521259,PASS,True,,0,64,pipe,
+b3,b3_atxns_n64_simple,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1485,521259,521259,PASS,True,,0,64,simple,
+b3,b3_atxns_n64_pipe,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1085,521259,521259,PASS,True,,0,64,pipe,
+b3,b3_atxnb_n64_simple,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1454,521259,521259,PASS,True,,0,64,simple,
+b3,b3_atxnb_n64_pipe,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1356,521259,521259,PASS,True,,0,64,pipe,
+b3,b3_atxnbd_n64_simple,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1438,521259,521259,PASS,True,,0,64,simple,
+b3,b3_atxnbd_n64_pipe,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1080,521259,521259,PASS,True,,0,64,pipe,
+b3,b3_atxb_n128_simple,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1261,521259,521259,PASS,True,,0,128,simple,
+b3,b3_atxb_n128_pipe,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1242,521259,521259,PASS,True,,0,128,pipe,
+b3,b3_atxns_n128_simple,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1253,521259,521259,PASS,True,,0,128,simple,
+b3,b3_atxns_n128_pipe,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1076,521259,521259,PASS,True,,0,128,pipe,
+b3,b3_atxnb_n128_simple,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1238,521259,521259,PASS,True,,0,128,simple,
+b3,b3_atxnb_n128_pipe,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1188,521259,521259,PASS,True,,0,128,pipe,
+b3,b3_atxnbd_n128_simple,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1230,521259,521259,PASS,True,,0,128,simple,
+b3,b3_atxnbd_n128_pipe,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1080,521259,521259,PASS,True,,0,128,pipe,
+b3,b3_atxb_n256_simple,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1141,521259,521259,PASS,True,,0,256,simple,
+b3,b3_atxb_n256_pipe,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1140,521259,521259,PASS,True,,0,256,pipe,
+b3,b3_atxns_n256_simple,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1137,521259,521259,PASS,True,,0,256,simple,
+b3,b3_atxns_n256_pipe,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1077,521259,521259,PASS,True,,0,256,pipe,
+b3,b3_atxnb_n256_simple,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1130,521259,521259,PASS,True,,0,256,simple,
+b3,b3_atxnb_n256_pipe,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1107,521259,521259,PASS,True,,0,256,pipe,
+b3,b3_atxnbd_n256_simple,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1126,521259,521259,PASS,True,,0,256,simple,
+b3,b3_atxnbd_n256_pipe,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1076,521259,521259,PASS,True,,0,256,pipe,
+b3,b3_core,core,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,19196,521259,521259,PASS,True,,10,0,core,
+b3,b3_atxb_n1_simple,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,40957,521259,521259,PASS,True,,10,1,simple,
+b3,b3_atxb_n1_pipe,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,37382,521259,521259,PASS,True,,10,1,pipe,
+b3,b3_atxns_n1_simple,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,39933,521259,521259,PASS,True,,10,1,simple,
+b3,b3_atxns_n1_pipe,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,21513,521259,521259,PASS,True,,10,1,pipe,
+b3,b3_atxnb_n1_simple,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,37886,521259,521259,PASS,True,,10,1,simple,
+b3,b3_atxnb_n1_pipe,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,31733,521259,521259,PASS,True,,10,1,pipe,
+b3,b3_atxnbd_n1_simple,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,36862,521259,521259,PASS,True,,10,1,simple,
+b3,b3_atxnbd_n1_pipe,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,19979,521259,521259,PASS,True,,10,1,pipe,
+b3,b3_atxb_n2_simple,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,20989,521259,521259,PASS,True,,10,2,simple,
+b3,b3_atxb_n2_pipe,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,19206,521259,521259,PASS,True,,10,2,pipe,
+b3,b3_atxns_n2_simple,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,20477,521259,521259,PASS,True,,10,2,simple,
+b3,b3_atxns_n2_pipe,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,11017,521259,521259,PASS,True,,10,2,pipe,
+b3,b3_atxnb_n2_simple,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,19454,521259,521259,PASS,True,,10,2,simple,
+b3,b3_atxnb_n2_pipe,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,16372,521259,521259,PASS,True,,10,2,pipe,
+b3,b3_atxnbd_n2_simple,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,18942,521259,521259,PASS,True,,10,2,simple,
+b3,b3_atxnbd_n2_pipe,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,10251,521259,521259,PASS,True,,10,2,pipe,
+b3,b3_atxb_n4_simple,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,11005,521259,521259,PASS,True,,10,4,simple,
+b3,b3_atxb_n4_pipe,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,10118,521259,521259,PASS,True,,10,4,pipe,
+b3,b3_atxns_n4_simple,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,10749,521259,521259,PASS,True,,10,4,simple,
+b3,b3_atxns_n4_pipe,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,5768,521259,521259,PASS,True,,10,4,pipe,
+b3,b3_atxnb_n4_simple,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,10238,521259,521259,PASS,True,,10,4,simple,
+b3,b3_atxnb_n4_pipe,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,8691,521259,521259,PASS,True,,10,4,pipe,
+b3,b3_atxnbd_n4_simple,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,9982,521259,521259,PASS,True,,10,4,simple,
+b3,b3_atxnbd_n4_pipe,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,5386,521259,521259,PASS,True,,10,4,pipe,
+b3,b3_atxb_n8_simple,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,6013,521259,521259,PASS,True,,10,8,simple,
+b3,b3_atxb_n8_pipe,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,5574,521259,521259,PASS,True,,10,8,pipe,
+b3,b3_atxns_n8_simple,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,5885,521259,521259,PASS,True,,10,8,simple,
+b3,b3_atxns_n8_pipe,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,3146,521259,521259,PASS,True,,10,8,pipe,
+b3,b3_atxnb_n8_simple,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,5630,521259,521259,PASS,True,,10,8,simple,
+b3,b3_atxnb_n8_pipe,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,4851,521259,521259,PASS,True,,10,8,pipe,
+b3,b3_atxnbd_n8_simple,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,5502,521259,521259,PASS,True,,10,8,simple,
+b3,b3_atxnbd_n8_pipe,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2959,521259,521259,PASS,True,,10,8,pipe,
+b3,b3_atxb_n16_simple,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,3965,521259,521259,PASS,True,,10,16,simple,
+b3,b3_atxb_n16_pipe,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,3750,521259,521259,PASS,True,,10,16,pipe,
+b3,b3_atxns_n16_simple,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,3901,521259,521259,PASS,True,,10,16,simple,
+b3,b3_atxns_n16_pipe,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2177,521259,521259,PASS,True,,10,16,pipe,
+b3,b3_atxnb_n16_simple,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,3774,521259,521259,PASS,True,,10,16,simple,
+b3,b3_atxnb_n16_pipe,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,3365,521259,521259,PASS,True,,10,16,pipe,
+b3,b3_atxnbd_n16_simple,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,3710,521259,521259,PASS,True,,10,16,simple,
+b3,b3_atxnbd_n16_pipe,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2084,521259,521259,PASS,True,,10,16,pipe,
+b3,b3_atxb_n32_simple,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2941,521259,521259,PASS,True,,10,32,simple,
+b3,b3_atxb_n32_pipe,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2838,521259,521259,PASS,True,,10,32,pipe,
+b3,b3_atxns_n32_simple,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2909,521259,521259,PASS,True,,10,32,simple,
+b3,b3_atxns_n32_pipe,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,1613,521259,521259,PASS,True,,10,32,pipe,
+b3,b3_atxnb_n32_simple,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2846,521259,521259,PASS,True,,10,32,simple,
+b3,b3_atxnb_n32_pipe,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2601,521259,521259,PASS,True,,10,32,pipe,
+b3,b3_atxnbd_n32_simple,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2814,521259,521259,PASS,True,,10,32,simple,
+b3,b3_atxnbd_n32_pipe,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,1566,521259,521259,PASS,True,,10,32,pipe,
+b3,b3_atxb_n64_simple,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2429,521259,521259,PASS,True,,10,64,simple,
+b3,b3_atxb_n64_pipe,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2382,521259,521259,PASS,True,,10,64,pipe,
+b3,b3_atxns_n64_simple,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2413,521259,521259,PASS,True,,10,64,simple,
+b3,b3_atxns_n64_pipe,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,1324,521259,521259,PASS,True,,10,64,pipe,
+b3,b3_atxnb_n64_simple,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2382,521259,521259,PASS,True,,10,64,simple,
+b3,b3_atxnb_n64_pipe,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2177,521259,521259,PASS,True,,10,64,pipe,
+b3,b3_atxnbd_n64_simple,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2366,521259,521259,PASS,True,,10,64,simple,
+b3,b3_atxnbd_n64_pipe,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,1301,521259,521259,PASS,True,,10,64,pipe,
+b3,b3_atxb_n128_simple,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2173,521259,521259,PASS,True,,10,128,simple,
+b3,b3_atxb_n128_pipe,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2154,521259,521259,PASS,True,,10,128,pipe,
+b3,b3_atxns_n128_simple,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2165,521259,521259,PASS,True,,10,128,simple,
+b3,b3_atxns_n128_pipe,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,1178,521259,521259,PASS,True,,10,128,pipe,
+b3,b3_atxnb_n128_simple,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2150,521259,521259,PASS,True,,10,128,simple,
+b3,b3_atxnb_n128_pipe,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,1881,521259,521259,PASS,True,,10,128,pipe,
+b3,b3_atxnbd_n128_simple,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2142,521259,521259,PASS,True,,10,128,simple,
+b3,b3_atxnbd_n128_pipe,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,1170,521259,521259,PASS,True,,10,128,pipe,
+b3,b3_atxb_n256_simple,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2045,521259,521259,PASS,True,,10,256,simple,
+b3,b3_atxb_n256_pipe,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2044,521259,521259,PASS,True,,10,256,pipe,
+b3,b3_atxns_n256_simple,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2041,521259,521259,PASS,True,,10,256,simple,
+b3,b3_atxns_n256_pipe,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,1112,521259,521259,PASS,True,,10,256,pipe,
+b3,b3_atxnb_n256_simple,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2034,521259,521259,PASS,True,,10,256,simple,
+b3,b3_atxnb_n256_pipe,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,1568,521259,521259,PASS,True,,10,256,pipe,
+b3,b3_atxnbd_n256_simple,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2030,521259,521259,PASS,True,,10,256,simple,
+b3,b3_atxnbd_n256_pipe,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,1108,521259,521259,PASS,True,,10,256,pipe,
+b3,b3_core,core,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,49916,521259,521259,PASS,True,,40,0,core,
+b3,b3_atxb_n1_simple,atx.b,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,71677,521259,521259,PASS,True,,40,1,simple,
+b3,b3_atxb_n1_pipe,atx.b,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,68102,521259,521259,PASS,True,,40,1,pipe,
+b3,b3_atxns_n1_simple,atx.ns,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,70653,521259,521259,PASS,True,,40,1,simple,
+b3,b3_atxns_n1_pipe,atx.ns,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,36869,521259,521259,PASS,True,,40,1,pipe,
+b3,b3_atxnb_n1_simple,atx.nb,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,68606,521259,521259,PASS,True,,40,1,simple,
+b3,b3_atxnb_n1_pipe,atx.nb,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,62423,521259,521259,PASS,True,,40,1,pipe,
+b3,b3_atxnbd_n1_simple,atx.nbd,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,67582,521259,521259,PASS,True,,40,1,simple,
+b3,b3_atxnbd_n1_pipe,atx.nbd,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,35334,521259,521259,PASS,True,,40,1,pipe,
+b3,b3_atxb_n2_simple,atx.b,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,36349,521259,521259,PASS,True,,40,2,simple,
+b3,b3_atxb_n2_pipe,atx.b,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,34566,521259,521259,PASS,True,,40,2,pipe,
+b3,b3_atxns_n2_simple,atx.ns,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,35837,521259,521259,PASS,True,,40,2,simple,
+b3,b3_atxns_n2_pipe,atx.ns,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,18693,521259,521259,PASS,True,,40,2,pipe,
+b3,b3_atxnb_n2_simple,atx.nb,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,34814,521259,521259,PASS,True,,40,2,simple,
+b3,b3_atxnb_n2_pipe,atx.nb,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,31702,521259,521259,PASS,True,,40,2,pipe,
+b3,b3_atxnbd_n2_simple,atx.nbd,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,34302,521259,521259,PASS,True,,40,2,simple,
+b3,b3_atxnbd_n2_pipe,atx.nbd,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,17927,521259,521259,PASS,True,,40,2,pipe,
+b3,b3_atxb_n4_simple,atx.b,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,18685,521259,521259,PASS,True,,40,4,simple,
+b3,b3_atxb_n4_pipe,atx.b,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,17798,521259,521259,PASS,True,,40,4,pipe,
+b3,b3_atxns_n4_simple,atx.ns,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,18429,521259,521259,PASS,True,,40,4,simple,
+b3,b3_atxns_n4_pipe,atx.ns,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,9606,521259,521259,PASS,True,,40,4,pipe,
+b3,b3_atxnb_n4_simple,atx.nb,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,17918,521259,521259,PASS,True,,40,4,simple,
+b3,b3_atxnb_n4_pipe,atx.nb,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,16341,521259,521259,PASS,True,,40,4,pipe,
+b3,b3_atxnbd_n4_simple,atx.nbd,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,17662,521259,521259,PASS,True,,40,4,simple,
+b3,b3_atxnbd_n4_pipe,atx.nbd,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,9223,521259,521259,PASS,True,,40,4,pipe,
+b3,b3_atxb_n8_simple,atx.b,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,9853,521259,521259,PASS,True,,40,8,simple,
+b3,b3_atxb_n8_pipe,atx.b,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,9414,521259,521259,PASS,True,,40,8,pipe,
+b3,b3_atxns_n8_simple,atx.ns,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,9725,521259,521259,PASS,True,,40,8,simple,
+b3,b3_atxns_n8_pipe,atx.ns,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,5064,521259,521259,PASS,True,,40,8,pipe,
+b3,b3_atxnb_n8_simple,atx.nb,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,9470,521259,521259,PASS,True,,40,8,simple,
+b3,b3_atxnb_n8_pipe,atx.nb,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,8661,521259,521259,PASS,True,,40,8,pipe,
+b3,b3_atxnbd_n8_simple,atx.nbd,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,9342,521259,521259,PASS,True,,40,8,simple,
+b3,b3_atxnbd_n8_pipe,atx.nbd,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,4874,521259,521259,PASS,True,,40,8,pipe,
+b3,b3_atxb_n16_simple,atx.b,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,7805,521259,521259,PASS,True,,40,16,simple,
+b3,b3_atxb_n16_pipe,atx.b,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,7590,521259,521259,PASS,True,,40,16,pipe,
+b3,b3_atxns_n16_simple,atx.ns,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,7741,521259,521259,PASS,True,,40,16,simple,
+b3,b3_atxns_n16_pipe,atx.ns,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,3985,521259,521259,PASS,True,,40,16,pipe,
+b3,b3_atxnb_n16_simple,atx.nb,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,7614,521259,521259,PASS,True,,40,16,simple,
+b3,b3_atxnb_n16_pipe,atx.nb,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,7144,521259,521259,PASS,True,,40,16,pipe,
+b3,b3_atxnbd_n16_simple,atx.nbd,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,7550,521259,521259,PASS,True,,40,16,simple,
+b3,b3_atxnbd_n16_pipe,atx.nbd,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,3893,521259,521259,PASS,True,,40,16,pipe,
+b3,b3_atxb_n32_simple,atx.b,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,6781,521259,521259,PASS,True,,40,32,simple,
+b3,b3_atxb_n32_pipe,atx.b,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,6678,521259,521259,PASS,True,,40,32,pipe,
+b3,b3_atxns_n32_simple,atx.ns,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,6749,521259,521259,PASS,True,,40,32,simple,
+b3,b3_atxns_n32_pipe,atx.ns,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,3459,521259,521259,PASS,True,,40,32,pipe,
+b3,b3_atxnb_n32_simple,atx.nb,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,6686,521259,521259,PASS,True,,40,32,simple,
+b3,b3_atxnb_n32_pipe,atx.nb,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,6318,521259,521259,PASS,True,,40,32,pipe,
+b3,b3_atxnbd_n32_simple,atx.nbd,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,6654,521259,521259,PASS,True,,40,32,simple,
+b3,b3_atxnbd_n32_pipe,atx.nbd,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,3414,521259,521259,PASS,True,,40,32,pipe,
+b3,b3_atxb_n64_simple,atx.b,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,6269,521259,521259,PASS,True,,40,64,simple,
+b3,b3_atxb_n64_pipe,atx.b,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,6222,521259,521259,PASS,True,,40,64,pipe,
+b3,b3_atxns_n64_simple,atx.ns,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,6253,521259,521259,PASS,True,,40,64,simple,
+b3,b3_atxns_n64_pipe,atx.ns,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,3168,521259,521259,PASS,True,,40,64,pipe,
+b3,b3_atxnb_n64_simple,atx.nb,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,6222,521259,521259,PASS,True,,40,64,simple,
+b3,b3_atxnb_n64_pipe,atx.nb,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,5770,521259,521259,PASS,True,,40,64,pipe,
+b3,b3_atxnbd_n64_simple,atx.nbd,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,6206,521259,521259,PASS,True,,40,64,simple,
+b3,b3_atxnbd_n64_pipe,atx.nbd,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,3148,521259,521259,PASS,True,,40,64,pipe,
+b3,b3_atxb_n128_simple,atx.b,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,6013,521259,521259,PASS,True,,40,128,simple,
+b3,b3_atxb_n128_pipe,atx.b,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,5994,521259,521259,PASS,True,,40,128,pipe,
+b3,b3_atxns_n128_simple,atx.ns,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,6005,521259,521259,PASS,True,,40,128,simple,
+b3,b3_atxns_n128_pipe,atx.ns,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,3026,521259,521259,PASS,True,,40,128,pipe,
+b3,b3_atxnb_n128_simple,atx.nb,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,5990,521259,521259,PASS,True,,40,128,simple,
+b3,b3_atxnb_n128_pipe,atx.nb,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,5226,521259,521259,PASS,True,,40,128,pipe,
+b3,b3_atxnbd_n128_simple,atx.nbd,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,5982,521259,521259,PASS,True,,40,128,simple,
+b3,b3_atxnbd_n128_pipe,atx.nbd,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,3017,521259,521259,PASS,True,,40,128,pipe,
+b3,b3_atxb_n256_simple,atx.b,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,5885,521259,521259,PASS,True,,40,256,simple,
+b3,b3_atxb_n256_pipe,atx.b,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,5884,521259,521259,PASS,True,,40,256,pipe,
+b3,b3_atxns_n256_simple,atx.ns,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,5881,521259,521259,PASS,True,,40,256,simple,
+b3,b3_atxns_n256_pipe,atx.ns,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,2964,521259,521259,PASS,True,,40,256,pipe,
+b3,b3_atxnb_n256_simple,atx.nb,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,5874,521259,521259,PASS,True,,40,256,simple,
+b3,b3_atxnb_n256_pipe,atx.nb,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,4417,521259,521259,PASS,True,,40,256,pipe,
+b3,b3_atxnbd_n256_simple,atx.nbd,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,5870,521259,521259,PASS,True,,40,256,simple,
+b3,b3_atxnbd_n256_pipe,atx.nbd,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,2960,521259,521259,PASS,True,,40,256,pipe,
+b4,b4_core_core,core,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=0,12525,45355,45355,PASS,True,1,0,,core,
+b4,b4_atxb_simple,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=0,3815,45355,45355,PASS,True,1,0,,simple,
+b4,b4_atxb_pipe,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=0,3760,45355,45355,PASS,True,1,0,,pipe,
+b4,b4_atxns_simple,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=0,3751,45355,45355,PASS,True,1,0,,simple,
+b4,b4_atxns_pipe,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=0,2179,45355,45355,PASS,True,1,0,,pipe,
+b4,b4_atxnb_simple,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=0,3623,45355,45355,PASS,True,1,0,,simple,
+b4,b4_atxnb_pipe,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=0,3405,45355,45355,PASS,True,1,0,,pipe,
+b4,b4_atxnbd_simple,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=0,3559,45355,45355,PASS,True,1,0,,simple,
+b4,b4_atxnbd_pipe,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=0,2097,45355,45355,PASS,True,1,0,,pipe,
+b4,b4_atxb_simple,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,3815,45355,45355,PASS,True,2,0,,simple,
+b4,b4_atxb_pipe,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,3760,45355,45355,PASS,True,2,0,,pipe,
+b4,b4_atxns_simple,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,3751,45355,45355,PASS,True,2,0,,simple,
+b4,b4_atxns_pipe,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,2181,45355,45355,PASS,True,2,0,,pipe,
+b4,b4_atxnb_simple,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,3623,45355,45355,PASS,True,2,0,,simple,
+b4,b4_atxnb_pipe,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,3394,45355,45355,PASS,True,2,0,,pipe,
+b4,b4_atxnbd_simple,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,3559,45355,45355,PASS,True,2,0,,simple,
+b4,b4_atxnbd_pipe,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,2096,45355,45355,PASS,True,2,0,,pipe,
+b4,b4_core_core,core,,,,ATX_LAT=5 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=5,15395,45355,45355,PASS,True,1,5,,core,
+b4,b4_atxb_simple,atx.b,,,,ATX_LAT=5 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=5,4365,45355,45355,PASS,True,1,5,,simple,
+b4,b4_atxb_pipe,atx.b,,,,ATX_LAT=5 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=5,4310,45355,45355,PASS,True,1,5,,pipe,
+b4,b4_atxns_simple,atx.ns,,,,ATX_LAT=5 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=5,4301,45355,45355,PASS,True,1,5,,simple,
+b4,b4_atxns_pipe,atx.ns,,,,ATX_LAT=5 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=5,2352,45355,45355,PASS,True,1,5,,pipe,
+b4,b4_atxnb_simple,atx.nb,,,,ATX_LAT=5 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=5,4173,45355,45355,PASS,True,1,5,,simple,
+b4,b4_atxnb_pipe,atx.nb,,,,ATX_LAT=5 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=5,3955,45355,45355,PASS,True,1,5,,pipe,
+b4,b4_atxnbd_simple,atx.nbd,,,,ATX_LAT=5 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=5,4109,45355,45355,PASS,True,1,5,,simple,
+b4,b4_atxnbd_pipe,atx.nbd,,,,ATX_LAT=5 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=5,2267,45355,45355,PASS,True,1,5,,pipe,
+b4,b4_atxb_simple,atx.b,,,,ATX_LAT=5 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=5,4365,45355,45355,PASS,True,2,5,,simple,
+b4,b4_atxb_pipe,atx.b,,,,ATX_LAT=5 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=5,4310,45355,45355,PASS,True,2,5,,pipe,
+b4,b4_atxns_simple,atx.ns,,,,ATX_LAT=5 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=5,4301,45355,45355,PASS,True,2,5,,simple,
+b4,b4_atxns_pipe,atx.ns,,,,ATX_LAT=5 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=5,2364,45355,45355,PASS,True,2,5,,pipe,
+b4,b4_atxnb_simple,atx.nb,,,,ATX_LAT=5 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=5,4173,45355,45355,PASS,True,2,5,,simple,
+b4,b4_atxnb_pipe,atx.nb,,,,ATX_LAT=5 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=5,3936,45355,45355,PASS,True,2,5,,pipe,
+b4,b4_atxnbd_simple,atx.nbd,,,,ATX_LAT=5 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=5,4109,45355,45355,PASS,True,2,5,,simple,
+b4,b4_atxnbd_pipe,atx.nbd,,,,ATX_LAT=5 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=5,2271,45355,45355,PASS,True,2,5,,pipe,
+b4,b4_core_core,core,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=10,18265,45355,45355,PASS,True,1,10,,core,
+b4,b4_atxb_simple,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=10,5115,45355,45355,PASS,True,1,10,,simple,
+b4,b4_atxb_pipe,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=10,5060,45355,45355,PASS,True,1,10,,pipe,
+b4,b4_atxns_simple,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=10,5051,45355,45355,PASS,True,1,10,,simple,
+b4,b4_atxns_pipe,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=10,2874,45355,45355,PASS,True,1,10,,pipe,
+b4,b4_atxnb_simple,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=10,4923,45355,45355,PASS,True,1,10,,simple,
+b4,b4_atxnb_pipe,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=10,4705,45355,45355,PASS,True,1,10,,pipe,
+b4,b4_atxnbd_simple,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=10,4859,45355,45355,PASS,True,1,10,,simple,
+b4,b4_atxnbd_pipe,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=10,2845,45355,45355,PASS,True,1,10,,pipe,
+b4,b4_atxb_simple,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,5115,45355,45355,PASS,True,2,10,,simple,
+b4,b4_atxb_pipe,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,5060,45355,45355,PASS,True,2,10,,pipe,
+b4,b4_atxns_simple,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,5051,45355,45355,PASS,True,2,10,,simple,
+b4,b4_atxns_pipe,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2724,45355,45355,PASS,True,2,10,,pipe,
+b4,b4_atxnb_simple,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,4923,45355,45355,PASS,True,2,10,,simple,
+b4,b4_atxnb_pipe,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,4676,45355,45355,PASS,True,2,10,,pipe,
+b4,b4_atxnbd_simple,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,4859,45355,45355,PASS,True,2,10,,simple,
+b4,b4_atxnbd_pipe,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,2639,45355,45355,PASS,True,2,10,,pipe,
+b4,b4_core_core,core,,,,ATX_LAT=20 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=20,24005,45355,45355,PASS,True,1,20,,core,
+b4,b4_atxb_simple,atx.b,,,,ATX_LAT=20 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=20,6615,45355,45355,PASS,True,1,20,,simple,
+b4,b4_atxb_pipe,atx.b,,,,ATX_LAT=20 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=20,6560,45355,45355,PASS,True,1,20,,pipe,
+b4,b4_atxns_simple,atx.ns,,,,ATX_LAT=20 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=20,6551,45355,45355,PASS,True,1,20,,simple,
+b4,b4_atxns_pipe,atx.ns,,,,ATX_LAT=20 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=20,4316,45355,45355,PASS,True,1,20,,pipe,
+b4,b4_atxnb_simple,atx.nb,,,,ATX_LAT=20 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=20,6423,45355,45355,PASS,True,1,20,,simple,
+b4,b4_atxnb_pipe,atx.nb,,,,ATX_LAT=20 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=20,6205,45355,45355,PASS,True,1,20,,pipe,
+b4,b4_atxnbd_simple,atx.nbd,,,,ATX_LAT=20 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=20,6359,45355,45355,PASS,True,1,20,,simple,
+b4,b4_atxnbd_pipe,atx.nbd,,,,ATX_LAT=20 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=20,4308,45355,45355,PASS,True,1,20,,pipe,
+b4,b4_atxb_simple,atx.b,,,,ATX_LAT=20 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=20,6615,45355,45355,PASS,True,2,20,,simple,
+b4,b4_atxb_pipe,atx.b,,,,ATX_LAT=20 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=20,6560,45355,45355,PASS,True,2,20,,pipe,
+b4,b4_atxns_simple,atx.ns,,,,ATX_LAT=20 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=20,6551,45355,45355,PASS,True,2,20,,simple,
+b4,b4_atxns_pipe,atx.ns,,,,ATX_LAT=20 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=20,3520,45355,45355,PASS,True,2,20,,pipe,
+b4,b4_atxnb_simple,atx.nb,,,,ATX_LAT=20 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=20,6423,45355,45355,PASS,True,2,20,,simple,
+b4,b4_atxnb_pipe,atx.nb,,,,ATX_LAT=20 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=20,6156,45355,45355,PASS,True,2,20,,pipe,
+b4,b4_atxnbd_simple,atx.nbd,,,,ATX_LAT=20 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=20,6359,45355,45355,PASS,True,2,20,,simple,
+b4,b4_atxnbd_pipe,atx.nbd,,,,ATX_LAT=20 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=20,3447,45355,45355,PASS,True,2,20,,pipe,
+b4,b4_core_core,core,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=40,35485,45355,45355,PASS,True,1,40,,core,
+b4,b4_atxb_simple,atx.b,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=40,9615,45355,45355,PASS,True,1,40,,simple,
+b4,b4_atxb_pipe,atx.b,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=40,9560,45355,45355,PASS,True,1,40,,pipe,
+b4,b4_atxns_simple,atx.ns,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=40,9551,45355,45355,PASS,True,1,40,,simple,
+b4,b4_atxns_pipe,atx.ns,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=40,7291,45355,45355,PASS,True,1,40,,pipe,
+b4,b4_atxnb_simple,atx.nb,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=40,9423,45355,45355,PASS,True,1,40,,simple,
+b4,b4_atxnb_pipe,atx.nb,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=40,9205,45355,45355,PASS,True,1,40,,pipe,
+b4,b4_atxnbd_simple,atx.nbd,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=40,9359,45355,45355,PASS,True,1,40,,simple,
+b4,b4_atxnbd_pipe,atx.nbd,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=40,7291,45355,45355,PASS,True,1,40,,pipe,
+b4,b4_atxb_simple,atx.b,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,9615,45355,45355,PASS,True,2,40,,simple,
+b4,b4_atxb_pipe,atx.b,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,9560,45355,45355,PASS,True,2,40,,pipe,
+b4,b4_atxns_simple,atx.ns,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,9551,45355,45355,PASS,True,2,40,,simple,
+b4,b4_atxns_pipe,atx.ns,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,4994,45355,45355,PASS,True,2,40,,pipe,
+b4,b4_atxnb_simple,atx.nb,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,9423,45355,45355,PASS,True,2,40,,simple,
+b4,b4_atxnb_pipe,atx.nb,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,9116,45355,45355,PASS,True,2,40,,pipe,
+b4,b4_atxnbd_simple,atx.nbd,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,9359,45355,45355,PASS,True,2,40,,simple,
+b4,b4_atxnbd_pipe,atx.nbd,,,,ATX_LAT=40 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=40,4912,45355,45355,PASS,True,2,40,,pipe,
+b5,b5_core_N8,core,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=0,86950,99943,99943,PASS,True,1,0,,core,8
+b5,b5_atxb_simple_N8,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=0,1603,99943,99943,PASS,True,1,0,,simple,8
+b5,b5_atxb_pipe_N8,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=0,1612,99943,99943,PASS,True,1,0,,pipe,8
+b5,b5_atxns_simple_N8,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=0,935,99943,99943,PASS,True,1,0,,simple,8
+b5,b5_atxns_pipe_N8,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=0,935,99943,99943,PASS,True,1,0,,pipe,8
+b5,b5_atxnb_simple_N8,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=0,1381,99943,99943,PASS,True,1,0,,simple,8
+b5,b5_atxnb_pipe_N8,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=0,1381,99943,99943,PASS,True,1,0,,pipe,8
+b5,b5_atxnbd_simple_N8,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=0,909,99943,99943,PASS,True,1,0,,simple,8
+b5,b5_atxnbd_pipe_N8,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=0,903,99943,99943,PASS,True,1,0,,pipe,8
+b5,b5_atxb_simple_N8,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1603,99943,99943,PASS,True,2,0,,simple,8
+b5,b5_atxb_pipe_N8,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1612,99943,99943,PASS,True,2,0,,pipe,8
+b5,b5_atxns_simple_N8,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,839,99943,99943,PASS,True,2,0,,simple,8
+b5,b5_atxns_pipe_N8,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,833,99943,99943,PASS,True,2,0,,pipe,8
+b5,b5_atxnb_simple_N8,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1364,99943,99943,PASS,True,2,0,,simple,8
+b5,b5_atxnb_pipe_N8,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,1364,99943,99943,PASS,True,2,0,,pipe,8
+b5,b5_atxnbd_simple_N8,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,816,99943,99943,PASS,True,2,0,,simple,8
+b5,b5_atxnbd_pipe_N8,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,789,99943,99943,PASS,True,2,0,,pipe,8
+b5,b5_core_N8,core,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=10,100774,99943,99943,PASS,True,1,10,,core,8
+b5,b5_atxb_simple_N8,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=10,1747,99943,99943,PASS,True,1,10,,simple,8
+b5,b5_atxb_pipe_N8,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=10,1756,99943,99943,PASS,True,1,10,,pipe,8
+b5,b5_atxns_simple_N8,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=10,1079,99943,99943,PASS,True,1,10,,simple,8
+b5,b5_atxns_pipe_N8,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=10,1079,99943,99943,PASS,True,1,10,,pipe,8
+b5,b5_atxnb_simple_N8,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=10,1525,99943,99943,PASS,True,1,10,,simple,8
+b5,b5_atxnb_pipe_N8,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=10,1525,99943,99943,PASS,True,1,10,,pipe,8
+b5,b5_atxnbd_simple_N8,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=10,1053,99943,99943,PASS,True,1,10,,simple,8
+b5,b5_atxnbd_pipe_N8,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=10,1047,99943,99943,PASS,True,1,10,,pipe,8
+b5,b5_atxb_simple_N8,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,1747,99943,99943,PASS,True,2,10,,simple,8
+b5,b5_atxb_pipe_N8,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,1756,99943,99943,PASS,True,2,10,,pipe,8
+b5,b5_atxns_simple_N8,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,911,99943,99943,PASS,True,2,10,,simple,8
+b5,b5_atxns_pipe_N8,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,905,99943,99943,PASS,True,2,10,,pipe,8
+b5,b5_atxnb_simple_N8,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,1436,99943,99943,PASS,True,2,10,,simple,8
+b5,b5_atxnb_pipe_N8,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,1436,99943,99943,PASS,True,2,10,,pipe,8
+b5,b5_atxnbd_simple_N8,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,888,99943,99943,PASS,True,2,10,,simple,8
+b5,b5_atxnbd_pipe_N8,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,861,99943,99943,PASS,True,2,10,,pipe,8
+b5,b5_core_N16,core,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=0,677902,4294891015,4294891015,PASS,True,1,0,,core,16
+b5,b5_atxb_simple_N16,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=0,8407,4294891015,4294891015,PASS,True,1,0,,simple,16
+b5,b5_atxb_pipe_N16,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=0,8452,4294891015,4294891015,PASS,True,1,0,,pipe,16
+b5,b5_atxns_simple_N16,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=0,5127,4294891015,4294891015,PASS,True,1,0,,simple,16
+b5,b5_atxns_pipe_N16,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=0,5127,4294891015,4294891015,PASS,True,1,0,,pipe,16
+b5,b5_atxnb_simple_N16,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=0,7301,4294891015,4294891015,PASS,True,1,0,,simple,16
+b5,b5_atxnb_pipe_N16,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=0,7301,4294891015,4294891015,PASS,True,1,0,,pipe,16
+b5,b5_atxnbd_simple_N16,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=0,5029,4294891015,4294891015,PASS,True,1,0,,simple,16
+b5,b5_atxnbd_pipe_N16,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=0,4999,4294891015,4294891015,PASS,True,1,0,,pipe,16
+b5,b5_atxb_simple_N16,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,8407,4294891015,4294891015,PASS,True,2,0,,simple,16
+b5,b5_atxb_pipe_N16,atx.b,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,8452,4294891015,4294891015,PASS,True,2,0,,pipe,16
+b5,b5_atxns_simple_N16,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,4231,4294891015,4294891015,PASS,True,2,0,,simple,16
+b5,b5_atxns_pipe_N16,atx.ns,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,4201,4294891015,4294891015,PASS,True,2,0,,pipe,16
+b5,b5_atxnb_simple_N16,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,7172,4294891015,4294891015,PASS,True,2,0,,simple,16
+b5,b5_atxnb_pipe_N16,atx.nb,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,7172,4294891015,4294891015,PASS,True,2,0,,pipe,16
+b5,b5_atxnbd_simple_N16,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,4148,4294891015,4294891015,PASS,True,2,0,,simple,16
+b5,b5_atxnbd_pipe_N16,atx.nbd,,,,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,4013,4294891015,4294891015,PASS,True,2,0,,pipe,16
+b5,b5_core_N16,core,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=10,788494,4294891015,4294891015,PASS,True,1,10,,core,16
+b5,b5_atxb_simple_N16,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=10,9559,4294891015,4294891015,PASS,True,1,10,,simple,16
+b5,b5_atxb_pipe_N16,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=10,9604,4294891015,4294891015,PASS,True,1,10,,pipe,16
+b5,b5_atxns_simple_N16,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=10,6279,4294891015,4294891015,PASS,True,1,10,,simple,16
+b5,b5_atxns_pipe_N16,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=10,6279,4294891015,4294891015,PASS,True,1,10,,pipe,16
+b5,b5_atxnb_simple_N16,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=10,8453,4294891015,4294891015,PASS,True,1,10,,simple,16
+b5,b5_atxnb_pipe_N16,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=10,8453,4294891015,4294891015,PASS,True,1,10,,pipe,16
+b5,b5_atxnbd_simple_N16,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=10,6181,4294891015,4294891015,PASS,True,1,10,,simple,16
+b5,b5_atxnbd_pipe_N16,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=10,6151,4294891015,4294891015,PASS,True,1,10,,pipe,16
+b5,b5_atxb_simple_N16,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,9559,4294891015,4294891015,PASS,True,2,10,,simple,16
+b5,b5_atxb_pipe_N16,atx.b,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,9604,4294891015,4294891015,PASS,True,2,10,,pipe,16
+b5,b5_atxns_simple_N16,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,4807,4294891015,4294891015,PASS,True,2,10,,simple,16
+b5,b5_atxns_pipe_N16,atx.ns,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,4777,4294891015,4294891015,PASS,True,2,10,,pipe,16
+b5,b5_atxnb_simple_N16,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,7748,4294891015,4294891015,PASS,True,2,10,,simple,16
+b5,b5_atxnb_pipe_N16,atx.nb,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,7748,4294891015,4294891015,PASS,True,2,10,,pipe,16
+b5,b5_atxnbd_simple_N16,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,4724,4294891015,4294891015,PASS,True,2,10,,simple,16
+b5,b5_atxnbd_pipe_N16,atx.nbd,,,,ATX_LAT=10 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=10,4589,4294891015,4294891015,PASS,True,2,10,,pipe,16

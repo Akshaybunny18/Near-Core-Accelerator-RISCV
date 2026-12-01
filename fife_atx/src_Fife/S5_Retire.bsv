@@ -145,6 +145,8 @@ module mkRetire (Retire_IFC);
    FIFOF #(ATX_Result)            f_ATX_result   <- mkFIFOF;
    FIFOF #(ATX_Decision)          f_ATX_decision <- mkSizedFIFOF (4);
    FIFOF #(ATX_Late)              f_atx_late     <- mkSizedFIFOF (valueOf (ATX_Late_Depth));
+   // [MM] Commit token already sent for the in-order MM task at the head
+   Reg #(Bool)                    rg_atx_token_sent <- mkReg (False);
 
    // Forward out
    FIFOF #(Retire_to_DMem_Commit) f_DMem_S_commit  <- mkBypassFIFOF;
@@ -284,14 +286,20 @@ module mkRetire (Retire_IFC);
    ATX_Mode atx_mode = unpack (x_rr_to_retire.instr [13:12]);
    // In-order completion: the ATX instr retires only after its result returns
    Bool atx_inorder  = ((atx_mode == ATX_B) || (atx_mode == ATX_NB));
+   // [MM] Stateful MatMul task (applied by the accelerator only after commit)
+   Bool atx_is_mm    = (is_ATX && fn_vacc_is_mm (instr_funct7 (x_rr_to_retire.instr)));
 
    // Interrupt
    //     Tuple2 #(Bool, Bit #(4))
    match { .can_take_intr, .intr_cause } = csrs.can_take_interrupt;
-   Bool take_interrupt = ((rg_mode == MODE_PIPE) && (! wrong_path) && can_take_intr);
+   // [MM] Once the commit token of the head ATX instr is out, the instr must
+   // retire: hold off interrupts until then.
+   Bool take_interrupt = ((rg_mode == MODE_PIPE) && (! wrong_path) && can_take_intr
+			  && (! rg_atx_token_sent));
 
    // Conditions for retiring non-wrong-path instructions
-   Bool retire_PIPE             = ((rg_mode == MODE_PIPE) && (! wrong_path) && (! can_take_intr));
+   Bool retire_PIPE             = ((rg_mode == MODE_PIPE) && (! wrong_path)
+				   && ((! can_take_intr) || rg_atx_token_sent));
    Bool retire_Direct           = (retire_PIPE && is_Direct && (! x_rr_to_retire.exception));
    Bool retire_Direct_Exception = (retire_PIPE && is_Direct && x_rr_to_retire.exception);
    Bool retire_Control          = (retire_PIPE && is_Control);
@@ -564,10 +572,11 @@ module mkRetire (Retire_IFC);
    // ================================================================
    // [ATX] Retire ATX instructions
 
-   function Action fa_retire_ATX_common (Bit #(XLEN) rd_val);
+   function Action fa_retire_ATX_common (Bit #(XLEN) rd_val, Bool send_token);
       action
 	 f_RR_to_Retire.deq;
-	 f_ATX_decision.enq (True);    // commit token to the accelerator
+	 if (send_token)
+	    f_ATX_decision.enq (True);    // commit token to the accelerator
 
 	 Bool mispredicted = (x_rr_to_retire.predicted_pc
 			      != x_rr_to_retire.fallthru_pc);
@@ -592,10 +601,12 @@ module mkRetire (Retire_IFC);
 
    rule rl_Retire_ATX_inorder (retire_ATX
 			       && atx_inorder
+			       && ((! atx_is_mm) || rg_atx_token_sent)
 			       && (! f_atx_late.notEmpty));
       let r <- pop_o (to_FIFOF_O (f_ATX_result));
       fa_update_rd (x_rr_to_retire, True, r.data);
-      fa_retire_ATX_common (r.data);
+      fa_retire_ATX_common (r.data, (! rg_atx_token_sent));
+      rg_atx_token_sent <= False;
 
       if (r.aborted) begin
 	 // IMPOSSIBLE: correct-path tasks are never aborted
@@ -611,6 +622,22 @@ module mkRetire (Retire_IFC);
    endrule
 
    // ----------------
+   // [MM] In-order completion of an MM task: the accelerator applies it to the
+   // MatMul unit only after its commit token, so Retire cannot wait for the
+   // result first (deadlock).  The instr is at the head and on the correct
+   // path, and interrupts are now held off, so it WILL retire: send the token.
+
+   rule rl_Retire_ATX_mm_token (retire_ATX
+				&& atx_inorder
+				&& atx_is_mm
+				&& (! rg_atx_token_sent));
+      f_ATX_decision.enq (True);
+      rg_atx_token_sent <= True;
+      wr_log (rg_flog, $format ("CPU.S5.rl_Retire_ATX_mm_token: early commit token\n    ",
+				fshow_RR_to_Retire (x_rr_to_retire)));
+   endrule
+
+   // ----------------
    // Decoupled completion (ATX_NS, ATX_NBD): retire now; the result is
    // written to rd later by rl_ATX_late.  rd stays reserved in the
    // scoreboard until then, so dependent instrs stall (stall-on-use).
@@ -622,7 +649,7 @@ module mkRetire (Retire_IFC);
 				inum:   x_rr_to_retire.xtra.inum,
 				pc:     x_rr_to_retire.pc,
 				instr:  x_rr_to_retire.instr});
-      fa_retire_ATX_common (0);
+      fa_retire_ATX_common (0, True);
 
       wr_log (rg_flog, $format ("CPU.S5.rl_Retire_ATX_decoupled:\n    ",
 				fshow_RR_to_Retire (x_rr_to_retire)));
@@ -636,6 +663,12 @@ module mkRetire (Retire_IFC);
    rule rl_ATX_late;
       let l <- pop_o (to_FIFOF_O (f_atx_late));
       let r <- pop_o (to_FIFOF_O (f_ATX_result));
+
+      if (l.commit && r.aborted) begin
+	 // IMPOSSIBLE: a committed (retired) task is never aborted
+	 $display ("INTERNAL_ERROR: S5_Retire: aborted result for committed ATX I_%0d", l.inum);
+	 $finish (1);
+      end
 
       if (l.commit && l.has_rd) begin
 	 let y = RW_from_Retire {rd:     l.rd,

@@ -4,8 +4,15 @@ t01_basic_neng4        OK     PASS           env={'ATX_NENG': '4', 'ATX_LAT': '7
 t02_deps               OK     PASS           env={}  results: 
 t02_deps_neng2         OK     PASS           env={'ATX_NENG': '2', 'ATX_LAT': '7', 'DMEM_LAT': '5'}  results: 
 t02_deps_neng4         OK     PASS           env={'ATX_NENG': '4', 'ATX_LAT': '7', 'DMEM_LAT': '5'}  results: 
-t03_squash             OK     PASS           env={}  results: 1=2 2=2 3=8 10=30 11=30 12=30 13=30
+t03_squash             OK     PASS           env={}  results: 1=2 2=2 3=8 10=30 11=30 12=30 13=29
 t03_squash_noabort     OK     PASS           env={'ATX_ABORT': '0'}  results: 1=0 2=2 3=8 10=30 11=30 12=2016 13=2016
-t03_squash_neng2       OK     PASS           env={'ATX_NENG': '2'}  results: 1=2 2=2 3=8 10=30 11=30 12=30 13=30
+t03_squash_neng2       OK     PASS           env={'ATX_NENG': '2'}  results: 1=2 2=2 3=8 10=30 11=30 12=30 13=29
 t04_memorder           OK     PASS           env={'DMEM_LAT': '30', 'ATX_LAT': '10', 'ATX_MLP': '1', 'ATX_NENG': '2'}  results: 1=100 2=100 3=100 4=100 5=100 6=100 11=64 12=1063 13=64 14=1063 15=64 16=64 21=1 22=100 23=1 24=100 25=100 26=100
 t04_memorder_lat0      OK     PASS           env={'DMEM_LAT': '0', 'ATX_LAT': '0', 'ATX_MLP': '8', 'ATX_NENG': '2'}  results: 1=100 2=100 3=100 4=100 5=100 6=100 11=64 12=1063 13=64 14=1063 15=64 16=64 21=1 22=100 23=1 24=100 25=100 26=100
+t05_matmul             OK     PASS           env={}  results: 1=544
+t05_matmul_neng2       OK     PASS           env={'ATX_NENG': '2', 'ATX_LAT': '7', 'DMEM_LAT': '5', 'ATX_MLP': '2'}  results: 1=544
+t05_matmul_neng4       OK     PASS           env={'ATX_NENG': '4', 'ATX_LAT': '7', 'DMEM_LAT': '5', 'ATX_MLP': '2'}  results: 1=544
+t06_mm_squash          OK     PASS           env={}  results: 1=252 2=8
+t06_mm_squash_neng2    OK     PASS           env={'ATX_NENG': '2', 'ATX_LAT': '7', 'DMEM_LAT': '5', 'ATX_MLP': '2'}  results: 1=252 2=8
+t06_mm_squash_neng4    OK     PASS           env={'ATX_NENG': '4', 'ATX_LAT': '7', 'DMEM_LAT': '5', 'ATX_MLP': '2'}  results: 1=252 2=8
+t06_mm_squash_noabort  OK     PASS           env={'ATX_ABORT': '0', 'ATX_NENG': '2'}  results: 1=252 2=8

@@ -7,7 +7,7 @@ b4,b4_atxns_pipe,atx.ns,pipe,0,1,ATX_LAT=0 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=0,2179,
 b4,b4_atxnb_simple,atx.nb,simple,0,1,ATX_LAT=0 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=0,3623,45355,45355,PASS,True
 b4,b4_atxnb_pipe,atx.nb,pipe,0,1,ATX_LAT=0 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=0,3405,45355,45355,PASS,True
 b4,b4_atxnbd_simple,atx.nbd,simple,0,1,ATX_LAT=0 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=0,3559,45355,45355,PASS,True
-b4,b4_atxnbd_pipe,atx.nbd,pipe,0,1,ATX_LAT=0 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=0,2096,45355,45355,PASS,True
+b4,b4_atxnbd_pipe,atx.nbd,pipe,0,1,ATX_LAT=0 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=0,2097,45355,45355,PASS,True
 b4,b4_atxb_simple,atx.b,simple,0,2,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,3815,45355,45355,PASS,True
 b4,b4_atxb_pipe,atx.b,pipe,0,2,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,3760,45355,45355,PASS,True
 b4,b4_atxns_simple,atx.ns,simple,0,2,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,3751,45355,45355,PASS,True
@@ -15,7 +15,7 @@ b4,b4_atxns_pipe,atx.ns,pipe,0,2,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,2181,
 b4,b4_atxnb_simple,atx.nb,simple,0,2,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,3623,45355,45355,PASS,True
 b4,b4_atxnb_pipe,atx.nb,pipe,0,2,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,3394,45355,45355,PASS,True
 b4,b4_atxnbd_simple,atx.nbd,simple,0,2,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,3559,45355,45355,PASS,True
-b4,b4_atxnbd_pipe,atx.nbd,pipe,0,2,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,2095,45355,45355,PASS,True
+b4,b4_atxnbd_pipe,atx.nbd,pipe,0,2,ATX_LAT=0 ATX_MLP=8 ATX_NENG=2 DMEM_LAT=0,2096,45355,45355,PASS,True
 b4,b4_core_core,core,core,5,1,ATX_LAT=5 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=5,15395,45355,45355,PASS,True
 b4,b4_atxb_simple,atx.b,simple,5,1,ATX_LAT=5 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=5,4365,45355,45355,PASS,True
 b4,b4_atxb_pipe,atx.b,pipe,5,1,ATX_LAT=5 ATX_MLP=8 ATX_NENG=1 DMEM_LAT=5,4310,45355,45355,PASS,True

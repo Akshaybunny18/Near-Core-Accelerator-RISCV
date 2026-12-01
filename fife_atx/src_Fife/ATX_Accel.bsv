@@ -24,6 +24,18 @@
 //    ATX_MLP    max outstanding memory reads per engine   (default 8)
 //    ATX_ABORT  1 = abort squashed tasks early            (default 1)
 //    ATX_NENG   number of engines used, 1..4              (default 1)
+//
+// [MM] The Part 1 matrix-multiply unit (MatMul.bsv, unchanged) sits behind
+// the front end and is shared by all engines.  MM tasks (vacc 4..31, see
+// Inter_Stage.bsv) are STATEFUL, unlike the other tasks, so:
+//    * an engine may read a tile's rows from memory speculatively, into its
+//      staging buffer (ACC_MM_READ);
+//    * it then waits (ACC_MM_WAIT) until the task is COMMITTED (commit token)
+//      and every older task has completed (it is the oldest uncollected
+//      task), so MM requests reach the unit exactly once, in program order;
+//    * only then does it send the requests to the unit (ACC_MM_APPLY).
+//    * a squashed MM task is always dropped before ACC_MM_APPLY (even with
+//      ATX_ABORT=0), and a committed one is never aborted.
 
 package ATX_Accel;
 
@@ -48,6 +60,8 @@ import Utils       :: *;
 import Instr_Bits  :: *;
 import Mem_Req_Rsp :: *;
 import Inter_Stage :: *;
+import MM_Types    :: *;    // [MM]
+import MatMul      :: *;    // [MM]
 
 // ****************************************************************
 
@@ -81,10 +95,11 @@ Bit #(32) max_task_elems = 4096;
 Integer verbosity = 0;
 
 // Statistic counters readable with the STATS task
-typedef 6 N_Stats;
+typedef 7 N_Stats;
 typedef Vector #(N_Stats, Bit #(32)) Stats_Vec;
 //   0: tasks started, 1: tasks aborted, 2: cycles with >=1 engine busy,
-//   3: memory reads issued, 4: squash tokens received, 5: max tasks in flight
+//   3: memory reads issued, 4: squash tokens received, 5: max tasks in flight,
+//   6: [MM] requests applied to the MatMul unit
 
 // ****************************************************************
 // One engine (PAcc): executes one task at a time
@@ -94,7 +109,10 @@ typedef enum {ACC_IDLE,     // waiting for a task
 	      ACC_STREAM,   // streaming (and accumulating) the data elements
 	      ACC_DELAY,    // synthetic fixed-latency task
 	      ACC_FINISH,   // result ready to send
-	      ACC_DRAIN     // aborting: waiting for in-flight reads to return
+	      ACC_DRAIN,    // aborting: waiting for in-flight reads to return
+	      ACC_MM_READ,  // [MM] reading tile rows into the staging buffer (speculative)
+	      ACC_MM_WAIT,  // [MM] waiting for commit + oldest (apply-at-commit)
+	      ACC_MM_APPLY  // [MM] sending requests to the MatMul unit
 } ACC_State
 deriving (Bits, Eq, FShow);
 
@@ -103,6 +121,8 @@ interface ATX_Engine_IFC;
    method Bool      is_busy;      // executing (not idle/finishing/draining)
    method Bit #(16) cur_seq;
    method Epoch     cur_epoch;
+   method ATX_Mode  cur_mode;
+   method Bool      cur_is_mm;    // [MM]
    method Action    start (ATX_Task t, Bit #(16) sq, Stats_Vec stats);
 
    method Bool                  has_mem_req;
@@ -111,12 +131,23 @@ interface ATX_Engine_IFC;
 
    interface FIFOF_O #(ATX_Result) fo_result;
 
-   // Every cycle: abort request (computed by the front end) and MLP limit
+   // [MM] Requests to / responses from the shared MatMul unit
+   method Bool                   has_mm_req;
+   method ActionValue #(MM_Req)  get_mm_req;
+   method Action                 put_mm_rsp (MM_Rsp r);
+
+   // Every cycle: abort request (computed by the front end), MLP limit,
+   // and [MM] permission to apply (task committed and oldest)
    (* always_ready *)
-   method Action set_ctl (Bool abort_now, Bit #(8) mlp);
+   method Action set_ctl (Bool abort_now, Bit #(8) mlp, Bool mm_go);
 
    method Bool aborting;   // pulses when this engine starts an abort
 endinterface
+
+// [MM] The MatMul unit takes a row with element 0 in bits [31:24] (see
+// TbMatMul.bsv: pack (reverse (row))).  In memory (and in registers loaded
+// with LW), element j of an int8 row is byte j, i.e. bits [8j+7:8j].
+function Bit #(32) fn_mm_word (Bit #(32) w) = {w [7:0], w [15:8], w [23:16], w [31:24]};
 
 module mkATX_Engine #(Integer eng_id) (ATX_Engine_IFC);
    FIFOF #(Mem_Req)    f_req    <- mkFIFOF;
@@ -125,6 +156,7 @@ module mkATX_Engine #(Integer eng_id) (ATX_Engine_IFC);
 
    Wire #(Bool)     dw_abort <- mkDWire (False);
    Wire #(Bit #(8)) dw_mlp   <- mkDWire (8);
+   Wire #(Bool)     dw_mm_go <- mkDWire (False);    // [MM]
    PulseWire        pw_abort <- mkPulseWire;
 
    Reg #(ACC_State)  rg_state      <- mkReg (ACC_IDLE);
@@ -138,16 +170,26 @@ module mkATX_Engine #(Integer eng_id) (ATX_Engine_IFC);
    Reg #(Bit #(32))  rg_acc        <- mkReg (0);  // accumulator / result
    Reg #(Bit #(32))  rg_par0       <- mkReg (0);  // parent-stream data
    Reg #(Bit #(32))  rg_par1       <- mkReg (0);
+   Reg #(Bit #(32))  rg_stride     <- mkReg (4);  // address step of the stream
 
+   // [MM] staging buffer (tile rows read speculatively), request counters
+   Vector #(4, Reg #(Bit #(32))) vrg_tile <- replicateM (mkReg (0));
+   Reg #(Bit #(3))   rg_mm_n       <- mkReg (0);  // requests this task sends
+   Reg #(Bit #(3))   rg_mm_sent    <- mkReg (0);
+   Reg #(Bit #(3))   rg_mm_rcvd    <- mkReg (0);
+
+   // Abortable states.  ACC_MM_APPLY is not: the task is committed by then.
    Bool busy = ((rg_state == ACC_PARENT) || (rg_state == ACC_STREAM)
-		|| (rg_state == ACC_DELAY));
+		|| (rg_state == ACC_DELAY)
+		|| (rg_state == ACC_MM_READ) || (rg_state == ACC_MM_WAIT));
    Bool should_abort = (busy && dw_abort);
    Bit #(16) outstanding = rg_n_issued - rg_n_recvd;
 
    // ----------------
    // Stream unit: issue reads (up to dw_mlp outstanding)
 
-   rule rl_issue (((rg_state == ACC_PARENT) || (rg_state == ACC_STREAM))
+   rule rl_issue (((rg_state == ACC_PARENT) || (rg_state == ACC_STREAM)
+		   || (rg_state == ACC_MM_READ))
 		  && (rg_issue_left != 0)
 		  && (outstanding < zeroExtend (dw_mlp))
 		  && (! should_abort));
@@ -160,7 +202,7 @@ module mkATX_Engine #(Integer eng_id) (ATX_Engine_IFC);
 					     pc:    rg_task.pc,
 					     instr: 0}};
       f_req.enq (req);
-      rg_addr       <= rg_addr + 4;
+      rg_addr       <= rg_addr + rg_stride;
       rg_issue_left <= rg_issue_left - 1;
       rg_n_issued   <= rg_n_issued + 1;
    endrule
@@ -170,6 +212,7 @@ module mkATX_Engine #(Integer eng_id) (ATX_Engine_IFC);
 
    rule rl_rsp ((rg_state == ACC_PARENT)
 		|| (rg_state == ACC_STREAM)
+		|| (rg_state == ACC_MM_READ)
 		|| (rg_state == ACC_DRAIN));
       let rsp <- pop_o (to_FIFOF_O (f_rsp));
       Bit #(32) d = ((rsp.rsp_type == MEM_RSP_OK) ? truncate (rsp.data) : 0);
@@ -182,6 +225,10 @@ module mkATX_Engine #(Integer eng_id) (ATX_Engine_IFC);
       end
       else if (rg_state == ACC_STREAM)
 	 rg_acc <= rg_acc + d;
+      else if (rg_state == ACC_MM_READ) begin
+	 Bit #(2) idx = truncate (32'd4 - rg_recv_left);    // rows arrive in order
+	 vrg_tile [idx] <= d;
+      end
    endrule
 
    // ----------------
@@ -218,6 +265,25 @@ module mkATX_Engine #(Integer eng_id) (ATX_Engine_IFC);
    endrule
 
    // ----------------
+   // [MM] Tile rows staged -> wait for commit
+
+   rule rl_mm_read_done ((rg_state == ACC_MM_READ)
+			 && (rg_recv_left == 0)
+			 && (! should_abort));
+      rg_state <= ACC_MM_WAIT;
+   endrule
+
+   // [MM] Committed and oldest -> apply to the MatMul unit
+   rule rl_mm_go ((rg_state == ACC_MM_WAIT) && dw_mm_go && (! should_abort));
+      rg_mm_sent <= 0;
+      rg_mm_rcvd <= 0;
+      rg_state   <= ACC_MM_APPLY;
+      if (verbosity != 0)
+	 $display ("%0d: ATX_Engine[%0d]: MM apply seq %0d vacc %0d",
+		   cur_cycle, eng_id, rg_seq, rg_task.vacc);
+   endrule
+
+   // ----------------
    // Send result (engine becomes idle; result waits in f_result)
 
    rule rl_finish (rg_state == ACC_FINISH);
@@ -250,6 +316,8 @@ module mkATX_Engine #(Integer eng_id) (ATX_Engine_IFC);
    method Bool      is_busy   = busy;
    method Bit #(16) cur_seq   = rg_seq;
    method Epoch     cur_epoch = rg_task.epoch;
+   method ATX_Mode  cur_mode  = rg_task.mode;
+   method Bool      cur_is_mm = fn_vacc_is_mm (rg_task.vacc);
 
    method Action start (ATX_Task t, Bit #(16) sq, Stats_Vec stats) if (rg_state == ACC_IDLE);
       rg_task     <= t;
@@ -261,6 +329,7 @@ module mkATX_Engine #(Integer eng_id) (ATX_Engine_IFC);
 
       if (t.vacc == vacc_VSUM) begin
 	 let n = ((t.b > max_task_elems) ? max_task_elems : t.b);
+	 rg_stride     <= 4;
 	 rg_addr       <= t.a;
 	 rg_issue_left <= n;
 	 rg_recv_left  <= n;
@@ -268,6 +337,7 @@ module mkATX_Engine #(Integer eng_id) (ATX_Engine_IFC);
       end
       else if (t.vacc == vacc_ROWSUM) begin
 	 // Parent stream: row_ptr[r], row_ptr[r+1]
+	 rg_stride     <= 4;
 	 rg_addr       <= t.a;
 	 rg_issue_left <= 2;
 	 rg_recv_left  <= 2;
@@ -281,6 +351,21 @@ module mkATX_Engine #(Integer eng_id) (ATX_Engine_IFC);
       else if (t.vacc == vacc_STATS) begin
 	 acc0     = ((t.a < fromInteger (valueOf (N_Stats))) ? stats [t.a] : 0);
 	 rg_state <= ACC_FINISH;
+      end
+      else if ((t.vacc == vacc_MM_LTA) || (t.vacc == vacc_MM_LTB)) begin
+	 // [MM] Tile load: read row i at rs1 + i*rs2 (speculatively) into staging
+	 rg_addr       <= t.a;
+	 rg_stride     <= t.b;
+	 rg_issue_left <= 4;
+	 rg_recv_left  <= 4;
+	 rg_mm_n       <= 4;
+	 rg_state      <= ACC_MM_READ;
+      end
+      else if (fn_vacc_is_mm (t.vacc)) begin
+	 // [MM] Row load from rs1, MUL, READC: nothing to read from memory
+	 vrg_tile [0]  <= t.a;
+	 rg_mm_n       <= 1;
+	 rg_state      <= ACC_MM_WAIT;
       end
       else begin
 	 // Unknown VAcc id (ATX would raise an exception; we return a marker)
@@ -302,9 +387,43 @@ module mkATX_Engine #(Integer eng_id) (ATX_Engine_IFC);
 
    interface fo_result = to_FIFOF_O (f_result);
 
-   method Action set_ctl (Bool abort_now, Bit #(8) mlp);
+   // [MM] Requests for the MatMul unit, built from the task and the staging buffer
+   method Bool has_mm_req = ((rg_state == ACC_MM_APPLY) && (rg_mm_sent < rg_mm_n));
+
+   method ActionValue #(MM_Req) get_mm_req () if ((rg_state == ACC_MM_APPLY)
+						  && (rg_mm_sent < rg_mm_n));
+      Bit #(7)  v = rg_task.vacc;
+      Bit #(2)  i = truncate (rg_mm_sent);
+      Bit #(32) w = fn_mm_word (readVReg (vrg_tile) [i]);
+      MM_Req r = tagged Mul;
+      if (v == vacc_MM_LTA)
+	 r = tagged LoadA (MM_Wr {row: zeroExtend (i), chunk: 0, word: w});
+      else if (v == vacc_MM_LTB)
+	 r = tagged LoadB (MM_Wr {row: zeroExtend (i), chunk: 0, word: w});
+      else if (v == vacc_MM_MUL)
+	 r = tagged Mul;
+      else if (v [6:2] == 5'd2)     // 8..11: A row v[1:0]
+	 r = tagged LoadA (MM_Wr {row: zeroExtend (v [1:0]), chunk: 0, word: w});
+      else if (v [6:2] == 5'd3)     // 12..15: B row v[1:0]
+	 r = tagged LoadB (MM_Wr {row: zeroExtend (v [1:0]), chunk: 0, word: w});
+      else                          // 16..31: C[v[3:2]][v[1:0]]
+	 r = tagged ReadC (MM_Rd {row: zeroExtend (v [3:2]), chunk: zeroExtend (v [1:0])});
+      rg_mm_sent <= rg_mm_sent + 1;
+      return r;
+   endmethod
+
+   // One response per request, in order; only READC carries a value
+   method Action put_mm_rsp (MM_Rsp r) if (rg_state == ACC_MM_APPLY);
+      if (r.has_value) rg_acc <= r.value;
+      rg_mm_rcvd <= rg_mm_rcvd + 1;
+      if (rg_mm_rcvd + 1 == rg_mm_n)
+	 rg_state <= ACC_FINISH;
+   endmethod
+
+   method Action set_ctl (Bool abort_now, Bit #(8) mlp, Bool mm_go);
       dw_abort <= abort_now;
       dw_mlp   <= mlp;
+      dw_mm_go <= mm_go;
    endmethod
 
    method Bool aborting = pw_abort;
@@ -333,6 +452,9 @@ module mkATX_Accel (ATX_Accel_IFC);
 
    Wire #(Epoch) dw_core_epoch <- mkDWire (0);
 
+   // [MM] The Part 1 matrix-multiply unit, shared by all engines
+   MatMul_IFC mm <- mkMatMul;
+
    // Engines
    Vector #(Max_Engines, ATX_Engine_IFC) engs = newVector;
    for (Integer i = 0; i < valueOf (Max_Engines); i = i + 1)
@@ -358,6 +480,7 @@ module mkATX_Accel (ATX_Accel_IFC);
    Reg #(Bit #(32))  rg_stat_memreqs  <- mkConfigReg (0);
    Reg #(Bit #(32))  rg_stat_squashed <- mkConfigReg (0);
    Reg #(Bit #(32))  rg_stat_maxinfl  <- mkConfigReg (0);
+   Reg #(Bit #(32))  rg_stat_mmreqs   <- mkConfigReg (0);    // [MM]
 
    Stats_Vec stats = newVector;
    stats [0] = rg_stat_tasks;
@@ -366,24 +489,45 @@ module mkATX_Accel (ATX_Accel_IFC);
    stats [3] = rg_stat_memreqs;
    stats [4] = rg_stat_squashed;
    stats [5] = rg_stat_maxinfl;
+   stats [6] = rg_stat_mmreqs;
 
    // ================================================================
    // Squash detection, per engine
 
+   function Bool fn_decided (Integer i);
+      Bit #(16) d = rg_decided - engs [i].cur_seq;
+      return ((d != 0) && (d [15] == 1'b0));
+   endfunction
+
    function Bool fn_should_abort (Integer i);
-      let e        = engs [i];
-      Bit #(16) d  = rg_decided - e.cur_seq;
-      Bool decided = ((d != 0) && (d [15] == 1'b0));
+      let e         = engs [i];
+      Bool decided  = fn_decided (i);
       Bool squashed = (decided && vrg_squashed [e.cur_seq [3:0]]);
-      Bool wrong_path_now = ((! decided) && (e.cur_epoch != dw_core_epoch));
-      return (rg_abort_en && e.is_busy && (squashed || wrong_path_now));
+      // The epoch test is valid only for in-order completion (B, NB), whose
+      // instr is still in the pipe while the task runs.  With decoupled
+      // completion (NS, NBD) the instr may already have retired, its commit
+      // token still in flight, when a younger redirect bumps the epoch:
+      // aborting then would lose a committed result.
+      Bool inorder  = ((e.cur_mode == ATX_B) || (e.cur_mode == ATX_NB));
+      Bool wrong_path_now = ((! decided) && inorder && (e.cur_epoch != dw_core_epoch));
+      // [MM] A squashed MM task is always dropped, even with ATX_ABORT=0
+      return (e.is_busy && ((rg_abort_en && (squashed || wrong_path_now))
+			    || (e.cur_is_mm && squashed)));
+   endfunction
+
+   // [MM] Apply-at-commit: committed, and the oldest task not yet collected
+   // (so every older task, MM or not, has completed)
+   function Bool fn_mm_go (Integer i);
+      let e = engs [i];
+      Bool committed = (fn_decided (i) && (! vrg_squashed [e.cur_seq [3:0]]));
+      return (committed && (e.cur_seq == rg_collected));
    endfunction
 
    (* fire_when_enabled, no_implicit_conditions *)
    rule rl_engine_ctl;
       Bool any_busy = False;
       for (Integer i = 0; i < valueOf (Max_Engines); i = i + 1) begin
-	 engs [i].set_ctl (fn_should_abort (i), rg_mlp);
+	 engs [i].set_ctl (fn_should_abort (i), rg_mlp, fn_mm_go (i));
 	 if (! engs [i].is_idle) any_busy = True;
       end
       if (any_busy) rg_stat_busy <= rg_stat_busy + 1;
@@ -476,6 +620,34 @@ module mkATX_Accel (ATX_Accel_IFC);
       for (Integer k = 0; k < valueOf (Max_Engines); k = k + 1)
 	 if (i == fromInteger (k))
 	    engs [k].put_mem_rsp (rsp);
+   endrule
+
+   // ----------------
+   // [MM] MatMul unit port.  Only the oldest uncollected task (the engine at
+   // rg_rr_collect) can be in ACC_MM_APPLY, so requests come from, and
+   // responses go to, that engine.
+
+   Bool mm_has_req = False;
+   for (Integer i = 0; i < valueOf (Max_Engines); i = i + 1)
+      if (rg_rr_collect == fromInteger (i)) mm_has_req = engs [i].has_mm_req;
+
+   rule rl_mm_req (mm_has_req);
+      MM_Req r = ?;
+      for (Integer i = 0; i < valueOf (Max_Engines); i = i + 1)
+	 if (rg_rr_collect == fromInteger (i)) begin
+	    r <- engs [i].get_mm_req;
+	 end
+      mm.req (r);
+      rg_stat_mmreqs <= rg_stat_mmreqs + 1;
+      if (verbosity != 0)
+	 $display ("%0d: ATX_Accel: MM req ", cur_cycle, fshow (r));
+   endrule
+
+   rule rl_mm_rsp;
+      let r <- mm.rsp;
+      for (Integer i = 0; i < valueOf (Max_Engines); i = i + 1)
+	 if (rg_rr_collect == fromInteger (i))
+	    engs [i].put_mm_rsp (r);
    endrule
 
    // ================================================================

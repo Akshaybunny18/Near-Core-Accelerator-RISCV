@@ -14,6 +14,7 @@ This project studies the ATX paper (Gerogiannis, Eyerman, Torrellas, Heirman, *A
 | ATX port + issue rules (blocking / non-speculative / fence) in RR | `fife_atx/src_Fife/S3_RR_S6_WB.bsv` |
 | In-order merge, decoupled "late" writeback, commit/squash tokens, fence rule in Retire | `fife_atx/src_Fife/S5_Retire.bsv` |
 | Accelerator: mini-UTE front end + N engines, stream units (incl. parent→child stream), dedicated read port, squash/abort | `fife_atx/src_Fife/ATX_Accel.bsv` |
+| Part 1 matrix-multiply unit (4×4×4, int8→int32, Design C), unchanged, as stateful ATX tasks with apply-at-commit | `fife_atx/src_MatMul/`, `[MM]` in `ATX_Accel.bsv`, `S5_Retire.bsv` |
 | Dedicated memory port, latency model (core and accelerator), result-print MMIO, runtime params | `fife_atx/src_Top/{Mems_Devices.bsv,C_Mems_Devices.c,Top.bsv}` |
 | RV32I + ATX assembler (validated against 4695 GNU objdump encodings) | `sw/rvasm.py`, `sw/test_rvasm.py` |
 | Functional tests / benchmark generators | `sw/gen_tests.py`, `sw/gen_bench.py`, `sw/progs.py` |
@@ -36,7 +37,40 @@ atx.<mode> rd, rs1, rs2, <task>        # R-type, opcode custom-0 (0001011)
 * `vsum   rd, base, n`: sum of `n` words at `base`
 * `rowsum rd, &row_ptr[r], &vals[0]`: CSR row sum (ATX Fig. 9 task: parent stream `row_ptr`, child stream `vals`)
 * `delay  rd, x, cycles`: returns `x` after `cycles` (synthetic latency)
-* `stats  rd, k`: accelerator counter `k` (tasks, aborts, busy cycles, mem reads, squashes, max in flight)
+* `stats  rd, k`: accelerator counter `k` (tasks, aborts, busy cycles, mem reads, squashes, max in flight, MatMul requests)
+
+### Matrix-multiply tasks (Part 1 unit)
+
+The Part 1 `MatMul` unit (`C += A×B`, 4×4×4, int8 → int32) sits behind the accelerator front end, shared by all engines. Each `MatMul_IFC` request is one ATX task:
+
+| funct7 | task | operands | effect |
+|---|---|---|---|
+| 4 | `lta` | rs1 = base, rs2 = row stride (bytes) | A row *i* := word at `base + i*stride`, *i* = 0..3 |
+| 5 | `ltb` | rs1 = base, rs2 = row stride | B row *i* := word at `base + i*stride` |
+| 6 | `mul` | – | C += A × B |
+| 8–11 | `lda0`..`lda3` | rs1 = row word | A row *r* := rs1 |
+| 12–15 | `ldb0`..`ldb3` | rs1 = row word | B row *r* := rs1 |
+| 16–31 | `rdc00`..`rdc33` | – | rd := C[r][c], then C[r][c] := 0 (funct7 = 16 + 4r + c) |
+
+A row word holds 4 int8 elements, element *j* in byte *j* (as in memory, or as loaded by `lw`). The unit is double-buffered (Design C), so **every `mul` needs fresh A and B tiles**: each `mul` flips the bank that the loads write into.
+
+**Why these tasks are different:** the ATX tasks above are stateless, so a speculative or squashed task does no harm. MatMul tasks change accelerator state: `mul` accumulates, `rdc` is a destructive read, and tile loads overwrite A/B. The accelerator therefore:
+* may read a tile's rows from memory **speculatively**, into an engine's staging buffer;
+* applies a task to the unit **only after its commit token**, and only once every older task has completed, so each request reaches the unit exactly once and in program order;
+* always drops a squashed MatMul task, even with `ATX_ABORT=0`, and never aborts a committed one.
+
+For in-order completion (`atx.b`, `atx.nb`), Retire sends a MatMul task's commit token as soon as the instruction reaches the head (correct path; interrupts are held off until it retires). Otherwise Retire would wait for a result that waits for the token.
+
+```asm
+    la   a1, A; li a2, 4          # 4x4 int8 tile, rows 4 bytes apart
+    atx.nbd zero, a1, a2, lta
+    la   a1, B
+    atx.nbd zero, a1, a2, ltb
+    atx.nbd zero, zero, zero, mul
+    atx.nbd a0, zero, zero, rdc00 # a0 = C[0][0]; C[0][0] := 0
+```
+
+**Fix in the same change:** the early-abort check used the epoch test for decoupled modes too. A task whose instruction had already retired (commit token still in flight) could then be aborted by a younger redirect, and its `rd` silently got 0. The epoch test now applies only to `atx.b`/`atx.nb`, and Retire stops with `INTERNAL_ERROR` if a committed task ever comes back aborted. `t06_mm_squash` reproduces the old failure.
 
 ## Headline results
 
@@ -45,6 +79,8 @@ atx.<mode> rd, rs1, rs2, <task>        # R-type, opcode custom-0 (0001011)
 * **CSR kernel:** offloading gives **3.3–3.8×** over the core alone in every mode. Software pipelining with decoupled completion raises this to **5.7–7.2×** (2 engines).
 * **Throughput:** blocking can't use extra engines; non-blocking scales (**3.2×** over blocking with 4 engines).
 * **Completion handling matters as much as issue policy:** Fife makes results visible only at retirement, so in-order completion (`atx.nb`) hides only ~6 cycles, while decoupled completion hides the whole task latency.
+* **Matrix multiply on the Part 1 unit (B5):** 16×16 int8 matmul goes from 677,902 cycles on the core alone (RV32I has no `mul`, so multiplies are done in software) to 8,407 with `atx.b` (81×) and 4,013 with `atx.nbd` + 2 engines + software pipelining (169×). Blocking < in-order (`nb`) < decoupled (`ns`, `nbd`), because every MatMul task must wait for its commit token.
+* **MatMul correctness:** functional tests `t05_matmul` (tiles from memory, strided sub-tiles, row loads from registers, accumulation, destructive reads, mixed with other tasks) and `t06_mm_squash` (wrong-path MatMul tasks never reach the unit, even with `ATX_ABORT=0`) pass in all 4 modes with 1, 2 and 4 engines. The `stats 6` count of applied requests matches exactly.
 
 ## Build and run
 
@@ -96,4 +132,4 @@ Assemble with `python3 sw/rvasm.py prog.s -o prog.memhex32 --list prog.lst`. Rep
 
 ## Credits
 
-Fife/Drum and the build infrastructure are by Rishiyur S. Nikhil ([Learn_Bluespec_and_RISCV_Design](https://github.com/rsnikhil/Learn_Bluespec_and_RISCV_Design), MIT licence); our changes are marked `[ATX]` in the sources.
+Fife/Drum and the build infrastructure are by Rishiyur S. Nikhil ([Learn_Bluespec_and_RISCV_Design](https://github.com/rsnikhil/Learn_Bluespec_and_RISCV_Design), MIT licence); our changes are marked `[ATX]` in the sources, and the MatMul integration `[MM]`. The matrix-multiply unit (`fife_atx/src_MatMul/`) is our Part 1 submission, unchanged.
