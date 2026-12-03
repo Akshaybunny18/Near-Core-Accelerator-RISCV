@@ -411,10 +411,12 @@ queue (8 entries) plays the role of a small reorder buffer.
 \node[ax, minimum width=0.9cm, minimum height=0.7cm] (E1) at (9.6,-3.4)  {Eng 1};
 \node[ax, minimum width=0.9cm, minimum height=0.7cm] (E2) at (10.65,-3.4) {$\cdots$};
 \node[ax, minimum width=3.0cm, minimum height=0.6cm] (ARB) at (9.6,-4.45) {read-port arbiter / routing};
-\node[draw=cNBD!80!black, thick, dashed, rounded corners=3pt, fit=(FE)(E0)(E2)(ARB), inner sep=5pt,
+\node[ax, minimum width=1.9cm, minimum height=0.6cm] (MM) at (5.95,-4.6) {MatMul unit\\(Part 1)};
+\node[draw=cNBD!80!black, thick, dashed, rounded corners=3pt, fit=(FE)(E0)(E2)(ARB)(MM), inner sep=5pt,
       label={[lab, anchor=south west]north west:near-core accelerator (mini-UTE)}] (ACC) {};
 \draw[->, new] (FE.east) -- (E0.west);
 \draw[<->, new] (E1.south) -- (ARB.north);
+\draw[<->, new] (E0.south west) -- (MM.north east);
 % core <-> accelerator
 \draw[->, new] (RR.south) -- (4.4,-3.4) node[lab, pos=0.8, left, align=right]{ATX port\\task: VAcc,\\rs1, rs2,\\epoch} -- (FE.west);
 \draw[->, new] (11.75,-2.66) -- (11.75,-1.6) node[lab, pos=0.45, right, align=left]{results\\(in order)};
@@ -427,7 +429,8 @@ queue (8 entries) plays the role of a small reorder buffer.
 \caption{Fife with the ATX extension. New hardware is shaded and outlined in orange. The
 accelerator receives tasks from the ATX port in RR (possibly speculatively), reads memory
 through its own read-only port, and returns results to Retire in program order. Retire
-sends one commit or squash token per ATX instruction back to the accelerator. Not drawn:
+sends one commit or squash token per ATX instruction back to the accelerator. The Part~1
+matrix-multiply unit is shared by all engines; its tasks are applied only after commit. Not drawn:
 every cycle Retire also relays its current epoch and an ``empty'' flag to RR (issue rules)
 and to the accelerator (squash detection).}
 \label{fig:pipe}
